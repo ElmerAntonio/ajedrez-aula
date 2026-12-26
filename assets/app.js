@@ -8,7 +8,7 @@
    ============================================================ */
 (function(global){
 'use strict';
-var LS_ROLE='aa_role', LS_PROG='aa_prog';
+var LS_ROLE='aa_role', LS_PROG='aa_prog', LS_LEVEL='aa_level';
 
 /* ---------- almacenamiento seguro (por si el navegador lo bloquea) ---------- */
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -218,9 +218,21 @@ function renderBadges(){
   var cnt=document.getElementById('badgeCount'); if(cnt) cnt.textContent=n+' / '+BADGES.length;
 }
 
+/* ---------- MEJOR MARCA DEL TEST DE NIVEL (local, sin cuenta) ----------
+   Guarda solo la mejor marca en este dispositivo, para animar a superarla. */
+function getLevel(){ try{ return JSON.parse(lsGet(LS_LEVEL)||'null'); }catch(e){ return null; } }
+function setLevel(pct, name){
+  pct=Math.max(0,Math.min(100,Math.round(pct||0)));
+  var prev=getLevel();
+  var improved = !prev || pct>prev.pct;
+  if(improved){ lsSet(LS_LEVEL, JSON.stringify({pct:pct, name:name||'', date:Date.now()})); }
+  return { best:getLevel(), improved:improved };
+}
+
 /* ---------- API pública ---------- */
 global.AA={ getRole:getRole, setRole:setRole, openRoleModal:openRoleModal, award:award,
             getProgress:getProg, badges:BADGES,
+            getLevel:getLevel, setLevel:setLevel,
             lang:getLang,
             // traduce una cadena suelta generada por JS (usa el diccionario de página o el compartido)
             t:function(es){ if(getLang()!=='en') return es;
@@ -284,10 +296,43 @@ function registerSW(){
   if(!('serviceWorker' in navigator)) return;
   if(location.protocol==='file:') return;   // los SW no funcionan con file://
   try{
-    navigator.serviceWorker.register('sw.js');
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      // ¿ya hay una versión nueva esperando? ofrece actualizar
+      if(reg.waiting && navigator.serviceWorker.controller) updateReadyNotice(reg);
+      // detecta cuando se instala una versión nueva del sitio
+      reg.addEventListener('updatefound', function(){
+        var nw=reg.installing; if(!nw) return;
+        nw.addEventListener('statechange', function(){
+          if(nw.state==='installed' && navigator.serviceWorker.controller) updateReadyNotice(reg);
+        });
+      });
+    }).catch(function(){});
     // cuando ya hay un Service Worker activo, todo está guardado: avisa una vez
     navigator.serviceWorker.ready.then(function(){ offlineReadyNotice(); }).catch(function(){});
+    // recarga una sola vez, SOLO cuando la persona pidió actualizar
+    // (así la primera visita, cuando el SW toma el control, no se recarga sola)
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(swUpdating){ swUpdating=false; location.reload(); }
+    });
   }catch(e){}
+}
+var swUpdating=false;
+/* Aviso «nueva versión disponible» — el usuario decide cuándo actualizar,
+   para no interrumpir una partida o un ejercicio a medias. */
+function updateReadyNotice(reg){
+  if(document.querySelector('.update-toast')) return;
+  var box=document.createElement('div');
+  box.className='offline-toast update-toast'; box.setAttribute('role','status');
+  box.innerHTML='<span class="ot-ic" aria-hidden="true">⟳</span>'+
+    '<div><b>'+t('Nueva versión disponible')+'</b>'+
+    '<small>'+t('Toca aquí para actualizar la página.')+'</small></div>';
+  box.addEventListener('click', function(){
+    swUpdating=true;
+    if(reg.waiting){ reg.waiting.postMessage({type:'SKIP_WAITING'}); }
+    else { location.reload(); }
+  });
+  document.body.appendChild(box);
+  requestAnimationFrame(function(){ box.classList.add('on'); });
 }
 /* Aviso «listo para usar sin internet» (una sola vez por dispositivo) */
 function offlineReadyNotice(){
@@ -329,6 +374,8 @@ var DICT={
   'Aviso legal':'Legal notice',
   'Listo para usar sin internet':'Ready to use offline',
   'Ya puedes desconectarte: la página seguirá funcionando.':'You can disconnect now: the page will keep working.',
+  'Nueva versión disponible':'New version available',
+  'Toca aquí para actualizar la página.':'Tap here to update the page.',
   '¿Quién eres?':'Who are you?','Maestro':'Teacher','Estudiante':'Student','Niño pequeño':'Young child',
   'Guía, reglamento e imprimibles':'Guide, rules and printables','Practica, juega y sube de nivel':'Practice, play and level up',
   'Aprende jugando desde cero':'Learn by playing from scratch',

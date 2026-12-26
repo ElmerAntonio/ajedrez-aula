@@ -134,6 +134,9 @@ ahí:
 - Cuando vuelve el internet, el contenido se **actualiza solo** en segundo plano
   (estrategia *stale-while-revalidate*). Al publicar cambios grandes, se sube el
   número de versión del caché en `sw.js` para renovarlo del todo.
+- Si hay una **versión nueva** del sitio, aparece un aviso discreto
+  **«Nueva versión disponible»**: la persona decide cuándo actualizar (con un
+  toque), para no interrumpir una partida o un ejercicio a medias.
 - Requiere abrirse por **HTTPS** (como en GitHub Pages) o en `localhost`; con
   `file://` el navegador no permite el modo sin conexión.
 
@@ -168,9 +171,12 @@ clase sin internet.
 - **Mi ruta** (`ruta.html`) muestra esas medallas como un **árbol de habilidades
   tipo videojuego**: cada nodo se ilumina al conseguir su medalla y el progreso
   otorga un **rango** (de Aprendiz a Gran maestro escolar).
-- El rol y las medallas se guardan **solo en tu dispositivo** (almacenamiento
-  local del navegador). **No se envía nada a ningún servidor** y no hace falta
-  cuenta.
+- El **test de nivel** (`nivel.html`) guarda tu **mejor marca** (porcentaje y
+  nivel alcanzado) y la muestra como objetivo a superar, tanto al empezar el
+  test como en «Mi ruta».
+- El rol, las medallas y la mejor marca se guardan **solo en tu dispositivo**
+  (almacenamiento local del navegador). **No se envía nada a ningún servidor** y
+  no hace falta cuenta.
 
 ## 🌐 Idioma e interfaz
 

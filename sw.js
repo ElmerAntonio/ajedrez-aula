@@ -17,7 +17,7 @@
    Al cambiar el sitio, sube el número de VERSION para renovar el caché.
    ============================================================ */
 'use strict';
-var VERSION = 'aa-cache-v3';
+var VERSION = 'aa-cache-v4';
 var FONTS   = 'aa-fonts-v1';
 
 // rutas relativas (funciona tanto en la raíz como en un subdirectorio de GitHub Pages)
@@ -32,7 +32,8 @@ var PRECACHE = [
 ];
 
 self.addEventListener('install', function(e){
-  self.skipWaiting();
+  // No llamamos skipWaiting() aquí: una versión nueva espera a que la persona
+  // pulse «Actualizar», para no interrumpir una partida o un ejercicio a medias.
   e.waitUntil(
     caches.open(VERSION).then(function(cache){
       // guarda cada recurso por separado: si uno falla, no se pierde el resto
@@ -41,6 +42,11 @@ self.addEventListener('install', function(e){
       }));
     })
   );
+});
+
+// la página pide activar la versión nueva cuando la persona lo decide
+self.addEventListener('message', function(e){
+  if(e.data && e.data.type==='SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', function(e){
