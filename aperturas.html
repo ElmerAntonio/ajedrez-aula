@@ -5,65 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explorador de aperturas · Ajedrez en el Aula</title>
 <meta name="description" content="Explora las aperturas de ajedrez: mueve en el tablero y descubre el nombre de la apertura, los caminos con nombre que salen de cada posición y las aperturas famosas, con un toque. Gratis, sin cuenta y sin internet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
-.atlas{background:var(--tinta2);border:1px solid #2E3F36;border-radius:16px;padding:18px 20px}
-.atlas .kick{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9DAFA2;margin:0}
-#opName{font-family:var(--disp);font-weight:900;font-size:clamp(22px,3vw,30px);line-height:1.05;margin:3px 0 2px;color:var(--marfil)}
-#opName .eco{font-family:var(--mono);font-weight:400;font-size:13px;color:#8FB49B;vertical-align:middle;margin-left:6px}
-#opLine{font-family:var(--mono);font-size:13px;color:#9DAFA2;min-height:1.3em}
-.astats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;border-top:1px solid #2E3F36;border-bottom:1px solid #2E3F36;padding:10px 0}
-.astats span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#9DAFA2}
-.astats strong{font-family:var(--disp);font-size:24px;color:var(--ambar)}
-#suggest{background:var(--tinta);border:1px solid #33473C;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:none}
+.atlas{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:18px 20px}
+.atlas .kick{font-family:var(--mono);font-size:14.5px;color:var(--texto2);margin:0}
+#opName{font-family:var(--disp);font-weight:900;font-size:clamp(22px,3vw,30px);line-height:1.05;margin:3px 0 2px;color:var(--texto)}
+#opName .eco{font-family:var(--mono);font-weight:400;font-size:15px;color:var(--texto2);vertical-align:middle;margin-left:6px}
+#opLine{font-family:var(--mono);font-size:15px;color:var(--texto2);min-height:1.3em}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:10px 0}
+.astats span{display:block;font-family:var(--mono);font-size:14.5px;color:var(--texto2)}
+.astats strong{font-family:var(--disp);font-size:24px;color:var(--acento)}
+#suggest{background:var(--fondo);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:none}
 #suggest .sgw{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#sugMove{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--ambar)}
-#sugName{font-size:13px;color:#BFC7BD;margin:4px 0 0}
-h3.ah{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9DAFA2;margin:16px 0 8px}
+#sugMove{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--acento)}
+#sugName{font-size:15px;color:var(--texto2);margin:4px 0 0}
+h3.ah{font-family:var(--mono);font-size:14.5px;color:var(--texto2);margin:16px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-family:var(--body);font-size:13.5px;background:var(--tinta);color:var(--marfil);border:1px solid #33473C;
+.chip{font-family:var(--body);font-size:15px;background:var(--fondo);color:var(--texto);border:1px solid var(--linea);
   border-radius:999px;padding:7px 13px;cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--ambar);color:var(--ambar)}
+.chip:hover{border-color:var(--ambar);color:var(--acento)}
 #roads{list-style:none;margin:0;padding:0}
 #roads li button{display:grid;grid-template-columns:3.4em 1fr auto;gap:10px;align-items:center;width:100%;
-  background:none;border:0;border-bottom:1px solid #2A3A31;text-align:left;color:var(--marfil);
-  font-family:var(--body);font-size:14px;padding:9px 2px;cursor:pointer;transition:background .15s}
-#roads li button:hover{background:var(--tinta)}
-#roads .san{font-family:var(--mono);font-weight:700;color:var(--ambar)}
+  background:none;border:0;border-bottom:1px solid var(--linea);text-align:left;color:var(--texto);
+  font-family:var(--body);font-size:15px;padding:9px 2px;cursor:pointer;transition:background .15s}
+#roads li button:hover{background:var(--fondo)}
+#roads .san{font-family:var(--mono);font-weight:700;color:var(--acento)}
 #roads .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#roads .eco{font-family:var(--mono);font-size:11px;color:#7E9086}
-.empty{font-size:14px;color:#9DAFA2}
-#route{font-family:var(--mono);font-size:13px;background:var(--tinta);border:1px solid #2E3F36;border-radius:10px;
+#roads .eco{font-family:var(--mono);font-size:14.5px;color:var(--texto2)}
+.empty{font-size:15px;color:var(--texto2)}
+#route{font-family:var(--mono);font-size:15px;background:var(--fondo);border:1px solid var(--linea);border-radius:10px;
   padding:10px 12px;max-height:110px;overflow:auto;line-height:1.7}
-#route b{color:#7B8E82;font-weight:400}
-/* --- Estética «Opening Atlas»: acento bermellón, latón y foco de lámpara --- */
-.wrap{--ambar:#ff5b35}
-.board-wrap{background:radial-gradient(120% 95% at 50% 32%,#2a1c13 0%,#140e0a 58%,#0b0806 100%);
-  border-radius:22px;padding:20px 16px 16px;box-shadow:inset 0 0 70px rgba(0,0,0,.55)}
-#status{color:#cdbda4}
-#opName{font-style:italic}          /* nombres de apertura en cursiva, como en el atlas */
-#opName .eco{color:#e9c98f;font-style:normal}   /* código ECO en tono latón */
-#sugName{color:#CBBFA8}
+#route b{color:var(--texto2);font-weight:400}
+/* --- el tablero va sobre una mesa oscura, con luz de lámpara --- */
+.board-wrap{background:radial-gradient(120% 95% at 50% 32%,#3a281b 0%,#1d140e 58%,#120c08 100%);
+  border-radius:16px;padding:20px 16px 18px}
+#status{color:#E4D6BE}
+.board-wrap .btn.ghost{background:transparent;color:#F4ECDC;border-color:#8B7357}
+.board-wrap .btn.ghost:hover{background:rgba(255,240,215,.12)}
+.board-wrap .btn:not(.ghost){background:var(--ambar);color:#241703}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk on" href="aperturas.html">Aperturas</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g on"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk on" href="aperturas.html" aria-current="page"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -89,8 +94,8 @@ h3.ah{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:
       <div id="opLine">Aún no hay jugadas. Juegan las blancas.</div>
 
       <div class="astats">
-        <div><span>Jugadas</span><strong id="nMoves">0</strong></div>
-        <div><span>Líneas por delante</span><strong id="nAhead">0</strong></div>
+        <div><span data-en="Moves">Jugadas</span><strong id="nMoves">0</strong></div>
+        <div><span data-en="Named lines ahead">Líneas por delante</span><strong id="nAhead">0</strong></div>
       </div>
 
       <div id="suggest">

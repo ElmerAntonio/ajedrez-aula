@@ -5,261 +5,260 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajedrez en el Aula · Plataforma educativa de ajedrez</title>
 <meta name="description" content="Plataforma libre para enseñar y aprender ajedrez en la escuela: guía para docentes, prácticas interactivas, estrategias, una IA para jugar y un test de nivel. Gratis, sin cuenta, alojado en GitHub.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
-.hero{background:
-  radial-gradient(1100px 620px at 78% 10%,rgba(76,122,88,.4),transparent 62%),
-  radial-gradient(760px 520px at 8% 96%,rgba(233,167,60,.14),transparent 60%),var(--tinta);
-  padding:clamp(30px,7vw,74px) 0 clamp(20px,4vw,40px)}
-.hero h1{font-size:clamp(40px,8vw,96px);line-height:.96}
-.section-cards a.card{text-decoration:none;display:block;transition:transform .15s,border-color .15s}
-.section-cards a.card:hover{transform:translateY(-4px);border-color:var(--selva-cl);text-decoration:none}
-.section-cards h3{color:var(--marfil)}
-.ico{font-size:34px;line-height:1;margin-bottom:6px}
-.for{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2em}
-.for span{font-family:var(--mono);font-size:12px;background:var(--tinta3);padding:6px 14px;border-radius:999px;color:#CFEBD8}
+/* ---- portada ---- */
+.hero{background:var(--verde-osc) url(assets/img/portada.webp) 50% 100%/cover no-repeat;color:#fff}
+.hero .in{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,46px);min-height:min(600px,calc(100vh - 110px));
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1{font-size:clamp(42px,6.1vw,82px);line-height:1;letter-spacing:-.025em;max-width:9.5em}
+.hero .lead{color:#EEF5EE;max-width:27em;margin:.9em 0 1.5em;font-size:clamp(18px,1.55vw,21px)}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{min-height:54px;padding:14px 24px;font-size:18px}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#B9D0BD}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.hero .btn:focus-visible{outline-color:#fff}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .in>*{animation:sube .55s cubic-bezier(.22,1,.36,1) both}
+.hero .in>:nth-child(2){animation-delay:.08s}.hero .in>:nth-child(3){animation-delay:.16s}
+@media(max-width:760px){
+  .hero{background:var(--verde-osc)}
+  .hero .in{min-height:0;padding-top:34px}
+  .hero .acc{width:100%}.hero .acc .btn{flex:1 1 100%}
+  .hero::after{content:'';display:block;height:0;padding-top:66%;margin-top:-26px;
+    background:url(assets/img/portada-movil.webp) 50% 100%/cover;
+    -webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+}
+@media (prefers-reduced-motion:reduce){.hero .in>*{animation:none}}
+
+/* ---- quién eres ---- */
+.quien{background:var(--hoja);border-bottom:1px solid var(--linea)}
+.quien .wrap{display:grid;grid-template-columns:minmax(220px,.62fr) 1fr;gap:clamp(18px,4vw,60px);align-items:center;
+  padding-top:30px;padding-bottom:30px}
+.quien h2{margin-bottom:.25em}
+.quien .rm-opts{margin:0}
+@media(max-width:860px){.quien .wrap{grid-template-columns:1fr}}
+
+/* ---- las tres secciones ---- */
+#secciones{display:flex;flex-direction:column}
+.bloque{padding:clamp(34px,5vw,64px) 0;border-bottom:1px solid var(--linea)}
+.bloque:last-child{border-bottom:0}
+.bloque[hidden]{display:none}
+.bloque>header{max-width:60ch;margin-bottom:clamp(18px,2.4vw,30px)}
+.bloque>header p{color:var(--texto2);font-size:clamp(17px,1.3vw,19.5px)}
+.dos{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(22px,4vw,60px);align-items:center}
+.dos.inv{grid-template-columns:1fr .92fr}
+@media(max-width:860px){.dos,.dos.inv{grid-template-columns:minmax(0,1fr)}}
+.lista{display:flex;flex-direction:column}
+.lista a{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;align-items:start;padding:17px 12px;margin:0 -12px;
+  border-radius:var(--r);color:var(--texto);text-decoration:none;position:relative}
+.lista a[hidden]{display:none}
+.lista a .i{font-size:25px;color:var(--verde);grid-row:1/3;margin-top:2px}
+.lista a b{font-family:var(--disp);font-weight:700;font-size:20px;line-height:1.25}
+.lista a span{font-size:16.5px;line-height:1.5;color:var(--texto2)}
+.lista a+a::before{content:'';position:absolute;left:12px;right:12px;top:0;border-top:1px solid var(--linea)}
+.lista a:hover{background:var(--hoja2)}
+.lista a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+
+/* destacado: aprende jugando */
+.inicia{display:grid;grid-template-columns:1fr 1fr;background:var(--verde);color:#fff;border-radius:16px;overflow:hidden;text-decoration:none}
+.inicia[hidden]{display:none}
+.inicia:hover{text-decoration:none;background:var(--verde-osc)}
+.inicia .tx{padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.inicia b{font-family:var(--disp);font-weight:800;font-size:clamp(25px,2.4vw,33px);line-height:1.08}
+.inicia span{font-size:17px;line-height:1.5}
+.inicia u{text-underline-offset:.25em;font-weight:600;font-size:17px}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);aspect-ratio:1;container-type:inline-size}
+.mini i{display:grid;place-items:center;position:relative;background:var(--crema)}
+.mini i:nth-child(even){background:var(--selva)}
+.mini i.d::after{content:'';width:34%;height:34%;border-radius:50%;background:var(--ambar);box-shadow:0 0 0 2px #6B4A08}
+.mini img{position:absolute;left:50%;bottom:10%;height:150%;transform:translateX(-50%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));z-index:1}
+@media(max-width:480px){.inicia{grid-template-columns:1fr}.mini{order:-1}.mini img{height:140%}}
+
+/* destacado: el mate en una */
+.reto{display:flex;flex-direction:column;gap:14px}
+.reto .cb{max-width:min(74vh,520px)}
+.reto .status{text-align:left;max-width:520px;width:100%;margin:0 auto;color:var(--texto);min-height:3.1em}
+.reto .status.win{color:var(--verde)}
+
+/* destacado: el plan de 12 clases */
+.plan{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:clamp(20px,2.6vw,34px)}
+.plan[hidden]{display:none}
+.plan ol{columns:2;column-gap:34px;list-style:none;counter-reset:c;margin:14px 0 20px}
+.plan li{counter-increment:c;break-inside:avoid;display:flex;gap:12px;padding:7px 0;font-size:16.5px;line-height:1.35;border-top:1px solid var(--hoja2)}
+.plan li::before{content:counter(c);font-family:var(--disp);font-weight:800;color:var(--acento);min-width:1.4em;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.plan ol{columns:1}}
+
+/* ---- logros y aviso ---- */
+.logros{background:var(--hoja2)}
+.logros .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap}
+.logros h2{margin:0}
+.aviso{display:grid;grid-template-columns:.62fr 1fr;gap:clamp(14px,4vw,60px)}
+.aviso ul{list-style:none;display:grid;gap:.75em}
+@media(max-width:760px){.aviso{grid-template-columns:1fr}}
+.foot{margin-top:0}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="aperturas.html">Aperturas</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
-<header class="hero">
-  <div class="wrap" style="padding-top:0">
-    <div class="eyebrow anim-in" data-en="Free educational platform · 2026 Edition">Plataforma educativa libre · Edición 2026</div>
-    <h1 class="anim-in d1" data-en="Chess<br>in the Classroom">Ajedrez<br>en el Aula</h1>
-    <p id="heroLead" class="lead anim-in d2" style="margin:.7em 0 0" data-en="Teach and learn chess from scratch: for the <strong>teacher</strong> who has never given a chess lesson and for the <strong>student</strong> moving their first piece. Everything runs in the browser — no account, no cost and, once loaded, no internet needed.">Enseñar y aprender ajedrez desde cero: para el <strong>maestro</strong> que nunca ha dado una clase de ajedrez y para el <strong>alumno</strong> que mueve su primera pieza. Todo funciona en el navegador — sin cuenta, sin costo y, una vez abierto, sin internet.</p>
-    <div class="for anim-in d3">
-      <span data-en="👩‍🏫 For teachers">👩‍🏫 Para maestros</span>
-      <span data-en="🧒 For students">🧒 Para alumnos</span>
-      <span data-en="🏫 Pre-K to 9th grade">🏫 CEFACEI a 9.° grado</span>
-      <span data-en="📱 Works on the phone">📱 Funciona en el celular</span>
-    </div>
-    <div class="anim-in d4" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.8em">
-      <a class="btn" href="jugar.html" data-en="♟ Play the AI">♟ Jugar contra la IA</a>
-      <a class="btn ghost" href="aprende.html" data-en="🧸 Learn from scratch">🧸 Aprender desde cero</a>
-      <a class="btn ghost" href="guia.html" data-en="📖 Teacher guide">📖 Guía docente</a>
-      <a class="btn ghost" href="nivel.html" data-en="🎯 My level">🎯 Mi nivel</a>
-    </div>
+<header class="hero"><div class="in">
+  <h1 data-en="Chess<br>in the Classroom">Ajedrez<br>en el Aula</h1>
+  <p id="heroLead" class="lead" data-en="Teach and learn chess from scratch, for the teacher who has never given a lesson and the student moving their first piece. Free, no account and, once opened, no internet needed.">Enseñar y aprender ajedrez desde cero: para el maestro que nunca ha dado una clase y para el alumno que mueve su primera pieza. Gratis, sin cuenta y, una vez abierto, sin internet.</p>
+  <div class="acc">
+    <a class="btn sol" href="jugar.html" data-en="Play the computer">Jugar contra la computadora</a>
+    <a class="btn ghost" href="aprende.html" data-en="Learn from scratch">Aprender desde cero</a>
   </div>
-</header>
+</div></header>
 
-<div class="wrap">
-  <h2>Todo lo que hay aquí</h2>
-  <p class="lead" style="margin:.3em 0 1.4em">Once secciones que se complementan. Empieza por donde quieras.</p>
-
-  <div class="grid g3 section-cards">
-    <a class="card warm" href="aprende.html">
-      <div class="ico">🧸</div><h3>Aprende jugando</h3>
-      <p>Para los más pequeños que aún no saben jugar: conoce las piezas, mira cómo se mueven y juega a adivinar y a la memoria. Colorido y divertido.</p>
-      <p class="note" style="margin-top:.6em">Ideal para CEFACEI y primeros grados</p>
-    </a>
-    <a class="card" href="guia.html">
-      <div class="ico">📖</div><h3>Guía docente</h3>
-      <p>Presentación de 40 láminas: el tablero, las piezas, las reglas, las Leyes FIDE y cómo explicarlo con palabras que los niños entienden. Con tableros animados.</p>
-      <p class="note" style="margin-top:.6em">Ideal para el maestro · también sirve de repaso al alumno</p>
-    </a>
-    <a class="card" href="pedagogia.html">
-      <div class="ico">🍎</div><h3>Pedagogía</h3>
-      <p>Muchas maneras de enseñar (cuento, mini-juegos, ajedrez humano, entre pares), cómo adaptarte a tu contexto (rural, multigrado, escasos recursos) y cómo tú también aprendes. Con un planificador de clase.</p>
-      <p class="note" style="margin-top:.6em">Para el maestro · métodos y contexto</p>
-    </a>
-    <a class="card" href="reglas.html">
-      <div class="ico">📜</div><h3>Reglas</h3>
-      <p>Todas las reglas en un solo lugar para consultar rápido: el tablero, cómo se mueve cada pieza, enroque, al paso, coronación, jaque, mate, tablas y torneo.</p>
-      <p class="note" style="margin-top:.6em">Referencia completa con diagramas</p>
-    </a>
-    <a class="card" href="practicas.html">
-      <div class="ico">🧩</div><h3>Prácticas</h3>
-      <p>Muchos ejercicios de fácil a difícil, barajados para que no se repitan: capturar, tenedores, mate en una jugada y un modo de <strong>notación</strong>. Te dice al instante si acertaste.</p>
-      <p class="note" style="margin-top:.6em">36 ejercicios en 3 niveles + notación</p>
-    </a>
-    <a class="card" href="estrategias.html">
-      <div class="ico">♟</div><h3>Estrategias</h3>
-      <p>Tácticas, escuelas históricas y planes de medio juego, con una prueba interactiva de dificultad ajustable y muchas posiciones que se barajan.</p>
-      <p class="note" style="margin-top:.6em">8 tácticas + escuelas + prueba variada</p>
-    </a>
-    <a class="card" href="aperturas.html">
-      <div class="ico">🧭</div><h3>Explorador de aperturas</h3>
-      <p>Mueve en un tablero de sobremesa y el mapa te dice qué apertura estás jugando, con su nombre y código. Recorre aperturas famosas con un toque y descubre los caminos con nombre que salen de cada posición.</p>
-      <p class="note" style="margin-top:.6em">+50 aperturas nombradas · en español</p>
-    </a>
-    <a class="card" href="jugar.html">
-      <div class="ico">🤖</div><h3>Jugar contra la IA</h3>
-      <p>Una inteligencia artificial vive en la página y juega contra ti en tres niveles. Con pistas, deshacer, lista de jugadas y <strong>reloj</strong> para practicar con el tiempo.</p>
-      <p class="note" style="margin-top:.6em">Elige color, dificultad y reloj</p>
-    </a>
-    <a class="card" href="ruta.html">
-      <div class="ico">🗺️</div><h3>Mi ruta</h3>
-      <p>Un árbol de habilidades tipo videojuego: avanza de la iniciación a la competencia desbloqueando ramas a medida que ganas medallas.</p>
-      <p class="note" style="margin-top:.6em">Progreso gamificado</p>
-    </a>
-    <a class="card" href="arbitraje.html">
-      <div class="ico">⚖️</div><h3>Prácticas de árbitro</h3>
-      <p>Casos reales de torneo escolar donde debes decidir qué hacer, con la regla FIDE que lo respalda. Para estudiantes que serán jueces auxiliares.</p>
-      <p class="note" style="margin-top:.6em">8 casos con explicación</p>
-    </a>
-    <a class="card" href="imprimibles.html">
-      <div class="ico">🖨️</div><h3>Imprimibles</h3>
-      <p>Materiales para imprimir gratis: tablero, fichas para recortar (cartas), planilla en blanco y hojas de actividad para niños pequeños.</p>
-      <p class="note" style="margin-top:.6em">Para el aula sin presupuesto</p>
-    </a>
-    <a class="card" href="nivel.html">
-      <div class="ico">🎯</div><h3>Mi nivel</h3>
-      <p>Un test riguroso por áreas que verifica si vas empezando, si ya juegas o si dominas las reglas — y te recomienda exactamente qué practicar después.</p>
-      <p class="note" style="margin-top:.6em">Principiante · Intermedio · Avanzado</p>
-    </a>
-    <div class="card warm">
-      <div class="ico">🧭</div><h3 data-en="Where do I start?">¿Por dónde empiezo?</h3>
-      <p data-en="<strong>Young child:</strong> start in «Learn by playing».<br><strong>Teacher:</strong> open the Guide and follow the 12-lesson plan.<br><strong>New student:</strong> take the level test and follow its advice.<br><strong>Already play?</strong> go straight to Play the AI."><strong>Niño pequeño:</strong> empieza en «Aprende jugando».<br><strong>Maestro:</strong> abre la Guía y sigue el plan de 12 clases.<br><strong>Alumno nuevo:</strong> haz el test de nivel y sigue sus recomendaciones.<br><strong>¿Ya juegas?</strong> ve directo a Jugar contra la IA.</p>
-    </div>
+<section class="quien"><div class="wrap">
+  <div>
+    <h2 data-en="Who are you?">¿Quién eres?</h2>
+    <p class="note" data-en="Choose, and the page will show what is useful to you. You can change it from the top bar whenever you like.">Elige y la página te muestra lo que te sirve. Puedes cambiarlo en la barra de arriba cuando quieras.</p>
   </div>
+  <div class="rm-opts" id="puertas"></div>
+</div></section>
 
-  <!-- MEDALLAS -->
-  <div class="card" style="margin-top:40px">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h3 style="margin:0">🏅 Tus logros</h3>
-      <span class="note mono"><span data-en="Badges:">Medallas:</span> <span id="badgeCount">0 / 8</span></span>
-    </div>
-    <p class="note" style="margin:.4em 0 0">Gana medallas mientras practicas, juegas y aprendes. Se guardan en este dispositivo (no se envía nada a ningún servidor).</p>
-    <div class="badge-wall" id="badgeWall"></div>
-  </div>
+<main class="wrap" id="main" style="padding-top:0;padding-bottom:0">
+<div id="secciones">
 
-  <!-- MAESTROS Y ALUMNOS -->
-  <div class="grid g2" style="margin-top:40px">
-    <div class="card cool">
-      <h3>👩‍🏫 Si eres maestro</h3>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:.5em;margin-top:.5em">
-        <li>No necesitas saber jugar bien: la guía te lleva de la mano.</li>
-        <li>En <a href="pedagogia.html">Pedagogía</a> hallas métodos, adaptaciones por contexto y un planificador de clase.</li>
-        <li>Trae el plan de 12 clases listo para copiar.</li>
-        <li>Usa las prácticas y la IA como tarea o estación de aula.</li>
-      </ul>
+  <section class="bloque" id="aprender">
+    <header><h2 data-en="Learn">Aprender</h2>
+    <p data-en="From your first look at a piece to the openings with a name of their own.">Desde conocer cada pieza hasta las aperturas que tienen nombre propio.</p></header>
+    <div class="dos">
+      <a class="inicia" data-sec href="aprende.html">
+        <span class="tx"><b data-en="Learn by playing">Aprende jugando</b>
+        <span data-en="Meet the pieces, see how they move and play guessing and memory games. For Pre-K and the early grades.">Conoce las piezas, mira cómo se mueven y juega a adivinar y a la memoria. Para CEFACEI y primeros grados.</span>
+        <u data-en="Start here">Empezar aquí</u></span>
+        <span class="mini" id="mini" aria-hidden="true"></span>
+      </a>
+      <div class="lista">
+        <a data-sec href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><b data-en="Rules">Reglas</b><span data-en="How each piece moves, castling, en passant, promotion, check, mate and draws, with boards to tap.">Cómo se mueve cada pieza, enroque, al paso, coronación, jaque, mate y tablas, con tableros para tocar.</span></a>
+        <a data-sec href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><b data-en="Strategies">Estrategias</b><span data-en="Eight tactics, historical schools and middlegame plans, with a quiz you can adjust.">Ocho tácticas, escuelas históricas y planes de medio juego, con una prueba que se ajusta a ti.</span></a>
+        <a data-sec href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><b data-en="Opening explorer">Explorador de aperturas</b><span data-en="Move on a 3D board and the map tells you which opening you are playing.">Mueve en un tablero 3D y el mapa te dice qué apertura estás jugando.</span></a>
+      </div>
     </div>
-    <div class="card cool">
-      <h3>🧒 Si eres alumno</h3>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:.5em;margin-top:.5em">
-        <li>Empieza por «Mi nivel» para saber dónde estás.</li>
-        <li>Resuelve las prácticas: son como acertijos.</li>
-        <li>Reta a la IA y trata de subir de nivel.</li>
-        <li>Todo funciona en el celular, sin instalar nada.</li>
-      </ul>
-    </div>
-  </div>
+  </section>
 
-  <!-- AVISO -->
-  <div class="disclaimer" style="margin-top:40px;max-width:none">
-    <h3 style="color:var(--ambar);margin-bottom:.4em">📌 Aviso importante</h3>
-    <p style="margin-bottom:.5em">Este sitio es <strong>material educativo abierto</strong>, creado únicamente para <strong>enseñar y aprender ajedrez</strong>. Su propósito es didáctico y de práctica.</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:.4em;color:#E4D8BE">
-      <li>❌ <strong>No acredita nada:</strong> no otorga certificados, títulos, notas oficiales ni reconocimiento alguno.</li>
-      <li>🆓 Es <strong>gratuito y libre</strong>: cualquiera puede usarlo, copiarlo y compartirlo.</li>
-      <li>🌐 Se publica y aloja con <strong>GitHub</strong> (GitHub Pages). El código es abierto y está en el repositorio.</li>
-      <li>🔒 No pide cuenta ni datos personales; nada de lo que haces aquí se guarda ni se envía.</li>
-    </ul>
-  </div>
+  <section class="bloque" id="practicar">
+    <header><h2 data-en="Practice">Practicar</h2>
+    <p data-en="Solve, play and find out how far you have come.">Resuelve, juega y descubre cuánto has avanzado.</p></header>
+    <div class="dos inv">
+      <div class="lista">
+        <a data-sec href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><b data-en="Play">Jugar</b><span data-en="Against the computer at three levels, or two people on one device. With hints, undo and a clock.">Contra la computadora en tres niveles, o dos personas en un mismo equipo. Con pistas, deshacer y reloj.</span></a>
+        <a data-sec href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><b data-en="Exercises">Prácticas</b><span data-en="36 exercises from easy to hard, plus notation. You know at once if you got it right.">36 ejercicios de fácil a difícil y notación. Sabes al instante si acertaste.</span></a>
+        <a data-sec href="ruta.html"><i class="i i-map" aria-hidden="true"></i><b data-en="My path">Mi ruta</b><span data-en="Move ahead step by step and open new stages as you earn badges.">Avanza paso a paso y abre etapas nuevas a medida que ganas medallas.</span></a>
+        <a data-sec href="nivel.html"><i class="i i-target" aria-hidden="true"></i><b data-en="My level">Mi nivel</b><span data-en="A test by topic that tells you what to practice next.">Un test por áreas que te dice qué practicar después.</span></a>
+        <a data-sec href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><b data-en="Referee practice">Prácticas de árbitro</b><span data-en="Eight school-tournament cases with the FIDE rule behind each one.">Ocho casos de torneo escolar con la regla FIDE que los respalda.</span></a>
+      </div>
+      <div class="reto">
+        <div id="reto" class="cb"></div>
+        <p class="status" id="retoTx" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="ensenar">
+    <header><h2 data-en="Teach">Enseñar</h2>
+    <p data-en="For the teacher, even one who has never played. You don’t need materials or connection in the classroom.">Para el maestro, aunque nunca haya jugado. No hace falta presupuesto ni conexión en el aula.</p></header>
+    <div class="dos">
+      <div class="plan">
+        <h3 data-en="A 12-lesson plan, ready to use">Un plan de 12 clases, listo para usar</h3>
+        <p class="note" data-en="One 30-minute session a week. At the end, the whole group plays a full game.">Una sesión semanal de 30 minutos. Al final, todo el grupo juega una partida completa.</p>
+        <ol>
+          <li data-en="The board">El tablero</li><li data-en="The rook">La torre</li><li data-en="The bishop">El alfil</li>
+          <li data-en="The queen">La dama</li><li data-en="The knight">El caballo</li><li data-en="The pawn">El peón</li>
+          <li data-en="The king and check">El rey y el jaque</li><li data-en="Checkmate">Jaque mate</li><li data-en="Castling and promotion">Enroque y coronación</li>
+          <li data-en="Draws and stalemate">Tablas y ahogado</li><li data-en="Coordinates and notation">Coordenadas y notación</li><li data-en="Class tournament">Torneo interno</li>
+        </ol>
+        <a class="btn" href="guia.html" data-en="Open the teacher guide">Abrir la guía docente</a>
+      </div>
+      <div class="lista">
+        <a data-sec href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><b data-en="Teacher guide">Guía docente</b><span data-en="40 slides with animated boards to project to the whole group.">40 láminas con tableros animados para proyectar al grupo entero.</span></a>
+        <a data-sec href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><b data-en="Pedagogy">Pedagogía</b><span data-en="Teaching methods, ideas for rural and multigrade schools, and a lesson planner.">Métodos, ideas para escuelas rurales y multigrado, y un planificador de clase.</span></a>
+        <a data-sec href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><b data-en="Printables">Imprimibles</b><span data-en="Board, cut-out pieces, scoresheet, activities and diploma, in black and white to save ink.">Tablero, fichas para recortar, planilla, actividades y diploma, en blanco y negro para gastar poca tinta.</span></a>
+      </div>
+    </div>
+  </section>
 </div>
+</main>
 
-<div class="foot" data-en="Chess in the Classroom · free educational material · not for accreditation<br>Open source hosted on <a href=&quot;https://github.com/elmerantonio/ajedrez-aula&quot;>GitHub</a>">
-  Ajedrez en el Aula · material educativo libre · sin fines de acreditación<br>
+<section class="logros"><div class="wrap">
+  <div class="cab">
+    <h2 data-en="Your badges">Tus medallas</h2>
+    <span class="mono" id="badgeCount">0 / 8</span>
+  </div>
+  <p class="note" style="margin-top:.4em" data-en="You earn them as you learn, practice and play. They are saved on this device only.">Las ganas al aprender, practicar y jugar. Se guardan solo en este dispositivo.</p>
+  <div class="badge-wall" id="badgeWall"></div>
+</div></section>
+
+<section class="wrap aviso">
+  <h2 data-en="Good to know">Lo que conviene saber</h2>
+  <ul>
+    <li data-en="<strong>It asks for no account or personal data.</strong> Nothing you do here is sent to a server."><strong>No pide cuenta ni datos personales.</strong> Nada de lo que haces aquí se envía a un servidor.</li>
+    <li data-en="<strong>It is free and open.</strong> Anyone can use it, copy it and share it. The code is on GitHub."><strong>Es gratuito y libre.</strong> Cualquiera puede usarlo, copiarlo y compartirlo. El código está en GitHub.</li>
+    <li data-en="<strong>It gives no accreditation.</strong> It is for teaching and learning: it grants no certificates, degrees or official grades."><strong>No acredita nada.</strong> Sirve para enseñar y aprender: no otorga certificados, títulos ni notas oficiales.</li>
+  </ul>
+</section>
+
+<div class="foot" data-en="Chess in the Classroom · free educational material<br>Open source hosted on <a href=&quot;https://github.com/elmerantonio/ajedrez-aula&quot;>GitHub</a>">
+  Ajedrez en el Aula · material educativo libre<br>
   Código abierto alojado en <a href="https://github.com/elmerantonio/ajedrez-aula">GitHub</a>
 </div>
 <script>
-window.PAGE_I18N={
-  __title:'Chess in the Classroom · Educational chess platform',
-  'Todo lo que hay aquí':'Everything you\'ll find here',
-  'Once secciones que se complementan. Empieza por donde quieras.':'Eleven sections that work together. Start wherever you like.',
-  'Aprende jugando':'Learn by playing',
-  'Para los más pequeños que aún no saben jugar: conoce las piezas, mira cómo se mueven y juega a adivinar y a la memoria. Colorido y divertido.':
-    'For the youngest who can\'t play yet: meet the pieces, see how they move and play guessing and memory games. Colorful and fun.',
-  'Ideal para CEFACEI y primeros grados':'Great for Pre-K and early grades',
-  'Guía docente':'Teacher guide',
-  'Presentación de 40 láminas: el tablero, las piezas, las reglas, las Leyes FIDE y cómo explicarlo con palabras que los niños entienden. Con tableros animados.':
-    'A 40-slide presentation: the board, the pieces, the rules, the FIDE Laws and how to explain it in words children understand. With animated boards.',
-  'Ideal para el maestro · también sirve de repaso al alumno':'Great for the teacher · also a review for the student',
-  'Pedagogía':'Pedagogy',
-  'Muchas maneras de enseñar (cuento, mini-juegos, ajedrez humano, entre pares), cómo adaptarte a tu contexto (rural, multigrado, escasos recursos) y cómo tú también aprendes. Con un planificador de clase.':
-    'Many ways to teach (storytelling, mini-games, human chess, peer learning), how to adapt to your context (rural, multigrade, low resources) and how you learn too. With a lesson planner.',
-  'Para el maestro · métodos y contexto':'For the teacher · methods and context',
-  'Reglas':'Rules',
-  'Todas las reglas en un solo lugar para consultar rápido: el tablero, cómo se mueve cada pieza, enroque, al paso, coronación, jaque, mate, tablas y torneo.':
-    'All the rules in one place for quick reference: the board, how each piece moves, castling, en passant, promotion, check, mate, draws and tournaments.',
-  'Referencia completa con diagramas':'Complete reference with diagrams',
-  'Prácticas':'Practice',
-  'Muchos ejercicios de fácil a difícil, barajados para que no se repitan: capturar, tenedores, mate en una jugada y un modo de notación. Te dice al instante si acertaste.':
-    'Many exercises from easy to hard, shuffled so they don\'t repeat: capturing, forks, mate in one and a <strong>notation</strong> mode. It tells you instantly if you got it right.',
-  '36 ejercicios en 3 niveles + notación':'36 exercises in 3 levels + notation',
-  'Estrategias':'Strategies',
-  'Tácticas, escuelas históricas y planes de medio juego, con una prueba interactiva de dificultad ajustable y muchas posiciones que se barajan.':
-    'Tactics, historical schools and middlegame plans, with an interactive quiz of adjustable difficulty and many positions that shuffle.',
-  '8 tácticas + escuelas + prueba variada':'8 tactics + schools + varied quiz',
-  'Explorador de aperturas':'Opening Explorer',
-  'Mueve en un tablero de sobremesa y el mapa te dice qué apertura estás jugando, con su nombre y código. Recorre aperturas famosas con un toque y descubre los caminos con nombre que salen de cada posición.':
-    'Move on a tabletop board and the map tells you which opening you are playing, with its name and code. Travel famous openings with one tap and discover the named roads that lead out of each position.',
-  '+50 aperturas nombradas · en español':'50+ named openings · in Spanish',
-  'Jugar contra la IA':'Play the AI',
-  'Una inteligencia artificial vive en la página y juega contra ti en tres niveles. Con pistas, deshacer, lista de jugadas y reloj para practicar con el tiempo.':
-    'An artificial intelligence lives in the page and plays against you at three levels. With hints, undo, a move list and a <strong>clock</strong> to practice with time.',
-  'Elige color, dificultad y reloj':'Choose color, difficulty and clock',
-  'Mi ruta':'My path',
-  'Un árbol de habilidades tipo videojuego: avanza de la iniciación a la competencia desbloqueando ramas a medida que ganas medallas.':
-    'A video-game skill tree: advance from beginner to competition, unlocking branches as you earn badges.',
-  'Progreso gamificado':'Gamified progress',
-  'Prácticas de árbitro':'Referee practice',
-  'Casos reales de torneo escolar donde debes decidir qué hacer, con la regla FIDE que lo respalda. Para estudiantes que serán jueces auxiliares.':
-    'Real school-tournament cases where you must decide what to do, with the FIDE rule that backs it. For students who will be assistant referees.',
-  '8 casos con explicación':'8 cases with explanation',
-  'Imprimibles':'Printables',
-  'Materiales para imprimir gratis: tablero, fichas para recortar (cartas), planilla en blanco y hojas de actividad para niños pequeños.':
-    'Free printable materials: a board, cut-out pieces (cards), a blank scoresheet and activity sheets for young children.',
-  'Para el aula sin presupuesto':'For the classroom on no budget',
-  'Mi nivel':'My level',
-  'Un test riguroso por áreas que verifica si vas empezando, si ya juegas o si dominas las reglas — y te recomienda exactamente qué practicar después.':
-    'A rigorous test by area that checks whether you\'re starting out, already play or master the rules — and recommends exactly what to practice next.',
-  'Principiante · Intermedio · Avanzado':'Beginner · Intermediate · Advanced',
-  '🏅 Tus logros':'🏅 Your achievements',
-  'Gana medallas mientras practicas, juegas y aprendes. Se guardan en este dispositivo (no se envía nada a ningún servidor).':
-    'Earn badges as you practice, play and learn. They are saved on this device (nothing is sent to any server).',
-  '👩‍🏫 Si eres maestro':'👩‍🏫 If you\'re a teacher',
-  'No necesitas saber jugar bien: la guía te lleva de la mano.':'You don\'t need to play well: the guide takes you by the hand.',
-  'En Pedagogía hallas métodos, adaptaciones por contexto y un planificador de clase.':
-    'In <a href="pedagogia.html">Pedagogy</a> you\'ll find methods, context adaptations and a lesson planner.',
-  'Trae el plan de 12 clases listo para copiar.':'It brings a 12-lesson plan ready to copy.',
-  'Usa las prácticas y la IA como tarea o estación de aula.':'Use the practice exercises and the AI as homework or a classroom station.',
-  '🧒 Si eres alumno':'🧒 If you\'re a student',
-  'Empieza por «Mi nivel» para saber dónde estás.':'Start with «My level» to see where you stand.',
-  'Resuelve las prácticas: son como acertijos.':'Solve the practice exercises: they\'re like puzzles.',
-  'Reta a la IA y trata de subir de nivel.':'Challenge the AI and try to level up.',
-  'Todo funciona en el celular, sin instalar nada.':'Everything works on the phone, with nothing to install.',
-  '📌 Aviso importante':'📌 Important notice',
-  'Este sitio es material educativo abierto, creado únicamente para enseñar y aprender ajedrez. Su propósito es didáctico y de práctica.':
-    'This site is <strong>open educational material</strong>, created solely to <strong>teach and learn chess</strong>. Its purpose is didactic and practice-based.',
-  '❌ No acredita nada: no otorga certificados, títulos, notas oficiales ni reconocimiento alguno.':
-    '❌ <strong>It accredits nothing:</strong> it grants no certificates, degrees, official grades or recognition of any kind.',
-  '🆓 Es gratuito y libre: cualquiera puede usarlo, copiarlo y compartirlo.':
-    '🆓 It is <strong>free and open</strong>: anyone can use it, copy it and share it.',
-  '🌐 Se publica y aloja con GitHub (GitHub Pages). El código es abierto y está en el repositorio.':
-    '🌐 It is published and hosted with <strong>GitHub</strong> (GitHub Pages). The code is open and in the repository.',
-  '🔒 No pide cuenta ni datos personales; nada de lo que haces aquí se guarda ni se envía.':
-    '🔒 It asks for no account or personal data; nothing you do here is stored or sent.'
-};
+window.PAGE_I18N={__title:'Chess in the Classroom · Educational chess platform'};
 </script>
+<script src="assets/chess.js"></script>
+<script src="assets/board.js"></script>
 <script src="assets/app.js"></script>
+<script>
+(function(){
+'use strict';
+var en=AA.lang()==='en';
+/* el salto del caballo en un tablero de 5 × 5 */
+var m=document.getElementById('mini'), saltos=[1,3,5,9,15,19,21,23], h='';
+for(var i=0;i<25;i++) h+='<i'+(saltos.indexOf(i)>=0?' class="d"':'')+'>'+(i===12?'<img src="assets/img/caballo.webp" alt="">':'')+'</i>';
+m.innerHTML=h;
+
+/* mate en una jugada: el rey está encerrado por sus propias piezas */
+var FEN='6rk/6pp/8/6N1/8/8/5PPP/6K1 w - - 0 1';
+var tx=document.getElementById('retoTx');
+function di(es,ing,cls){ tx.textContent=en?ing:es; tx.className='status '+(cls||''); }
+var tablero=new ChessBoard(document.getElementById('reto'),{fen:FEN,allowedSide:'w',onMove:function(){
+  if(Chess.status(tablero.state).result==='checkmate'){
+    di('¡Jaque mate! El rey quedó encerrado por sus propias piezas. En Prácticas hay 36 retos más.',
+       'Checkmate! The king was trapped by its own pieces. There are 36 more puzzles in Exercises.','win');
+    tablero.allowedSide='-'; if(window.celebrate) celebrate(document.getElementById('reto')); return;
+  }
+  di('Esa no da mate. Mira otra vez al caballo.','That is not mate. Look at the knight again.','lose');
+  setTimeout(function(){ tablero.setState(FEN); },700);
+}});
+di('Te toca: las blancas dan mate en una jugada. Toca una pieza y luego su casilla.','Your turn: white mates in one move. Tap a piece and then its square.');
+})();
+</script>
 </body>
 </html>

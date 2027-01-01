@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imprimibles · Ajedrez en el Aula</title>
 <meta name="description" content="Materiales para imprimir gratis: tablero de ajedrez, fichas para recortar (cartas), planilla en blanco y hojas de actividad para niños pequeños. Listos para el aula sin presupuesto.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
 /* ===== tarjeta contenedora (pantalla) ===== */
@@ -37,7 +35,7 @@
   padding:8px 24px;border-top:1px solid #e7e0d2;background:#faf7ef;
   font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:#a99c88}
 .cutline{display:flex;align-items:center;gap:10px;margin:2px 0 16px;color:#b0a691;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
-.cutline::before,.cutline::after{content:'✂';flex:0 0 auto;color:#c7bca4}
+.cutline::before,.cutline::after{content:'';flex:0 0 auto;color:#c7bca4}
 .cutline::before,.cutline::after{content:'';flex:1;border-top:1.6px dashed #c7bca4}
 
 /* --- tablero --- */
@@ -55,7 +53,7 @@
 @media(max-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
 .pcard{border-right:1.4px dashed #b7ad97;border-bottom:1.4px dashed #b7ad97;padding:11px 5px 10px;text-align:center;
   display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff}
-.pcard .g{font-size:36px;line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif}
+.pcard .g{font-size:36px;line-height:1;font-family:var(--piezas)}
 .pcard .g.w{-webkit-text-stroke:1.2px #1c1512;color:#fff}
 .pcard .n{font-family:var(--disp);font-weight:900;font-size:14px;line-height:1}
 .pcard .v{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;background:#1c1512;color:#fff !important;border-radius:999px;padding:2px 9px}
@@ -71,7 +69,7 @@
 
 /* --- actividad niños --- */
 .act-row{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;padding:12px 0;border-bottom:1.4px dashed #c7bca4}
-.act-row .g{font-size:34px;font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif;text-align:center;-webkit-text-stroke:1.1px #1c1512;color:#fff}
+.act-row .g{font-size:34px;font-family:var(--piezas);text-align:center;-webkit-text-stroke:1.1px #1c1512;color:#fff}
 .act-row .line{border-bottom:1.6px solid #1c1512;height:20px}
 .act-row .dots{display:flex;gap:7px;align-items:center}
 .act-row .dots i{width:15px;height:15px;border:1.5px solid #1c1512;border-radius:50%;display:block}
@@ -87,7 +85,7 @@
 
 @media print{
   body{background:#fff}
-  .nav,.foot,.no-print,.eyebrow,.disclaimer,.intro,.aa-help-btn,.aa-help-panel{display:none !important}
+  .wrap>h1,.nav,.foot,.no-print,.eyebrow,.disclaimer,.intro,.aa-help-btn,.aa-help-panel{display:none !important}
   .sheet-card{border:none;padding:0;margin:0;background:#fff}
   .sheet-card .head{display:none}
   .printable{page-break-after:always;border:1.2px solid #1c1512;box-shadow:none;border-radius:0}
@@ -102,19 +100,28 @@
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk on" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g on"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk on" href="imprimibles.html" aria-current="page"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -125,8 +132,8 @@
   <!-- TABLERO -->
   <div class="sheet-card">
     <div class="head no-print">
-      <div><h2 style="font-size:26px">🏁 Tablero de ajedrez</h2><p class="note">8 × 8 con coordenadas. Recórtalo y pégalo en cartulina.</p></div>
-      <button class="btn" onclick="printOnly('tablero')">🖨 Imprimir tablero</button>
+      <div><h2 style="font-size:26px">Tablero de ajedrez</h2><p class="note">8 × 8 con coordenadas. Recórtalo y pégalo en cartulina.</p></div>
+      <button class="btn" onclick="printOnly('tablero')">Imprimir tablero</button>
     </div>
     <div class="printable" id="m-tablero">
       <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:12px">Tablero de ajedrez · Ajedrez en el Aula</h3>
@@ -138,8 +145,8 @@
   <!-- FICHAS / CARTAS -->
   <div class="sheet-card">
     <div class="head no-print">
-      <div><h2 style="font-size:26px">🃏 Fichas para recortar (cartas)</h2><p class="note">Sirven como piezas de repuesto y como cartas para el juego de «reconocer la ficha».</p></div>
-      <button class="btn" onclick="printOnly('cartas')">🖨 Imprimir fichas</button>
+      <div><h2 style="font-size:26px">Fichas para recortar (cartas)</h2><p class="note">Sirven como piezas de repuesto y como cartas para el juego de «reconocer la ficha».</p></div>
+      <button class="btn" onclick="printOnly('cartas')">Imprimir fichas</button>
     </div>
     <div class="printable" id="m-cartas">
       <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:6px">Fichas de ajedrez para recortar</h3>
@@ -151,8 +158,8 @@
   <!-- PLANILLA -->
   <div class="sheet-card">
     <div class="head no-print">
-      <div><h2 style="font-size:26px">📝 Planilla en blanco</h2><p class="note">Para anotar la partida jugada por jugada. Practica la notación en papel.</p></div>
-      <button class="btn" onclick="printOnly('planilla')">🖨 Imprimir planilla</button>
+      <div><h2 style="font-size:26px">Planilla en blanco</h2><p class="note">Para anotar la partida jugada por jugada. Practica la notación en papel.</p></div>
+      <button class="btn" onclick="printOnly('planilla')">Imprimir planilla</button>
     </div>
     <div class="printable" id="m-planilla">
       <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:12px">Planilla de partida</h3>
@@ -168,22 +175,22 @@
   <!-- ACTIVIDAD NIÑOS -->
   <div class="sheet-card">
     <div class="head no-print">
-      <div><h2 style="font-size:26px">✏️ Hoja de actividad (niños pequeños)</h2><p class="note">Escribe el nombre de cada pieza. Colorea y aprende.</p></div>
-      <button class="btn" onclick="printOnly('actividad')">🖨 Imprimir actividad</button>
+      <div><h2 style="font-size:26px">Hoja de actividad (niños pequeños)</h2><p class="note">Escribe el nombre de cada pieza. Colorea y aprende.</p></div>
+      <button class="btn" onclick="printOnly('actividad')">Imprimir actividad</button>
     </div>
     <div class="printable" id="m-actividad">
       <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:6px">¿Cómo se llama cada pieza?</h3>
       <p style="text-align:center;font-size:12px;margin-bottom:14px" data-en="Name: ________________________  Grade: ______">Nombre: ________________________  Grado: ______</p>
       <div id="activity"></div>
-      <p style="margin-top:14px;font-size:12px">Pinta las piezas de tu color favorito. ¡Buen trabajo! ⭐</p>
+      <p style="margin-top:14px;font-size:12px">Pinta las piezas de tu color favorito. ¡Buen trabajo!</p>
     </div>
   </div>
 
   <!-- FICHA DEL DOCENTE -->
   <div class="sheet-card">
     <div class="head no-print">
-      <div><h2 style="font-size:26px">🧑‍🏫 Ficha del docente</h2><p class="note">Rúbrica de evaluación y lista de cotejo para observar en clase, sin exámenes escritos.</p></div>
-      <button class="btn" onclick="printOnly('docente')">🖨 Imprimir ficha</button>
+      <div><h2 style="font-size:26px">Ficha del docente</h2><p class="note">Rúbrica de evaluación y lista de cotejo para observar en clase, sin exámenes escritos.</p></div>
+      <button class="btn" onclick="printOnly('docente')">Imprimir ficha</button>
     </div>
     <div class="printable" id="m-docente">
       <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:6px">Evaluación de ajedrez · sin examen escrito</h3>
@@ -214,8 +221,8 @@
   <!-- HOJA DE MINI-JUEGOS -->
   <div class="sheet-card">
     <div class="head no-print">
-      <div><h2 style="font-size:26px">🎲 Hoja de mini-juegos</h2><p class="note">Seis juegos cortos para la clase, listos para pegar en la pared.</p></div>
-      <button class="btn" onclick="printOnly('juegos')">🖨 Imprimir mini-juegos</button>
+      <div><h2 style="font-size:26px">Hoja de mini-juegos</h2><p class="note">Seis juegos cortos para la clase, listos para pegar en la pared.</p></div>
+      <button class="btn" onclick="printOnly('juegos')">Imprimir mini-juegos</button>
     </div>
     <div class="printable" id="m-juegos">
       <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:12px">Mini-juegos de ajedrez para el aula</h3>
@@ -234,8 +241,8 @@
   <!-- DIPLOMA -->
   <div class="sheet-card">
     <div class="head no-print">
-      <div><h2 style="font-size:26px">🏅 Diploma de participación</h2><p class="note">Un recuerdo para cerrar el torneo interno. No es un título oficial.</p></div>
-      <button class="btn" onclick="printOnly('diploma')">🖨 Imprimir diploma</button>
+      <div><h2 style="font-size:26px">Diploma de participación</h2><p class="note">Un recuerdo para cerrar el torneo interno. No es un título oficial.</p></div>
+      <button class="btn" onclick="printOnly('diploma')">Imprimir diploma</button>
     </div>
     <div class="printable" id="m-diploma">
       <div class="diploma">
@@ -265,21 +272,21 @@ window.PAGE_I18N={
   'Materiales para imprimir':'Materials to print',
   'Todo lo que necesitas en papel: un tablero, fichas para recortar (que sirven de cartas para reconocer las piezas), una planilla en blanco y hojas de actividad para los más pequeños. Usa el botón Imprimir de cada material. Consejo: plastifícalos con cinta y duran todo el año.':
     'Everything you need on paper: a board, cut-out pieces (that double as cards to recognize the pieces), a blank scoresheet and activity sheets for the youngest. Use each material\'s <strong>Print</strong> button. Tip: laminate them with tape and they last all year.',
-  '🏁 Tablero de ajedrez':'🏁 Chess board','8 × 8 con coordenadas. Recórtalo y pégalo en cartulina.':'8 × 8 with coordinates. Cut it out and glue it on cardstock.',
-  '🖨 Imprimir tablero':'🖨 Print board','Tablero de ajedrez · Ajedrez en el Aula':'Chess board · Chess in the Classroom',
+  'Tablero de ajedrez':'Chess board','8 × 8 con coordenadas. Recórtalo y pégalo en cartulina.':'8 × 8 with coordinates. Cut it out and glue it on cardstock.',
+  'Imprimir tablero':'Print board','Tablero de ajedrez · Ajedrez en el Aula':'Chess board · Chess in the Classroom',
   'Recuerda: la casilla clara siempre queda a tu derecha.':'Remember: the light square always goes on your right.',
-  '🃏 Fichas para recortar (cartas)':'🃏 Cut-out pieces (cards)','Sirven como piezas de repuesto y como cartas para el juego de «reconocer la ficha».':'They serve as spare pieces and as cards for the «recognize the piece» game.',
-  '🖨 Imprimir fichas':'🖨 Print pieces','Fichas de ajedrez para recortar':'Chess pieces to cut out',
+  'Fichas para recortar (cartas)':'Cut-out pieces (cards)','Sirven como piezas de repuesto y como cartas para el juego de «reconocer la ficha».':'They serve as spare pieces and as cards for the «recognize the piece» game.',
+  'Imprimir fichas':'Print pieces','Fichas de ajedrez para recortar':'Chess pieces to cut out',
   'Recorta por la línea punteada. Juego de cartas: reparte, y cada quien dice el nombre y cómo se mueve la pieza que le tocó.':'Cut along the dotted line. Card game: deal them out, and each person says the name and how their piece moves.',
-  '📝 Planilla en blanco':'📝 Blank scoresheet','Para anotar la partida jugada por jugada. Practica la notación en papel.':'To record the game move by move. Practice notation on paper.',
-  '🖨 Imprimir planilla':'🖨 Print scoresheet','Planilla de partida':'Game scoresheet',
+  'Planilla en blanco':'Blank scoresheet','Para anotar la partida jugada por jugada. Practica la notación en papel.':'To record the game move by move. Practice notation on paper.',
+  'Imprimir planilla':'Print scoresheet','Planilla de partida':'Game scoresheet',
   'Blancas':'White','Negras':'Black',
   'Resultado: 1–0 ½–½ 0–1 Firma blancas: ________ Firma negras: ________':'Result: 1–0 ½–½ 0–1     White signature: ________  Black signature: ________',
-  '✏️ Hoja de actividad (niños pequeños)':'✏️ Activity sheet (young children)','Escribe el nombre de cada pieza. Colorea y aprende.':'Write the name of each piece. Color and learn.',
-  '🖨 Imprimir actividad':'🖨 Print activity','¿Cómo se llama cada pieza?':'What is each piece called?',
-  'Pinta las piezas de tu color favorito. ¡Buen trabajo! ⭐':'Color the pieces in your favorite color. Good job! ⭐',
-  '🧑‍🏫 Ficha del docente':'🧑‍🏫 Teacher sheet','Rúbrica de evaluación y lista de cotejo para observar en clase, sin exámenes escritos.':'Assessment rubric and checklist to observe in class, with no written exams.',
-  '🖨 Imprimir ficha':'🖨 Print sheet','Evaluación de ajedrez · sin examen escrito':'Chess assessment · no written exam',
+  'Hoja de actividad (niños pequeños)':'Activity sheet (young children)','Escribe el nombre de cada pieza. Colorea y aprende.':'Write the name of each piece. Color and learn.',
+  'Imprimir actividad':'Print activity','¿Cómo se llama cada pieza?':'What is each piece called?',
+  'Pinta las piezas de tu color favorito. ¡Buen trabajo!':'Color the pieces in your favorite color. Good job!',
+  'Ficha del docente':'Teacher sheet','Rúbrica de evaluación y lista de cotejo para observar en clase, sin exámenes escritos.':'Assessment rubric and checklist to observe in class, with no written exams.',
+  'Imprimir ficha':'Print sheet','Evaluación de ajedrez · sin examen escrito':'Chess assessment · no written exam',
   'Rúbrica (marca el nivel de cada estudiante)':'Rubric (mark each student\'s level)',
   'Estudiante':'Student','Inicial':'Initial','En proceso':'In progress','Logrado':'Achieved',
   'Inicial: reconoce las piezas y mueve al menos tres. En proceso: mueve todo bien pero olvida reglas especiales o el jaque. Logrado: juega una partida completa sin jugadas ilegales y reconoce el jaque mate.':
@@ -288,8 +295,8 @@ window.PAGE_I18N={
   'Da la mano al empezar y al terminar':'Shakes hands at the start and end','Juega en silencio y respeta el turno':'Plays quietly and respects turns',
   'Acepta perder sin desarmar el tablero':'Accepts losing without knocking over the board','Ayuda a un compañero que va empezando':'Helps a classmate who is starting out',
   'Piensa antes de tocar la pieza':'Thinks before touching the piece',
-  '🎲 Hoja de mini-juegos':'🎲 Mini-games sheet','Seis juegos cortos para la clase, listos para pegar en la pared.':'Six short games for class, ready to stick on the wall.',
-  '🖨 Imprimir mini-juegos':'🖨 Print mini-games','Mini-juegos de ajedrez para el aula':'Chess mini-games for the classroom',
+  'Hoja de mini-juegos':'Mini-games sheet','Seis juegos cortos para la clase, listos para pegar en la pared.':'Six short games for class, ready to stick on the wall.',
+  'Imprimir mini-juegos':'Print mini-games','Mini-juegos de ajedrez para el aula':'Chess mini-games for the classroom',
   'Juego':'Game','Cómo se juega y qué enseña':'How to play and what it teaches',
   'Carrera de peones':'Pawn race','Solo los 8 peones por bando. Gana quien cruce primero o deje al rival sin jugadas. Enseña avance, captura y bloqueo.':'Only the 8 pawns per side. Whoever crosses first or leaves the opponent with no moves wins. Teaches advancing, capturing and blocking.',
   'Duelo de torres':'Rook duel','Una torre por bando en esquinas opuestas. Gana quien capture primero. Enseña el movimiento recto y anticipar el peligro.':'One rook per side in opposite corners. Whoever captures first wins. Teaches straight movement and anticipating danger.',
@@ -297,8 +304,8 @@ window.PAGE_I18N={
   'Alfiles contra peones':'Bishops vs pawns','Dos alfiles contra cuatro peones. Los peones ganan si uno corona. Enseña diagonales largas y control de casillas.':'Two bishops against four pawns. The pawns win if one promotes. Teaches long diagonals and square control.',
   'Mate de la escalera':'Ladder mate','Dos torres contra un rey solo. Empújalo al borde escalón por escalón. Enseña el primer mate que se domina.':'Two rooks against a lone king. Push it to the edge step by step. Teaches the first mate you master.',
   'Rey y dama contra rey':'King and queen vs king','Dar mate sin ahogar (si ahogas, pierdes). Enseña el mate básico y a cuidar el ahogado.':'Give mate without stalemate (if you stalemate, you draw). Teaches the basic mate and to watch for stalemate.',
-  '🏅 Diploma de participación':'🏅 Participation diploma','Un recuerdo para cerrar el torneo interno. No es un título oficial.':'A keepsake to close the internal tournament. It is not an official title.',
-  '🖨 Imprimir diploma':'🖨 Print diploma','Diploma de participación':'Participation diploma','Ajedrez en el Aula · Torneo interno':'Chess in the Classroom · Internal tournament',
+  'Diploma de participación':'Participation diploma','Un recuerdo para cerrar el torneo interno. No es un título oficial.':'A keepsake to close the internal tournament. It is not an official title.',
+  'Imprimir diploma':'Print diploma','Diploma de participación':'Participation diploma','Ajedrez en el Aula · Torneo interno':'Chess in the Classroom · Internal tournament',
   'Se entrega a:':'Awarded to:','por jugar con esfuerzo, respetar el turno y dar la mano al terminar.':'for playing with effort, respecting turns and shaking hands at the end.',
   'Recuerdo educativo, sin carácter oficial ni acreditación.':'Educational keepsake, with no official standing or accreditation.',
   'Solo para enseñar y aprender. Material educativo abierto y gratuito. No otorga certificados ni acreditación. Publicado con GitHub Pages.':

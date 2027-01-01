@@ -10,27 +10,27 @@
 'use strict';
 var LS_ROLE='aa_role', LS_PROG='aa_prog', LS_LEVEL='aa_level';
 
+/* icono de la familia del sitio (los dibujos están en base.css) */
+function ICO(n){ return '<i class="i i-'+n+'" aria-hidden="true"></i>'; }
+
 /* ---------- almacenamiento seguro (por si el navegador lo bloquea) ---------- */
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
 /* ---------- ROL ---------- */
 var ROLES={
-  maestro:{icon:'👩‍🏫', label:'Maestro',
-    nav:['guia','pedagogia','reglas','imprimibles','arbitraje','practicas','estrategias','aperturas','jugar','ruta','nivel','aprende'],
+  maestro:{icono:'graduation-cap', label:'Maestro',
     // el maestro ve todo
     allow:null,
-    hero:'Bienvenido, maestro. Aquí tienes la guía, la pedagogía, el reglamento, los imprimibles y las prácticas para llevar el ajedrez a tu aula, aunque nunca hayas jugado.'},
-  estudiante:{icon:'🧒', label:'Estudiante',
-    nav:['aprende','practicas','jugar','ruta','estrategias','aperturas','nivel','reglas','arbitraje'],
+    hero:'Aquí tienes la guía, la pedagogía, los imprimibles y las prácticas para llevar el ajedrez a tu aula, aunque nunca hayas jugado.'},
+  estudiante:{icono:'backpack', label:'Estudiante',
     // el estudiante no ve material docente (guía, pedagogía, imprimibles)
     allow:['aprende','practicas','jugar','ruta','estrategias','aperturas','nivel','reglas','arbitraje'],
-    hero:'¡Hola! Aprende, practica, juega contra la computadora y descubre tu nivel. Todo es como un juego: gana medallas y avanza en tu ruta.'},
-  nino:{icon:'🧸', label:'Niño pequeño',
-    nav:['aprende','jugar','practicas','ruta','reglas'],
+    hero:'Aprende, practica, juega contra la computadora y descubre tu nivel. Gana medallas y avanza en tu ruta.'},
+  nino:{icono:'blocks', label:'Niño pequeño',
     // para los pequeños, solo lo esencial y divertido
     allow:['aprende','jugar','practicas','ruta','reglas'],
-    hero:'¡Vamos a jugar! Conoce las piezas, mira cómo se mueven y diviértete con los juegos. No necesitas saber nada todavía.'}
+    hero:'Conoce las piezas, mira cómo se mueven y diviértete con los juegos. No necesitas saber nada todavía.'}
 };
 function getRole(){ var r=lsGet(LS_ROLE); return ROLES[r]?r:null; }
 function setRole(r){ if(ROLES[r]){ lsSet(LS_ROLE,r); applyRole(); } }
@@ -41,107 +41,87 @@ function applyRole(){
   var r=getRole();
   document.body.setAttribute('data-role', r||'');
   var allow = r ? ROLES[r].allow : null; // null = ver todo
-  // ---- reordena y filtra la navegación ----
+  // ---- navegación: muestra solo lo que sirve a ese rol ----
+  // (con clase, no con estilo, para que el menú del teléfono tampoco lo revele)
+  var visible=function(a){ return !allow || allow.indexOf(base(a.getAttribute('href')))>=0; };
   var navIn=document.querySelector('.nav-in');
   if(navIn){
-    ensureExplorerLink(navIn);
-    var order=(r?ROLES[r].nav:null);
-    var links=Array.prototype.slice.call(navIn.querySelectorAll('a.lnk'));
-    if(order){
-      links.sort(function(a,b){
-        var ia=order.indexOf(base(a.getAttribute('href'))); var ib=order.indexOf(base(b.getAttribute('href')));
-        if(ia<0)ia=99; if(ib<0)ib=99; return ia-ib;
+    Array.prototype.forEach.call(navIn.querySelectorAll('.nav-g'),function(g){
+      var n=0;
+      Array.prototype.forEach.call(g.querySelectorAll('a.lnk'),function(a){
+        var v=visible(a); a.classList.toggle('role-hidden',!v); if(v) n++;
       });
-      links.forEach(function(l){ navIn.appendChild(l); });
-    }
-    // oculta las secciones no permitidas para el rol (con clase, no estilo,
-    // para que el menú móvil abierto tampoco las revele)
-    links.forEach(function(l){
-      var b=base(l.getAttribute('href'));
-      l.classList.toggle('role-hidden', !!(allow && allow.indexOf(b)<0));
+      g.classList.toggle('role-hidden',!n);
     });
-    ensureBurger(navIn);
-    ensureRoleChip(navIn, r);
-    ensureLangChip(navIn);
+    ensureTools(navIn, r);
   }
-  // ---- reordena y filtra las tarjetas del inicio ----
-  var cards=document.querySelector('.section-cards');
-  if(cards && r){
-    var order2=ROLES[r].nav;
-    var kids=Array.prototype.slice.call(cards.children);
-    kids.sort(function(a,b){
-      var ha=a.getAttribute('href'), hb=b.getAttribute('href');
-      var ia=ha?order2.indexOf(base(ha)):99, ib=hb?order2.indexOf(base(hb)):99;
-      if(ia<0)ia=98; if(ib<0)ib=98; return ia-ib;
+  // ---- portada: la misma regla para sus secciones ----
+  var inicio=document.getElementById('secciones');
+  if(inicio){
+    Array.prototype.forEach.call(inicio.querySelectorAll('.bloque'),function(b){
+      var n=0;
+      Array.prototype.forEach.call(b.querySelectorAll('a[data-sec]'),function(a){ var v=visible(a); a.hidden=!v; if(v) n++; });
+      b.hidden=!n;
     });
-    kids.forEach(function(k){ cards.appendChild(k); });
-    // oculta las tarjetas de secciones no permitidas (deja las que no son enlaces)
-    kids.forEach(function(k){
-      var h=k.getAttribute('href');
-      if(h && allow) k.style.display = (allow.indexOf(base(h))<0) ? 'none' : '';
-      else if(h) k.style.display='';
-    });
+    // el maestro encuentra primero lo suyo
+    var ens=inicio.querySelector('#ensenar');
+    if(ens){ if(r==='maestro') inicio.insertBefore(ens,inicio.firstChild); else inicio.appendChild(ens); }
   }
-  // ---- personaliza el hero del inicio ----
+  Array.prototype.forEach.call(document.querySelectorAll('.rm-opts button[data-role]'),function(b){
+    b.setAttribute('aria-pressed', b.dataset.role===r ? 'true':'false');
+  });
+  // ---- personaliza el texto de la portada ----
   var heroLead=document.getElementById('heroLead');
-  if(heroLead && r){ heroLead.textContent=ROLES[r].hero; }
+  if(heroLead && r){ heroLead.textContent=t(ROLES[r].hero); heroLead.removeAttribute('data-en'); }
   // ---- muestra el muro de medallas si existe ----
   renderBadges();
 }
 
-/* Inserta el enlace «Aperturas» en la barra si la página no lo trae todavía,
-   para que aparezca en todo el sitio sin editar cada página a mano. */
-function ensureExplorerLink(navIn){
-  if(navIn.querySelector('a.lnk[href="aperturas.html"]')) { markExplorerActive(navIn); return; }
-  var a=document.createElement('a'); a.className='lnk'; a.href='aperturas.html'; a.textContent='Aperturas';
-  var after=navIn.querySelector('a.lnk[href="estrategias.html"]');
-  if(after && after.nextSibling) navIn.insertBefore(a, after.nextSibling);
-  else if(after) navIn.appendChild(a);
-  else {
-    var burgerEtc=navIn.querySelector('.nav-burger,.role-chip');
-    if(burgerEtc) navIn.insertBefore(a, burgerEtc); else navIn.appendChild(a);
-  }
-  markExplorerActive(navIn);
+/* ---------- BARRA: botón de menú (teléfono), rol e idioma ----------
+   Los grupos son <details> escritos en cada página: abren sin JavaScript.
+   Aquí solo se añade la comodidad: uno abierto a la vez, Escape y clic fuera. */
+var ANCHO_MENU='(max-width:980px)';
+function navGroups(navIn){ return Array.prototype.slice.call(navIn.querySelectorAll('.nav-g')); }
+function closeGroups(navIn, except){ navGroups(navIn).forEach(function(g){ if(g!==except) g.open=false; }); }
+function setMenu(navIn, open){
+  var b=document.getElementById('navBurger');
+  navIn.classList.toggle('open',open);
+  b.setAttribute('aria-expanded',open?'true':'false');
+  b.setAttribute('aria-label',t(open?'Cerrar el menú':'Abrir el menú'));
+  b.innerHTML=ICO(open?'x':'menu');
+  navGroups(navIn).forEach(function(g){ g.open=open; });   // en el teléfono se ve todo de una vez
 }
-function markExplorerActive(navIn){
-  if(base(location.pathname)!=='aperturas') return;
-  var a=navIn.querySelector('a.lnk[href="aperturas.html"]'); if(a) a.classList.add('on');
-}
-
-/* botón hamburguesa para móviles: colapsa los enlaces */
-function ensureBurger(navIn){
-  var burger=document.getElementById('navBurger');
-  if(!burger){
-    burger=document.createElement('button');
-    burger.id='navBurger'; burger.className='nav-burger'; burger.type='button';
-    burger.setAttribute('aria-label','Abrir el menú'); burger.setAttribute('aria-expanded','false');
-    burger.innerHTML='☰';
-    burger.addEventListener('click',function(){
-      var open=navIn.classList.toggle('open');
-      burger.setAttribute('aria-expanded', open?'true':'false');
-      burger.innerHTML=open?'✕':'☰';
+function ensureTools(navIn, r){
+  var box=navIn.querySelector('.nav-tools');
+  if(!box){
+    navIn.classList.add('js');
+    box=document.createElement('div'); box.className='nav-tools';
+    box.innerHTML='<button id="roleChip" class="role-chip" type="button" aria-haspopup="dialog"></button>'+
+      '<button id="langChip" class="role-chip" type="button"></button>'+
+      '<button id="navBurger" class="nav-burger" type="button" aria-controls="navGroups"></button>';
+    navIn.appendChild(box);
+    var small=function(){ return matchMedia(ANCHO_MENU).matches; };
+    box.querySelector('#roleChip').addEventListener('click',function(){ openRoleModal(false); });
+    box.querySelector('#langChip').addEventListener('click',function(){ setLang(getLang()==='en'?'es':'en'); });
+    box.querySelector('#navBurger').addEventListener('click',function(){ setMenu(navIn,!navIn.classList.contains('open')); });
+    navGroups(navIn).forEach(function(g){
+      g.addEventListener('toggle',function(){ if(g.open && !small()) closeGroups(navIn,g); });
     });
-    // colapsa al tocar un enlace
-    navIn.addEventListener('click',function(e){
-      if(e.target.closest('a.lnk')){ navIn.classList.remove('open'); burger.setAttribute('aria-expanded','false'); burger.innerHTML='☰'; }
+    document.addEventListener('click',function(e){ if(!small() && !e.target.closest('.nav-g')) closeGroups(navIn); });
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape') return;
+      if(small()){ if(navIn.classList.contains('open')){ setMenu(navIn,false); document.getElementById('navBurger').focus(); } return; }
+      var g=navIn.querySelector('.nav-g[open]'); if(g){ g.open=false; g.querySelector('summary').focus(); }
     });
+    matchMedia(ANCHO_MENU).addListener(function(){ setMenu(navIn,false); });
+    setMenu(navIn,false);
+    var lang=box.querySelector('#langChip');
+    lang.innerHTML=ICO('languages')+'<span>'+(getLang()==='en'?'ES':'EN')+'</span>';
+    lang.setAttribute('aria-label', getLang()==='en'?'Cambiar a español':'Switch to English');
   }
-  navIn.appendChild(burger);
-}
-
-/* chip de rol en la barra: muestra el rol y permite cambiarlo */
-function ensureRoleChip(navIn, r){
   var chip=document.getElementById('roleChip');
-  if(!chip){
-    chip=document.createElement('button');
-    chip.id='roleChip'; chip.className='role-chip'; chip.type='button';
-    chip.setAttribute('aria-haspopup','dialog');
-    chip.addEventListener('click',function(){ openRoleModal(false); });
-    navIn.appendChild(chip);
-  } else { navIn.appendChild(chip); }
-  chip.innerHTML = r ? (ROLES[r].icon+' '+t(ROLES[r].label)+' <span aria-hidden="true">▾</span>')
-                     : ('👤 '+t('Elegir rol'));
-  chip.setAttribute('aria-label', r ? ('Rol: '+t(ROLES[r].label)) : t('Elegir rol'));
+  chip.innerHTML=ICO(r?ROLES[r].icono:'user-round')+'<span class="tx">'+t(r?ROLES[r].label:'Elegir rol')+'</span>';
+  chip.setAttribute('aria-label', r ? (t('Rol')+': '+t(ROLES[r].label)+'. '+t('Cambiar')) : t('Elegir rol'));
 }
 
 /* ---------- MODAL DE ROL (accesible) ---------- */
@@ -173,19 +153,24 @@ function modalKeydown(e){
     else { if(i===f.length-1){ e.preventDefault(); f[0].focus(); } }
   }
 }
+/* peón, caballo y rey: cada quien empieza en su casilla */
+function roleButtons(){
+  return [['nino','peon','Niño pequeño','Aprende jugando desde cero'],
+          ['estudiante','caballo','Estudiante','Practica, juega y sube de nivel'],
+          ['maestro','rey','Maestro','Guía, pedagogía e imprimibles']].map(function(o){
+    return '<button data-role="'+o[0]+'" type="button" aria-pressed="'+(getRole()===o[0])+'">'+
+      '<img src="assets/img/'+o[1]+'.webp" alt=""><b>'+t(o[2])+'</b><small>'+t(o[3])+'</small></button>';
+  }).join('');
+}
 function buildModal(){
   var ov=document.createElement('div');
   ov.id='roleModal'; ov.className='rm-overlay';
   ov.innerHTML=
     '<div class="rm-box" role="dialog" aria-modal="true" aria-labelledby="rmTitle" aria-describedby="rmDesc">'+
-      '<h2 id="rmTitle" style="font-size:clamp(22px,4vw,32px)">'+t('¿Quién eres?')+'</h2>'+
-      '<p id="rmDesc" class="note" style="margin:.3em 0 1em">'+t('Elige tu rol para acomodar la página a lo que necesitas. Puedes cambiarlo cuando quieras.')+'</p>'+
-      '<div class="rm-opts">'+
-        '<button data-role="maestro" type="button"><span class="rm-ic">👩‍🏫</span><b>'+t('Maestro')+'</b><small>'+t('Guía, reglamento e imprimibles')+'</small></button>'+
-        '<button data-role="estudiante" type="button"><span class="rm-ic">🧒</span><b>'+t('Estudiante')+'</b><small>'+t('Practica, juega y sube de nivel')+'</small></button>'+
-        '<button data-role="nino" type="button"><span class="rm-ic">🧸</span><b>'+t('Niño pequeño')+'</b><small>'+t('Aprende jugando desde cero')+'</small></button>'+
-      '</div>'+
-      '<button class="rm-skip btn ghost sm" type="button" style="margin-top:14px">'+t('Ahora no')+'</button>'+
+      '<h2 id="rmTitle">'+t('¿Quién eres?')+'</h2>'+
+      '<p id="rmDesc" class="note" style="margin-bottom:18px">'+t('Elige tu rol para acomodar la página a lo que necesitas. Puedes cambiarlo cuando quieras.')+'</p>'+
+      '<div class="rm-opts">'+roleButtons()+'</div>'+
+      '<button class="rm-skip btn ghost sm" type="button" style="margin-top:18px">'+t('Ahora no')+'</button>'+
     '</div>';
   ov.addEventListener('click',function(e){ if(e.target===ov) closeRoleModal(); });
   ov.querySelectorAll('button[data-role]').forEach(function(b){
@@ -197,14 +182,14 @@ function buildModal(){
 
 /* ---------- PROGRESO Y MEDALLAS ---------- */
 var BADGES=[
-  {id:'aprende', icon:'🧸', label:'Explorador', desc:'Jugaste a conocer las piezas'},
-  {id:'memoria', icon:'🃏', label:'Buena memoria', desc:'Ganaste el juego de memoria'},
-  {id:'practica', icon:'🧩', label:'Primer acierto', desc:'Resolviste un ejercicio'},
-  {id:'notacion', icon:'🔤', label:'Sé anotar', desc:'Acertaste una notación'},
-  {id:'estrategia',icon:'♟️', label:'Estratega', desc:'Aplicaste una estrategia'},
-  {id:'gana', icon:'🏆', label:'Ganador', desc:'Le ganaste a la IA'},
-  {id:'nivel', icon:'🎯', label:'Me conozco', desc:'Completaste el test de nivel'},
-  {id:'arbitro', icon:'⚖️', label:'Juez justo', desc:'Aprobaste las prácticas de árbitro'}
+  {id:'aprende', icon:ICO('blocks'), label:'Explorador', desc:'Jugaste a conocer las piezas'},
+  {id:'memoria', icon:ICO('layers'), label:'Buena memoria', desc:'Ganaste el juego de memoria'},
+  {id:'practica', icon:ICO('puzzle'), label:'Primer acierto', desc:'Resolviste un ejercicio'},
+  {id:'notacion', icon:ICO('case-sensitive'), label:'Sé anotar', desc:'Acertaste una notación'},
+  {id:'estrategia',icon:ICO('swords'), label:'Estratega', desc:'Aplicaste una estrategia'},
+  {id:'gana', icon:ICO('trophy'), label:'Ganador', desc:'Le ganaste a la IA'},
+  {id:'nivel', icon:ICO('target'), label:'Me conozco', desc:'Completaste el test de nivel'},
+  {id:'arbitro', icon:ICO('scale'), label:'Juez justo', desc:'Aprobaste las prácticas de árbitro'}
 ];
 function getProg(){ try{ return JSON.parse(lsGet(LS_PROG)||'{}'); }catch(e){ return {}; } }
 function award(id){
@@ -216,12 +201,12 @@ function award(id){
 }
 function toast(id){
   var b=BADGES.filter(function(x){return x.id===id;})[0]; if(!b) return;
-  var t=document.createElement('div'); t.className='badge-toast';
-  t.innerHTML='<span class="bt-ic">'+b.icon+'</span><div><b>¡Medalla nueva!</b><br>'+b.label+'</div>';
-  document.body.appendChild(t);
-  requestAnimationFrame(function(){ t.classList.add('on'); });
-  setTimeout(function(){ t.classList.remove('on'); setTimeout(function(){t.remove();},400); }, 3200);
-  if(global.celebrate) global.celebrate(t);
+  var box=document.createElement('div'); box.className='badge-toast'; box.setAttribute('role','status');
+  box.innerHTML='<span class="bt-ic">'+b.icon+'</span><div><b>'+t('¡Medalla nueva!')+'</b><br>'+t(b.label)+'</div>';
+  document.body.appendChild(box);
+  requestAnimationFrame(function(){ box.classList.add('on'); });
+  setTimeout(function(){ box.classLisbox.remove('on'); setTimeout(function(){box.remove();},400); }, 3200);
+  if(global.celebrate) global.celebrate(box);
 }
 function renderBadges(){
   var wall=document.getElementById('badgeWall'); if(!wall) return;
@@ -230,8 +215,8 @@ function renderBadges(){
   BADGES.forEach(function(b){
     var got=!!p[b.id];
     var d=document.createElement('div'); d.className='badge'+(got?' got':'');
-    d.innerHTML='<span class="b-ic">'+b.icon+'</span><span class="b-lb">'+b.label+'</span>';
-    d.title=b.desc+(got?' ✓':' (bloqueada)');
+    d.innerHTML='<span class="b-ic">'+b.icon+'</span><span class="b-lb">'+t(b.label)+'</span>';
+    d.title=t(b.desc)+(got?'':' ('+t('por ganar')+')');
     wall.appendChild(d);
   });
   var n=BADGES.filter(function(b){return p[b.id];}).length;
@@ -290,8 +275,8 @@ function logoMark(fg,bg,noBook){
     (noBook?'':'<path fill="'+fg+'" d="'+MARK.book+'"/><path d="M32 52.6V60.4" stroke="'+bg+'" stroke-width="1.6"/>');
 }
 var LOGO_SVG='<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">'+
-  '<rect width="64" height="64" rx="14" fill="#3F6B4C"/>'+
-  '<g transform="translate(2.6 2.9) scale(.92)">'+logoMark('#F6ECD6','#3F6B4C')+'</g></svg>';
+  '<rect width="64" height="64" rx="14" fill="#1F5F3B"/>'+
+  '<g transform="translate(2.6 2.9) scale(.92)">'+logoMark('#F6ECD6','#1F5F3B')+'</g></svg>';
 /* disponible para otras páginas (p. ej. membrete de imprimibles) */
 if(global.AA) global.AA.logoMark=logoMark;
 function injectBranding(){
@@ -299,8 +284,8 @@ function injectBranding(){
   if(!document.querySelector('link[rel="icon"]')){
     // en la pestaña del navegador se ve a 16 px: solo el caballo, más grande
     var uri='data:image/svg+xml,'+encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3F6B4C"/>'+
-      '<g transform="translate(-3.6 1.4) scale(1.16)">'+logoMark('#F6ECD6','#3F6B4C',true)+'</g></svg>');
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1F5F3B"/>'+
+      '<g transform="translate(-3.6 1.4) scale(1.16)">'+logoMark('#F6ECD6','#1F5F3B',true)+'</g></svg>');
     var link=document.createElement('link'); link.rel='icon'; link.type='image/svg+xml'; link.href=uri;
     document.head.appendChild(link);
   }
@@ -318,7 +303,7 @@ function injectBranding(){
     var mf=document.createElement('link'); mf.rel='manifest'; mf.href='manifest.webmanifest'; document.head.appendChild(mf);
   }
   if(!document.querySelector('meta[name="theme-color"]')){
-    var tc=document.createElement('meta'); tc.name='theme-color'; tc.content='#131C18'; document.head.appendChild(tc);
+    var tc=document.createElement('meta'); tc.name='theme-color'; tc.content='#173F2A'; document.head.appendChild(tc);
   }
   if(!document.querySelector('link[rel="apple-touch-icon"]')){
     var at=document.createElement('link'); at.rel='apple-touch-icon'; at.href='icon-180.png'; document.head.appendChild(at);
@@ -330,10 +315,10 @@ function injectBranding(){
    sin internet y sin IA: son explicaciones escritas, bilingües (ES/EN). */
 var HELP={
   _def:{es:['Toca cualquier tablero o tarjeta para empezar. Nada se guarda en servidores: todo ocurre en tu navegador.',
-            'Cambia el idioma (🌐) o tu rol (👤) desde la barra de arriba.',
+            'Cambia el idioma o tu rol con los botones de la barra de arriba.',
             'Puedes usar el sitio sin internet una vez que lo abras con conexión la primera vez.'],
         en:['Tap any board or card to begin. Nothing is stored on servers: everything happens in your browser.',
-            'Switch language (🌐) or your role (👤) from the top bar.',
+            'Switch the language or your role with the buttons in the top bar.',
             'You can use the site offline once you open it online the first time.']},
   index:{es:['Elige tu rol (maestro, estudiante o niño) para acomodar la página a lo que necesitas.',
              'Gana medallas al aprender, practicar y jugar. Se guardan en este dispositivo.'],
@@ -389,17 +374,17 @@ function injectHelper(){
   var btn=document.createElement('button');
   btn.className='aa-help-btn'; btn.type='button';
   btn.setAttribute('aria-label', t('Ayuda de esta página')); btn.setAttribute('aria-expanded','false');
-  btn.innerHTML='<span aria-hidden="true">💡</span>';
+  btn.innerHTML=ICO('circle-question-mark');
   var panel=document.createElement('div');
   panel.className='aa-help-panel'; panel.setAttribute('role','dialog'); panel.setAttribute('aria-label', t('Ayudante'));
   var en=getLang()==='en';
   var tips=(en?data.en:data.es).map(function(x){return '<li>'+x+'</li>';}).join('');
-  panel.innerHTML='<button class="hint-close" type="button" aria-label="'+t('Cerrar')+'">✕</button>'+
-    '<h4><span aria-hidden="true">🐴</span> '+t('Tu ayudante')+'</h4>'+
-    '<p>'+t('Consejos rápidos para esta página:')+'</p><ul>'+tips+'</ul>'+
+  panel.innerHTML='<button class="hint-close" type="button" aria-label="'+t('Cerrar')+'">'+ICO('x')+'</button>'+
+    '<h4>'+t('Ayuda')+'</h4>'+
+    '<ul>'+tips+'</ul>'+
     '<div class="hint-foot">'+t('Gratis · sin cuenta · sin internet')+'</div>';
   var open=false;
-  function setOpen(v){ open=v; panel.classList.toggle('on',v); btn.setAttribute('aria-expanded',v?'true':'false'); btn.innerHTML=v?'<span aria-hidden="true">✕</span>':'<span aria-hidden="true">💡</span>'; }
+  function setOpen(v){ open=v; panel.classList.toggle('on',v); btn.setAttribute('aria-expanded',v?'true':'false'); btn.innerHTML=ICO(v?'x':'circle-question-mark'); }
   btn.addEventListener('click',function(){ setOpen(!open); });
   panel.querySelector('.hint-close').addEventListener('click',function(){ setOpen(false); btn.focus(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open){ setOpen(false); btn.focus(); } });
@@ -440,7 +425,7 @@ function updateReadyNotice(reg){
   if(document.querySelector('.update-toast')) return;
   var box=document.createElement('div');
   box.className='offline-toast update-toast'; box.setAttribute('role','status');
-  box.innerHTML='<span class="ot-ic" aria-hidden="true">⟳</span>'+
+  box.innerHTML='<span class="ot-ic" aria-hidden="true">'+ICO('refresh-cw')+'</span>'+
     '<div><b>'+t('Nueva versión disponible')+'</b>'+
     '<small>'+t('Toca aquí para actualizar la página.')+'</small></div>';
   box.addEventListener('click', function(){
@@ -457,7 +442,7 @@ function offlineReadyNotice(){
   lsSet('aa_offline_shown','1');
   var box=document.createElement('div');
   box.className='offline-toast'; box.setAttribute('role','status');
-  box.innerHTML='<span class="ot-ic" aria-hidden="true">✓</span>'+
+  box.innerHTML='<span class="ot-ic" aria-hidden="true">'+ICO('circle-check')+'</span>'+
     '<div><b>'+t('Listo para usar sin internet')+'</b>'+
     '<small>'+t('Ya puedes desconectarte: la página seguirá funcionando.')+'</small></div>';
   document.body.appendChild(box);
@@ -471,7 +456,7 @@ function offlineReadyNotice(){
 function setupReveal(){
   if(typeof IntersectionObserver==='undefined') return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var sel='.card, .rule, .sec, .concept, .method, .move-mini, .badge-wall';
+  var sel='.card, .rule, .concept, .bloque';
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{threshold:.06, rootMargin:'0px 0px -40px 0px'});
@@ -496,6 +481,34 @@ var DICT={
   'Ayuda de esta página':'Help for this page','Ayudante':'Helper','Cerrar':'Close',
   'Tu ayudante':'Your helper','Consejos rápidos para esta página:':'Quick tips for this page:',
   'Gratis · sin cuenta · sin internet':'Free · no account · offline',
+  'Aprender':'Learn','Practicar':'Practice','Enseñar':'Teach',
+  'Aprende jugando':'Learn by playing','Conoce las piezas con juegos':'Meet the pieces through games',
+  'Todas, con tableros para tocar':'All of them, with boards to tap',
+  'Tácticas y planes paso a paso':'Tactics and plans, step by step',
+  'Explora más de 50 comienzos':'Explore more than 50 openings',
+  'Contra la computadora o en pareja':'Against the computer or in pairs',
+  'Ejercicios de fácil a difícil':'Exercises from easy to hard',
+  'Mi ruta':'My path','Avanza y gana medallas':'Move ahead and earn badges',
+  'Mi nivel':'My level','Un test para saber qué sigue':'A test to see what comes next',
+  'Casos reales de torneo escolar':'Real school-tournament cases',
+  'Guía docente':'Teacher guide','40 láminas para proyectar':'40 slides to project',
+  'Métodos y planificador de clase':'Methods and lesson planner',
+  'Tableros, fichas y diplomas':'Boards, pieces and diplomas',
+  'Abrir el menú':'Open the menu','Cerrar el menú':'Close the menu','Rol':'Role','Cambiar':'Change','Ayuda':'Help',
+  '¡Medalla nueva!':'New badge!','por ganar':'not earned yet',
+  'Explorador':'Explorer','Buena memoria':'Good memory','Primer acierto':'First solve','Sé anotar':'I can notate',
+  'Estratega':'Strategist','Ganador':'Winner','Me conozco':'I know myself','Juez justo':'Fair referee',
+  'Jugaste a conocer las piezas':'You played to meet the pieces','Ganaste el juego de memoria':'You won the memory game',
+  'Resolviste un ejercicio':'You solved an exercise','Acertaste una notación':'You got a notation right',
+  'Aplicaste una estrategia':'You applied a strategy','Le ganaste a la IA':'You beat the AI',
+  'Completaste el test de nivel':'You completed the level test','Aprobaste las prácticas de árbitro':'You passed the referee practice',
+  'Aquí tienes la guía, la pedagogía, los imprimibles y las prácticas para llevar el ajedrez a tu aula, aunque nunca hayas jugado.':
+    'Here you have the guide, the pedagogy, the printables and the exercises to bring chess to your classroom, even if you have never played.',
+  'Aprende, practica, juega contra la computadora y descubre tu nivel. Gana medallas y avanza en tu ruta.':
+    'Learn, practice, play the computer and find out your level. Earn badges and move along your path.',
+  'Conoce las piezas, mira cómo se mueven y diviértete con los juegos. No necesitas saber nada todavía.':
+    'Meet the pieces, see how they move and have fun with the games. You don’t need to know anything yet.',
+  'Guía, pedagogía e imprimibles':'Guide, pedagogy and printables',
   '¿Quién eres?':'Who are you?','Maestro':'Teacher','Estudiante':'Student','Niño pequeño':'Young child',
   'Guía, reglamento e imprimibles':'Guide, rules and printables','Practica, juega y sube de nivel':'Practice, play and level up',
   'Aprende jugando desde cero':'Learn by playing from scratch',
@@ -522,7 +535,7 @@ function applyLang(){
   document.documentElement.lang = en?'en':'es';
   if(!en) return; // el contenido base ya está en español
   // navegación
-  Array.prototype.slice.call(document.querySelectorAll('.nav-in a.lnk')).forEach(function(a){
+  Array.prototype.slice.call(document.querySelectorAll('.nav-g>summary,.nav a.lnk b,.nav a.lnk small')).forEach(function(a){
     var k=a.textContent.trim(); if(DICT[k]) a.textContent=DICT[k];
   });
   // marca: NO tocar el span del logo, solo el de "en el Aula"
@@ -568,17 +581,6 @@ function translateEls(){
     if(en!=null && normTxt(el.innerHTML)!==normTxt(en)) el.innerHTML=en;
   });
 }
-function ensureLangChip(navIn){
-  var chip=document.getElementById('langChip');
-  if(!chip){
-    chip=document.createElement('button'); chip.id='langChip'; chip.className='role-chip'; chip.type='button';
-    chip.style.background='var(--tinta3)'; chip.style.color='var(--marfil)';
-    chip.addEventListener('click',function(){ setLang(getLang()==='en'?'es':'en'); });
-    navIn.appendChild(chip);
-  } else { navIn.appendChild(chip); }
-  chip.textContent = getLang()==='en' ? '🌐 ES' : '🌐 EN';
-  chip.setAttribute('aria-label', getLang()==='en'?'Cambiar a español':'Switch to English');
-}
 
 /* ---------- ENLACE LEGAL EN EL PIE ---------- */
 function injectFooterLegal(){
@@ -600,15 +602,18 @@ function injectFooterLegal(){
 function init(){
   injectBranding();
   injectSkipLink();
+  // en la portada se elige el rol en la misma página, sin ventana que interrumpa
+  var doors=document.getElementById('puertas');
+  if(doors){
+    doors.innerHTML=roleButtons();
+    doors.addEventListener('click',function(e){ var b=e.target.closest('button[data-role]'); if(b) setRole(b.dataset.role); });
+  }
   applyRole();
   applyLang();
   injectFooterLegal();
   injectHelper();
   setupReveal();
   registerSW();
-  // primera visita al inicio: pregunta el rol
-  var isHome=!!document.querySelector('.section-cards');
-  if(isHome && !getRole()){ setTimeout(function(){ openRoleModal(true); }, 350); }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
 else init();

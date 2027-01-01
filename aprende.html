@@ -5,88 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprende jugando · Ajedrez en el Aula</title>
 <meta name="description" content="Para niñas y niños que aún no saben jugar: conoce las piezas, aprende cómo se mueven y juega a la memoria y a adivinar las fichas. Colorido y divertido.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
-.kids h1,.kids h2{color:var(--marfil)}
+.kids h1,.kids h2{color:var(--texto)}
 .tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
 .tabs2 button{font-family:var(--body);font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;
-  border:2px solid #33473C;background:var(--tinta2);color:var(--marfil);cursor:pointer;transition:.15s}
-.tabs2 button.on{background:var(--ambar);color:var(--tinta);border-color:var(--ambar)}
+  border:2px solid var(--linea);background:var(--hoja);color:var(--texto);cursor:pointer;transition:.15s}
+.tabs2 button.on{background:var(--ambar);color:var(--texto);border-color:var(--ambar)}
 .panel{display:none} .panel.on{display:block}
 /* Conoce las piezas */
 .pieces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:640px){.pieces-grid{grid-template-columns:repeat(2,1fr)}}
-.piece-card{background:var(--tinta2);border:2px solid #33473C;border-radius:18px;padding:16px;text-align:center;cursor:pointer;transition:.15s}
+.piece-card{background:var(--hoja);border:2px solid var(--linea);border-radius:18px;padding:16px;text-align:center;cursor:pointer;transition:.15s}
 .piece-card:hover{transform:translateY(-4px);border-color:var(--ambar)}
-.piece-card.sel{border-color:var(--ambar);background:#2A2119}
-.glyph{font-size:clamp(46px,12vw,72px);line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif}
+.piece-card.sel{border-color:var(--ambar);background:var(--calido)}
+.glyph{font-size:clamp(70px,17vw,104px);line-height:1;font-family:var(--piezas)}
 .piece-card .nm,.flip-face .nm{font-family:var(--disp);font-weight:900;font-size:22px;margin-top:4px}
-.piece-card .val,.flip-face .val{font-family:var(--mono);font-size:12.5px;color:var(--ambar);margin-top:2px}
+.piece-card .val,.flip-face .val{font-family:var(--mono);font-size:14.5px;color:var(--acento);margin-top:2px}
 #pieceGrid.pieces-grid{grid-template-columns:repeat(3,1fr)}
-#pieceGrid .flip-card{min-height:168px}
+#pieceGrid .flip-card{min-height:190px}
 .demo{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;margin-top:22px}
 @media(max-width:640px){.demo{grid-template-columns:1fr}}
 .demo .cb{max-width:300px}
 /* Quiz reconocer */
 .quiz-piece{font-size:clamp(70px,20vw,130px);text-align:center;line-height:1;margin:8px 0 16px;
-  font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif}
+  font-family:var(--piezas)}
 .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:520px;margin:0 auto}
 .answers button{font-family:var(--body);font-weight:800;font-size:18px;padding:16px;border-radius:14px;
-  border:2px solid #33473C;background:var(--tinta2);color:var(--marfil);cursor:pointer;transition:.15s}
-.answers button:hover{background:var(--tinta3)}
-.answers button.ok{background:#26402C;border-color:var(--selva-cl)}
-.answers button.no{background:#3A211C;border-color:var(--fuego)}
+  border:2px solid var(--linea);background:var(--hoja);color:var(--texto);cursor:pointer;transition:.15s}
+.answers button:hover{background:var(--hoja2)}
+.answers button.ok{background:var(--verde-suave);border-color:var(--verde)}
+.answers button.no{background:var(--rojo-suave);border-color:var(--rojo)}
 .stars{font-size:26px;letter-spacing:3px;text-align:center;min-height:34px}
 .big-fb{text-align:center;font-family:var(--disp);font-weight:900;font-size:clamp(22px,4vw,34px);min-height:1.3em}
 /* Memoria */
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:16px auto 0}
 @media(max-width:520px){.mem{grid-template-columns:repeat(3,1fr)}}
-.mcard{aspect-ratio:3/4;border-radius:14px;border:2px solid #33473C;background:var(--tinta3);cursor:pointer;
-  display:grid;place-items:center;font-size:clamp(28px,9vw,44px);font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif;
+.mcard{aspect-ratio:3/4;border-radius:14px;border:2px solid var(--linea);background:var(--hoja2);cursor:pointer;
+  display:grid;place-items:center;font-size:clamp(28px,9vw,44px);font-family:var(--piezas);
   color:transparent;transition:.2s;user-select:none}
-.mcard.up{background:var(--marfil2);color:var(--tinta)}
-.mcard.done{background:#26402C;color:var(--selva-cl);border-color:var(--selva-cl);cursor:default}
-.mcard .lbl{font-family:var(--body);font-weight:800;font-size:clamp(13px,3.4vw,17px);color:var(--tinta)}
-.mcard.done .lbl{color:var(--marfil2)}
+.mcard.up{background:var(--crema);color:var(--texto)}
+.mcard.done{background:var(--verde-suave);color:var(--verde);border-color:var(--verde);cursor:default}
+.mcard .lbl{font-family:var(--body);font-weight:800;font-size:clamp(13px,3.4vw,17px);color:var(--texto)}
+.mcard.done .lbl{color:var(--texto)}
 </style>
 </head>
 <body class="kids">
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk on" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g on"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk on" href="aprende.html" aria-current="page"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
   <div class="eyebrow">Aprende jugando · para los más pequeños</div>
   <h1 data-en="Let's meet<br>the pieces!">¡Vamos a conocer<br>las piezas!</h1>
-  <p class="lead" style="margin:.6em 0 0">Todavía no sabes jugar y está perfecto. Aquí vas a conocer a cada pieza, aprender cómo camina y jugar con ellas. Toca los botones y diviértete. 🎉</p>
+  <p class="lead" style="margin:.6em 0 0">Todavía no sabes jugar y está perfecto. Aquí vas a conocer a cada pieza, aprender cómo camina y jugar con ellas. Toca los botones y diviértete.</p>
 
   <div class="tabs2" id="tabs">
-    <button data-p="conoce" class="on">🧩 Conoce las piezas</button>
-    <button data-p="mueve">🚶 ¿Cómo se mueve?</button>
-    <button data-p="adivina">❓ Adivina la pieza</button>
-    <button data-p="memoria">🃏 Juego de memoria</button>
-    <button data-p="gloton">🐴 El caballo glotón</button>
+    <button data-p="conoce" class="on">Conoce las piezas</button>
+    <button data-p="mueve">¿Cómo se mueve?</button>
+    <button data-p="adivina">Adivina la pieza</button>
+    <button data-p="memoria">Juego de memoria</button>
+    <button data-p="gloton">El caballo glotón</button>
   </div>
 
   <!-- PANEL 1: CONOCE -->
   <div class="panel on" id="p-conoce">
     <p class="lead" style="margin-bottom:14px">Cada bando tiene 6 tipos de pieza. Toca una para ver su nombre y cuánto vale.</p>
     <div class="pieces-grid" id="pieceGrid"></div>
-    <div class="card warm" style="margin-top:18px"><p><em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">Truco:</em> el rey no tiene número porque no se puede cambiar por nada. ¡Si lo atrapan, se acaba el juego!</p></div>
+    <div class="card warm" style="margin-top:18px"><p><em class="k" style="font-style:normal;color:var(--acento);font-weight:800">Truco:</em> el rey no tiene número porque no se puede cambiar por nada. ¡Si lo atrapan, se acaba el juego!</p></div>
   </div>
 
   <!-- PANEL 2: MUEVE -->
@@ -111,7 +118,7 @@
       <div class="quiz-piece" id="qGlyph">♞</div>
       <div class="answers" id="qAnswers"></div>
       <div class="big-fb" id="qFb" style="margin-top:14px">&nbsp;</div>
-      <p class="mono" style="color:var(--selva-cl)"><span data-en="Correct in a row:">Aciertos seguidos:</span> <span id="qStreak">0</span></p>
+      <p class="mono" style="color:var(--verde)"><span data-en="Correct in a row:">Aciertos seguidos:</span> <span id="qStreak">0</span></p>
     </div>
   </div>
 
@@ -119,14 +126,14 @@
   <div class="panel" id="p-memoria">
     <p class="lead">Encuentra las parejas. Toca dos cartas para voltearlas. En <strong>Difícil</strong> tienes que emparejar cada pieza con <strong>cómo se mueve</strong>: ¡hay que saber jugar!</p>
     <div class="tabs2" id="memMode" style="margin:6px 0 12px">
-      <button data-m="nombres" class="on">🟢 Nombres</button>
-      <button data-m="mueve">🔴 Movimientos (difícil)</button>
-      <button data-m="ocho">🟣 8 parejas</button>
+      <button data-m="nombres" class="on">Nombres</button>
+      <button data-m="mueve">Movimientos (difícil)</button>
+      <button data-m="ocho">8 parejas</button>
     </div>
     <div style="text-align:center;margin:10px 0">
       <button class="btn" id="memReset">↻ Barajar de nuevo</button>
-      <span class="mono" style="margin-left:14px;color:var(--ambar)"><span data-en="Pairs:">Parejas:</span> <span id="memPairs">0</span> / <span id="memTotal">6</span></span>
-      <span class="mono" style="margin-left:14px;color:#9DAFA2"><span data-en="Tries:">Intentos:</span> <span id="memTries">0</span></span>
+      <span class="mono" style="margin-left:14px;color:var(--acento)"><span data-en="Pairs:">Parejas:</span> <span id="memPairs">0</span> / <span id="memTotal">6</span></span>
+      <span class="mono" style="margin-left:14px;color:var(--texto2)"><span data-en="Tries:">Intentos:</span> <span id="memTries">0</span></span>
     </div>
     <div class="mem" id="memGrid"></div>
     <div class="big-fb" id="memFb" style="margin-top:12px">&nbsp;</div>
@@ -139,7 +146,7 @@
       <div class="big-fb" id="glotonFb" style="min-height:1.4em;font-size:clamp(18px,3.5vw,26px)">Peones por comer: <span id="glotonLeft">6</span></div>
       <div id="glotonBoard" class="cb"></div>
       <div style="text-align:center;margin-top:10px"><button class="btn" id="glotonReset">↻ Jugar otra vez</button>
-        <span class="mono" style="margin-left:12px;color:#9DAFA2">Saltos: <span id="glotonMoves">0</span></span></div>
+        <span class="mono" style="margin-left:12px;color:var(--texto2)">Saltos: <span id="glotonMoves">0</span></span></div>
     </div>
     <p class="note" style="text-align:center;margin-top:8px">Consejo docente: es el mini-juego clásico para dominar el salto del caballo.</p>
   </div>
@@ -155,20 +162,20 @@
 window.PAGE_I18N={
   __title:'Learn by playing · Chess in the Classroom',
   'Aprende jugando · para los más pequeños':'Learn by playing · for the youngest',
-  'Todavía no sabes jugar y está perfecto. Aquí vas a conocer a cada pieza, aprender cómo camina y jugar con ellas. Toca los botones y diviértete. 🎉':
-    'You can\'t play yet and that\'s perfectly fine. Here you\'ll meet every piece, learn how it walks and play with them. Tap the buttons and have fun. 🎉',
-  '🧩 Conoce las piezas':'🧩 Meet the pieces','🚶 ¿Cómo se mueve?':'🚶 How does it move?',
-  '❓ Adivina la pieza':'❓ Guess the piece','🃏 Juego de memoria':'🃏 Memory game','🐴 El caballo glotón':'🐴 The greedy knight',
+  'Todavía no sabes jugar y está perfecto. Aquí vas a conocer a cada pieza, aprender cómo camina y jugar con ellas. Toca los botones y diviértete.':
+    'You can\'t play yet and that\'s perfectly fine. Here you\'ll meet every piece, learn how it walks and play with them. Tap the buttons and have fun.',
+  'Conoce las piezas':'Meet the pieces','¿Cómo se mueve?':'How does it move?',
+  'Adivina la pieza':'Guess the piece','Juego de memoria':'Memory game','El caballo glotón':'The greedy knight',
   'Cada bando tiene 6 tipos de pieza. Toca una para ver su nombre y cuánto vale.':
     'Each side has 6 kinds of piece. Tap one to see its name and how much it\'s worth.',
   'Truco: el rey no tiene número porque no se puede cambiar por nada. ¡Si lo atrapan, se acaba el juego!':
-    '<em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">Trick:</em> the king has no number because it can\'t be traded for anything. If it\'s caught, the game is over!',
+    '<em class="k" style="font-style:normal;color:var(--acento);font-weight:800">Trick:</em> the king has no number because it can\'t be traded for anything. If it\'s caught, the game is over!',
   'Toca una pieza y mira los puntos: ahí es donde puede ir. Cada pieza camina diferente.':
     'Tap a piece and look at the dots: that\'s where it can go. Each piece walks differently.',
   '¿Qué pieza es esta?':'Which piece is this?',
   'Encuentra las parejas. Toca dos cartas para voltearlas. En Difícil tienes que emparejar cada pieza con cómo se mueve: ¡hay que saber jugar!':
     'Find the pairs. Tap two cards to flip them. On <strong>Hard</strong> you must match each piece with <strong>how it moves</strong>: you have to know how to play!',
-  '🟢 Nombres':'🟢 Names','🔴 Movimientos (difícil)':'🔴 Moves (hard)','🟣 8 parejas':'🟣 8 pairs',
+  'Nombres':'Names','Movimientos (difícil)':'Moves (hard)','8 parejas':'8 pairs',
   '↻ Barajar de nuevo':'↻ Shuffle again',
   'El caballo tiene hambre: ¡tiene que comerse todos los peones! Recuerda que salta en forma de L. Tócalo y llévalo a un peón.':
     'The knight is hungry: it has to eat <strong>all</strong> the pawns! Remember it jumps in an L shape. Tap it and take it to a pawn.',
@@ -268,7 +275,7 @@ function showMove(p){
 }
 PIECES.forEach(function(p,i){
   var d=document.createElement('div'); d.className='piece-card'; d.style.padding='10px';
-  d.innerHTML='<div class="glyph" style="font-size:clamp(30px,7vw,44px)">'+p.bg+'</div><div class="nm" style="font-size:14px">'+T(p.nm)+'</div>';
+  d.innerHTML='<div class="glyph" style="font-size:clamp(30px,7vw,44px)">'+p.bg+'</div><div class="nm" style="font-size:15px">'+T(p.nm)+'</div>';
   d.addEventListener('click',function(){
     Array.prototype.slice.call(moveGrid.children).forEach(function(x){x.classList.remove('sel');});
     d.classList.add('sel'); showMove(p);
@@ -295,12 +302,12 @@ function newQuiz(){
 }
 function answerQuiz(o,btn){
   var buttons=qAnswers.querySelectorAll('button'); buttons.forEach(function(b){b.disabled=true;});
-  if(o===qCur){ btn.classList.add('ok'); qStreak++; qFb.textContent=T('¡Muy bien!')+' 🎉'; qFb.style.color='var(--selva-cl)';
+  if(o===qCur){ btn.classList.add('ok'); qStreak++; qFb.textContent=T('¡Muy bien!')+''; qFb.style.color='var(--verde)';
     if(window.celebrate) celebrate(btn); if(window.AA) AA.award('aprende'); }
-  else{ btn.classList.add('no'); qStreak=0; qFb.textContent=T('Es el')+' '+T(qCur.nm).toLowerCase(); qFb.style.color='var(--fuego)';
+  else{ btn.classList.add('no'); qStreak=0; qFb.textContent=T('Es el')+' '+T(qCur.nm).toLowerCase(); qFb.style.color='var(--rojo)';
     buttons.forEach(function(b){if(b.dataset.nm===qCur.nm)b.classList.add('ok');});}
   qStreakEl.textContent=qStreak;
-  qStars.textContent='⭐'.repeat(Math.min(qStreak,10));
+  qStars.textContent='★'.repeat(Math.min(qStreak,10));
   setTimeout(newQuiz,1200);
 }
 
@@ -346,7 +353,7 @@ function flip(d){
     if(flipped[0].dataset.id===flipped[1].dataset.id){
       flipped.forEach(function(x){x.classList.add('done');x.classList.remove('up');});
       pairs++; memPairs.textContent=pairs; flipped=[]; lock=false;
-      if(pairs===memNeed){memFb.textContent=T('¡Ganaste en')+' '+tries+' '+T('intentos!')+' 🏆'; memFb.style.color='var(--ambar)';
+      if(pairs===memNeed){memFb.textContent=T('¡Ganaste en')+' '+tries+' '+T('intentos!')+''; memFb.style.color='var(--acento)';
         if(window.celebrate) celebrate(document.getElementById('memGrid'));
         if(window.AA) AA.award('memoria');}
     } else {
@@ -391,8 +398,8 @@ function glotonAfter(){
     glotonLeft=document.getElementById('glotonLeft');
   } else {
     glotonBoard.lock(true);
-    glotonFb.innerHTML=T('¡Te los comiste todos!')+' 🏆 '+T('en')+' '+glotonMoves+' '+T('saltos');
-    glotonFb.style.color='var(--ambar)';
+    glotonFb.innerHTML=T('¡Te los comiste todos!')+' '+T('en')+' '+glotonMoves+' '+T('saltos');
+    glotonFb.style.color='var(--acento)';
     if(window.celebrate) celebrate(document.getElementById('glotonBoard'));
     if(window.AA) AA.award('aprende');
   }

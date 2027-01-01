@@ -5,47 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi ruta · Ajedrez en el Aula</title>
 <meta name="description" content="Tu árbol de habilidades: avanza de la iniciación a la competencia desbloqueando ramas de táctica, estrategia, juego y arbitraje a medida que ganas medallas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
 .tree{max-width:880px;margin:0 auto}
 .tier{position:relative;text-align:center;padding:26px 0}
 .tier:not(:first-child)::before{content:'';position:absolute;top:-2px;left:50%;width:3px;height:28px;
-  background:#33473C;transform:translateX(-50%)}
-.tier-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--selva-cl);margin-bottom:14px}
+  background:var(--linea);transform:translateX(-50%)}
+.tier-lbl{font-family:var(--mono);font-size:14.5px;color:var(--verde);margin-bottom:14px}
 .nodes{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-.node{width:150px;background:var(--tinta2);border:2px solid #33473C;border-radius:16px;padding:16px 12px;
-  position:relative;transition:transform .2s,border-color .2s;filter:grayscale(.7);opacity:.6}
-.node .ic{font-size:34px;line-height:1}
+.node{width:150px;background:var(--hoja);border:2px solid var(--linea);border-radius:16px;padding:16px 12px;
+  position:relative;transition:transform .2s,border-color .2s;filter:grayscale(.7);opacity:.88}
+.node,.node:hover{text-decoration:none}
+.node .ic{font-size:30px;line-height:1}
 .node h3{font-size:16px;margin:.35em 0 .2em}
-.node p{font-size:12px;color:#9DAFA2}
+.node p{font-size:14.5px;color:var(--texto2)}
 .node .state{position:absolute;top:8px;right:10px;font-size:15px}
-.node.done{opacity:1;filter:none;border-color:var(--selva-cl);background:#20301F}
+.node.done{opacity:1;filter:none;border-color:var(--verde);background:var(--verde-suave)}
 .node.open{opacity:1;filter:none;border-color:var(--ambar)}
 .node.done:hover,.node.open:hover{transform:translateY(-4px)}
-.node .go{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--ambar)}
-.rank{text-align:center;background:linear-gradient(180deg,#22312a,#1b2721);border:1px solid #33473C;border-radius:18px;padding:22px;margin-bottom:24px}
-.rank .name{font-family:var(--disp);font-weight:900;font-size:clamp(26px,5vw,44px);color:var(--ambar)}
-.xpbar{height:12px;background:var(--tinta3);border-radius:99px;overflow:hidden;margin:12px auto 6px;max-width:420px}
-.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--selva),var(--ambar));width:0;transition:width .6s}
+.node .go{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:14.5px;color:var(--acento)}
+.rank{text-align:center;background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:22px;margin-bottom:24px}
+.rank .name{font-family:var(--disp);font-weight:900;font-size:clamp(26px,5vw,44px);color:var(--acento)}
+.xpbar{height:12px;background:var(--hoja2);border-radius:99px;overflow:hidden;margin:12px auto 6px;max-width:420px}
+.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--ambar));width:0;transition:width .6s}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk on" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk on" href="ruta.html" aria-current="page"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -57,8 +65,8 @@
     <div class="note mono">Tu rango</div>
     <div class="name" id="rankName">—</div>
     <div class="xpbar"><i id="xp"></i></div>
-    <div class="mono" style="color:var(--selva-cl)"><span data-en="Skills:">Habilidades:</span> <span id="xpCount">0</span> / 8</div>
-    <div class="mono" id="bestLvl" style="color:var(--ambar);margin-top:8px;display:none"></div>
+    <div class="mono" style="color:var(--verde)"><span data-en="Skills:">Habilidades:</span> <span id="xpCount">0</span> / 8</div>
+    <div class="mono" id="bestLvl" style="color:var(--acento);margin-top:8px;display:none"></div>
   </div>
 
   <div class="tree" id="tree"></div>
@@ -106,22 +114,22 @@ var T=(window.AA&&AA.t)?AA.t:function(s){return s;};
 // tiers → nodos. cada nodo se desbloquea con su medalla (id de AA.badges).
 var TIERS=[
   {lbl:'1 · Iniciación', nodes:[
-    {b:'aprende', ic:'🧸', t:'Conoce las piezas', d:'Reconoces las 6 piezas', go:'aprende.html'},
-    {b:'memoria', ic:'🃏', t:'Buena memoria', d:'Ganas el juego de memoria', go:'aprende.html'}
+    {b:'aprende', ic:'<i class="i i-blocks" aria-hidden="true"></i>', t:'Conoce las piezas', d:'Reconoces las 6 piezas', go:'aprende.html'},
+    {b:'memoria', ic:'<i class="i i-layers" aria-hidden="true"></i>', t:'Buena memoria', d:'Ganas el juego de memoria', go:'aprende.html'}
   ]},
   {lbl:'2 · Táctica', nodes:[
-    {b:'practica', ic:'🧩', t:'Primer acierto', d:'Resuelves un ejercicio', go:'practicas.html'},
-    {b:'notacion', ic:'🔤', t:'Sé anotar', d:'Aciertas una notación', go:'practicas.html'}
+    {b:'practica', ic:'<i class="i i-puzzle" aria-hidden="true"></i>', t:'Primer acierto', d:'Resuelves un ejercicio', go:'practicas.html'},
+    {b:'notacion', ic:'<i class="i i-case-sensitive" aria-hidden="true"></i>', t:'Sé anotar', d:'Aciertas una notación', go:'practicas.html'}
   ]},
   {lbl:'3 · Estrategia', nodes:[
-    {b:'estrategia', ic:'♟️', t:'Estratega', d:'Aplicas una estrategia', go:'estrategias.html'}
+    {b:'estrategia', ic:'<i class="i i-swords" aria-hidden="true"></i>', t:'Estratega', d:'Aplicas una estrategia', go:'estrategias.html'}
   ]},
   {lbl:'4 · Juego', nodes:[
-    {b:'gana', ic:'🏆', t:'Ganador', d:'Le ganas a la IA', go:'jugar.html'}
+    {b:'gana', ic:'<i class="i i-trophy" aria-hidden="true"></i>', t:'Ganador', d:'Le ganas a la IA', go:'jugar.html'}
   ]},
   {lbl:'5 · Competencia', nodes:[
-    {b:'nivel', ic:'🎯', t:'Me conozco', d:'Completas el test de nivel', go:'nivel.html'},
-    {b:'arbitro', ic:'⚖️', t:'Juez justo', d:'Apruebas las prácticas de árbitro', go:'arbitraje.html'}
+    {b:'nivel', ic:'<i class="i i-target" aria-hidden="true"></i>', t:'Me conozco', d:'Completas el test de nivel', go:'nivel.html'},
+    {b:'arbitro', ic:'<i class="i i-scale" aria-hidden="true"></i>', t:'Juez justo', d:'Apruebas las prácticas de árbitro', go:'arbitraje.html'}
   ]}
 ];
 var RANKS=['Aprendiz','Peón valiente','Escudero','Caballero','Maestro del tablero','Gran maestro escolar'];
@@ -140,7 +148,7 @@ TIERS.forEach(function(tier,ti){
     var open = !done && prevTierDone;         // disponible si el nivel anterior está completo
     var cls = done?'done':(open?'open':'locked');
     var a=document.createElement('a'); a.className='node '+cls; a.href=n.go;
-    a.innerHTML='<span class="state">'+(done?'✅':(open?'▶':'🔒'))+'</span>'+
+    a.innerHTML='<span class="state">'+(done?'':(open?'▶':''))+'</span>'+
       '<div class="ic">'+n.ic+'</div><h3>'+T(n.t)+'</h3><p>'+T(n.d)+'</p>'+
       '<span class="go">'+T(done?'repasar':'ir a ganarla →')+'</span>';
     nodes.appendChild(a);
@@ -157,7 +165,7 @@ var best=(window.AA&&AA.getLevel)?AA.getLevel():null;
 if(best){
   var bl=document.getElementById('bestLvl');
   bl.style.display='block';
-  bl.innerHTML='🎯 '+T('Mejor nivel')+': '+T(best.name||'')+' ('+best.pct+'%) · <a href="nivel.html" style="color:var(--ambar)">'+T('repetir test')+'</a>';
+  bl.innerHTML=' '+T('Mejor nivel')+': '+T(best.name||'')+' ('+best.pct+'%) · <a href="nivel.html" style="color:var(--acento)">'+T('repetir test')+'</a>';
 }
 })();
 </script>

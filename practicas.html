@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prácticas · Ajedrez en el Aula</title>
 <meta name="description" content="Ejercicios de ajedrez interactivos, de fácil a normal: mueve las piezas, captura, tenedores y mate en una jugada. Con pistas y verificación automática.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
 /* ---- Modo Foco Socrático (la tarjeta del tutor vive en assets/socratic.js) ---- */
@@ -15,7 +13,7 @@
 /* pantalla de foco: quita distracciones y centra el ejercicio */
 body.foco .nav,body.foco .foot,body.foco .disclaimer,body.foco #tabsWrap,
 body.foco .eyebrow,body.foco h1,body.foco>.wrap>.lead,body.foco .card.cool{display:none !important}
-body.foco{background:radial-gradient(1200px 700px at 50% -10%,rgba(76,122,88,.28),transparent 60%),var(--tinta)}
+body.foco{background:var(--fondo)}
 body.foco .wrap{max-width:1080px;padding-top:24px}
 .foco-exit{position:fixed;top:14px;right:16px;z-index:60}
 body:not(.foco) .foco-exit{display:none}
@@ -23,19 +21,28 @@ body.foco .game{gap:26px}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk on" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk on" href="practicas.html" aria-current="page"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -45,25 +52,25 @@ body.foco .game{gap:26px}
 
   <div id="tabsWrap">
     <div class="foco-bar">
-      <button class="btn ghost sm" id="focoBtn" type="button">🧘 Modo foco socrático</button>
+      <button class="btn ghost sm" id="focoBtn" type="button">Modo foco socrático</button>
       <span class="note" id="focoHint">Un tutor que te hace preguntas —no te da la respuesta— y quita las distracciones para que pienses.</span>
     </div>
     <div class="seg" id="tabs" style="margin-bottom:16px">
-      <button data-lv="facil" class="on">🟢 Fácil</button>
-      <button data-lv="medio">🟡 Medio</button>
-      <button data-lv="dificil">🔴 Difícil</button>
-      <button data-lv="notacion">🔤 Notación</button>
+      <button data-lv="facil" class="on">Fácil</button>
+      <button data-lv="medio">Medio</button>
+      <button data-lv="dificil">Difícil</button>
+      <button data-lv="notacion">Notación</button>
     </div>
   </div>
-  <button class="btn foco-exit" id="focoExit" type="button">✕ Salir del foco</button>
+  <button class="btn foco-exit" id="focoExit" type="button">Salir del foco</button>
 
   <div class="game">
     <div class="board-wrap">
       <div class="status" id="status">&nbsp;</div>
       <div id="board" class="cb"></div>
       <div class="controls" id="puzzleControls" style="justify-content:center;margin-top:4px">
-        <button class="btn ghost sm" id="hint">💡 Pista</button>
-        <button class="btn ghost sm" id="show">👁 Ver solución</button>
+        <button class="btn ghost sm" id="hint">Pista</button>
+        <button class="btn ghost sm" id="show">Ver solución</button>
         <button class="btn sm" id="skip">⏭ Siguiente</button>
       </div>
       <div id="notaOpts" style="display:none;width:100%;max-width:min(72vh,560px);margin:8px auto 0;
@@ -80,12 +87,12 @@ body.foco .game{gap:26px}
       <div class="card cool" style="margin-top:14px">
         <h3>Cómo se juega</h3>
         <ul style="list-style:none;margin-top:.3em;display:flex;flex-direction:column;gap:.4em">
-          <li>👆 Toca una pieza tuya para ver a dónde puede ir.</li>
-          <li>🎯 Toca la casilla de destino para mover.</li>
-          <li>✅ Verde = acertaste · 🔁 rojo = inténtalo otra vez.</li>
+          <li>Toca una pieza tuya para ver a dónde puede ir.</li>
+          <li>Toca la casilla de destino para mover.</li>
+          <li>Verde = acertaste · rojo = inténtalo otra vez.</li>
         </ul>
       </div>
-      <p class="note" style="margin-top:12px"><span data-en="Progress this round:">Progreso de esta tanda:</span> <span id="score" class="mono" style="color:var(--ambar)">0</span> <span data-en="solved.">resueltos.</span></p>
+      <p class="note" style="margin-top:12px"><span data-en="Progress this round:">Progreso de esta tanda:</span> <span id="score" class="mono" style="color:var(--acento)">0</span> <span data-en="solved.">resueltos.</span></p>
     </div>
   </div>
 
@@ -107,29 +114,29 @@ window.PAGE_I18N={
   'Ejercicios para resolver':'Exercises to solve',
   'Cada ejercicio tiene una única jugada correcta. Mueve las piezas del tablero; la página te dice al instante si acertaste. Empieza por Fácil y avanza cuando te sientas cómodo. Ideal para que el alumno practique solo o en parejas.':
     'Each exercise has a single correct move. Move the pieces on the board; the page tells you instantly if you got it right. Start with <strong>Easy</strong> and move up when you feel comfortable. Ideal for the student to practice alone or in pairs.',
-  '🟢 Fácil':'🟢 Easy','🟡 Medio':'🟡 Medium','🔴 Difícil':'🔴 Hard','🔤 Notación':'🔤 Notation',
-  '💡 Pista':'💡 Hint','👁 Ver solución':'👁 See solution','⏭ Siguiente':'⏭ Next',
+  'Fácil':'Easy','Medio':'Medium','Difícil':'Hard','Notación':'Notation',
+  'Pista':'Hint','Ver solución':'See solution','⏭ Siguiente':'⏭ Next',
   'Cómo se juega':'How to play',
-  '👆 Toca una pieza tuya para ver a dónde puede ir.':'👆 Tap one of your pieces to see where it can go.',
-  '🎯 Toca la casilla de destino para mover.':'🎯 Tap the destination square to move.',
-  '✅ Verde = acertaste · 🔁 rojo = inténtalo otra vez.':'✅ Green = correct · 🔁 red = try again.',
+  'Toca una pieza tuya para ver a dónde puede ir.':'Tap one of your pieces to see where it can go.',
+  'Toca la casilla de destino para mover.':'Tap the destination square to move.',
+  'Verde = acertaste · rojo = inténtalo otra vez.':'Green = correct · red = try again.',
   'Solo para enseñar y aprender. Material educativo abierto. No otorga certificados ni acreditación. Publicado con GitHub Pages.':
     '<strong>For teaching and learning only.</strong> Open educational material. It grants no certificates or accreditation. Published with GitHub Pages.',
   // estados y textos dinámicos
   'Las blancas mueven.':'White to move.',
-  '✅ ¡Correcto! Bien jugado.':'✅ Correct! Well played.',
-  '🔁 Esa no es. Inténtalo de nuevo.':'🔁 Not that one. Try again.',
+  '¡Correcto! Bien jugado.':'Correct! Well played.',
+  'Esa no es. Inténtalo de nuevo.':'Not that one. Try again.',
   'La jugada correcta está marcada.':'The correct move is marked.',
   '¿Cómo se anota esta jugada?':'How is this move written?',
   'Notación':'Notation',
   'Lee la jugada marcada en el tablero.':'Read the move marked on the board.',
-  '💡 Primero la inicial de la pieza (el peón no lleva), luego el destino. x = captura.':
-    '💡 First the piece initial (the pawn has none), then the destination. x = capture.',
+  'Primero la inicial de la pieza (el peón no lleva), luego el destino. x = captura.':
+    'First the piece initial (the pawn has none), then the destination. x = capture.',
   // ---- Modo Foco (las preguntas del tutor se traducen en assets/socratic.js) ----
-  '🧘 Modo foco socrático':'🧘 Socratic focus mode',
+  'Modo foco socrático':'Socratic focus mode',
   'Un tutor que te hace preguntas —no te da la respuesta— y quita las distracciones para que pienses.':
     'A tutor that asks you questions —it doesn\'t give the answer— and removes distractions so you think.',
-  '✕ Salir del foco':'✕ Exit focus'
+  'Salir del foco':'Exit focus'
 };
 </script>
 <script src="assets/app.js"></script>
@@ -210,7 +217,7 @@ function loadNotation(){
     ? ('The piece goes from <strong class="mono">'+fromSq+'</strong> (marked square) to <strong class="mono">'+toSq+'</strong> (ring). Choose the correct notation.')
     : ('La pieza va de <strong class="mono">'+fromSq+'</strong> (casilla marcada) a <strong class="mono">'+toSq+'</strong> (aro). Elige la notación correcta.');
   pnum.textContent=T('Notación');
-  phint.style.display='block'; phint.textContent=T('💡 Primero la inicial de la pieza (el peón no lleva), luego el destino. x = captura.');
+  phint.style.display='block'; phint.textContent=T('Primero la inicial de la pieza (el peón no lleva), luego el destino. x = captura.');
   statusEl.textContent=T('Lee la jugada marcada en el tablero.'); statusEl.className='status';
   // opciones: la correcta + 3 distractores de otras jugadas legales
   var opts=[notaSAN];
@@ -228,14 +235,14 @@ function loadNotation(){
 function answerNotation(s,btn){
   Array.prototype.slice.call(notaOpts.children).forEach(function(x){x.disabled=true;});
   if(s===notaSAN){
-    btn.style.background='var(--selva)'; btn.style.color='#fff';
+    btn.style.background='var(--verde)'; btn.style.color='#fff';
     if(!solved['notacion'+Date.now()]){} // el puntaje de notación cuenta aciertos
     notaScore++; scoreEl.textContent = level==='notacion' ? notaScore : countSolved();
     if(window.AA) AA.award('notacion');
-    statusEl.textContent=(EN()?'✅ Correct! It\'s written ':'✅ ¡Correcto! Se anota ')+notaSAN; statusEl.className='status win';
+    statusEl.textContent=(EN()?'Correct! It\'s written ':'¡Correcto! Se anota ')+notaSAN; statusEl.className='status win';
   } else {
-    btn.style.background='var(--fuego)'; btn.style.color='#fff';
-    Array.prototype.slice.call(notaOpts.children).forEach(function(x){ if(x.textContent===notaSAN){x.style.background='var(--selva)';x.style.color='#fff';} });
+    btn.style.background='var(--rojo)'; btn.style.color='#fff';
+    Array.prototype.slice.call(notaOpts.children).forEach(function(x){ if(x.textContent===notaSAN){x.style.background='var(--verde)';x.style.color='#fff';} });
     statusEl.textContent=(EN()?'The correct one is ':'La correcta es ')+notaSAN; statusEl.className='status lose';
   }
   setTimeout(loadNotation, 1400);
@@ -253,7 +260,7 @@ function validate(mv){
   if(ok){
     var key=level+idx;
     if(!solved[key]){ solved[key]=true; scoreEl.textContent=countSolved(); }
-    statusEl.textContent=T('✅ ¡Correcto! Bien jugado.');
+    statusEl.textContent=T('¡Correcto! Bien jugado.');
     statusEl.className='status win';
     board.lock(true);
     if(window.AA) AA.award('practica');
@@ -261,7 +268,7 @@ function validate(mv){
     setTimeout(function(){ next(); }, 1250);
     return true; // deja que el tablero aplique la jugada para que se vea
   } else {
-    statusEl.textContent=T('🔁 Esa no es. Inténtalo de nuevo.');
+    statusEl.textContent=T('Esa no es. Inténtalo de nuevo.');
     statusEl.className='status lose';
     return false; // el tablero no aplica la jugada
   }
@@ -286,7 +293,7 @@ document.getElementById('tabs').addEventListener('click',function(e){
 });
 document.getElementById('skip').addEventListener('click',next);
 document.getElementById('hint').addEventListener('click',function(){
-  phint.style.display='block'; phint.textContent='💡 '+T(current.h);
+  phint.style.display='block'; phint.textContent=' '+T(current.h);
 });
 document.getElementById('show').addEventListener('click',function(){
   var s=current.sol[0];

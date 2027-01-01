@@ -4,42 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajedrez en el Aula · Guía para Docentes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <style>
-:root{
-  --tinta:#131C18; --tinta2:#1D2A24; --tinta3:#27362E;
-  --marfil:#F0E7D2; --marfil2:#FAF5E9;
-  --selva:#4C7A58; --selva-cl:#6FA37C;
-  --ambar:#E9A73C; --fuego:#C8503C; --cielo:#6FA8C7; --uva:#8B6FA8;
-  --disp:'Fraunces',Georgia,serif;
-  --body:'Nunito Sans',system-ui,-apple-system,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--tinta);color:var(--marfil);font-family:var(--body);
+body{background:var(--fondo);color:var(--texto);font-family:var(--body);
   overflow:hidden;-webkit-font-smoothing:antialiased}
 
 /* ---------- ESTRUCTURA DE DIAPOSITIVA ---------- */
 #deck{position:fixed;inset:0}
 .slide{position:absolute;inset:0;display:none;flex-direction:column;
-  padding:clamp(20px,3.4vh,44px) clamp(22px,4vw,72px) 74px;
+  padding:clamp(20px,4.4vh,48px) clamp(20px,4vw,72px) 82px;
   opacity:0;transform:translateY(14px);overflow:hidden}
 .slide.on{display:flex;animation:in .45s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes in{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.slide.on{animation:none;opacity:1;transform:none}}
 
-.eyebrow{font-family:var(--mono);font-size:clamp(10px,1.15vw,13px);letter-spacing:.22em;
-  text-transform:uppercase;color:var(--selva-cl);display:flex;gap:14px;align-items:center;
+.eyebrow{font-family:var(--mono);font-size:clamp(14px,1.15vw,13px);
+  color:var(--verde);display:flex;gap:14px;align-items:center;
   flex-wrap:wrap;margin-bottom:.5em}
-.eyebrow .chip{background:var(--tinta3);color:var(--marfil);padding:3px 10px;border-radius:999px;
-  letter-spacing:.1em;font-size:.92em}
-.chip.a{background:#3B5C46;color:#CFEBD8}
-.chip.b{background:#5B4A22;color:#F5DCA8}
-.chip.c{background:#4A3630;color:#F2C4B6}
-.chip.d{background:#33475A;color:#C7E2F2}
+.eyebrow .chip{background:var(--hoja2);color:var(--texto);padding:3px 10px;border-radius:999px;
+  font-size:max(14px,.92em)}
+.chip.a{background:var(--verde-suave)}
+.chip.b{background:var(--calido);box-shadow:inset 0 0 0 1px var(--calido-borde)}
+.chip.c{background:var(--rojo-suave)}
+.chip.d{background:var(--azul-suave);box-shadow:inset 0 0 0 1px var(--azul-borde)}
 
 h1{font-family:var(--disp);font-weight:900;font-size:clamp(34px,5.6vw,78px);
   line-height:.98;letter-spacing:-.02em}
@@ -47,10 +36,10 @@ h2{font-family:var(--disp);font-weight:900;font-size:clamp(26px,3.9vw,52px);
   line-height:1.02;letter-spacing:-.015em;margin-bottom:.28em}
 h3{font-family:var(--disp);font-weight:600;font-size:clamp(16px,1.65vw,23px);
   line-height:1.15;margin-bottom:.3em}
-p,li{font-size:clamp(13px,1.35vw,19px);line-height:1.5;color:#DDD5C2}
-.lead{font-size:clamp(15px,1.6vw,23px);color:var(--marfil);max-width:60ch}
-strong{color:var(--marfil);font-weight:800}
-em.k{font-style:normal;color:var(--ambar);font-weight:800}
+p,li{font-size:clamp(15px,1.35vw,19px);line-height:1.5;color:var(--texto)}
+.lead{font-size:clamp(15px,1.6vw,23px);color:var(--texto);max-width:60ch}
+strong{color:var(--texto);font-weight:800}
+em.k{font-style:normal;color:var(--acento);font-weight:800}
 .mono{font-family:var(--mono)}
 .body{flex:1;min-height:0;display:flex;gap:clamp(16px,2.6vw,40px);margin-top:.7em}
 .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(9px,1.3vh,18px);
@@ -60,109 +49,114 @@ em.k{font-style:normal;color:var(--ambar);font-weight:800}
 ul{list-style:none;display:flex;flex-direction:column;gap:.5em}
 ul li{padding-left:1.5em;position:relative}
 ul li::before{content:'';position:absolute;left:0;top:.55em;width:.62em;height:.62em;
-  background:var(--selva-cl);border-radius:2px}
+  background:var(--verde);border-radius:2px}
 ul.amb li::before{background:var(--ambar)}
 ol{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:.55em}
 ol li{counter-increment:n;padding-left:2.1em;position:relative}
 ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;height:1.5em;
-  background:var(--ambar);color:var(--tinta);border-radius:5px;font-family:var(--mono);
+  background:var(--ambar);color:var(--texto);border-radius:5px;font-family:var(--mono);
   font-weight:700;font-size:.78em;display:grid;place-items:center}
 
 /* ---------- TARJETAS ---------- */
-.card{background:var(--tinta2);border-radius:14px;padding:clamp(11px,1.5vw,20px);
-  border:1px solid #2E3F36}
-.card.warm{background:#2A2119;border-color:#4A3A24}
-.card.hot{background:#2E1E1A;border-color:#5A3229}
-.card.cool{background:#1A2730;border-color:#2E4553}
-.card h3{color:var(--marfil)}
-.card p,.card li{font-size:clamp(12px,1.18vw,16px)}
+.card{background:var(--hoja);border-radius:14px;padding:clamp(11px,1.5vw,20px);
+  border:1px solid var(--linea)}
+.card.warm{background:var(--calido);border-color:var(--calido-borde)}
+.card.hot{background:var(--rojo-suave);border-color:var(--rojo-borde)}
+.card.cool{background:var(--azul-suave);border-color:var(--azul-borde)}
+.card h3{color:var(--texto)}
+.card p,.card li{font-size:clamp(14px,1.18vw,16px)}
 .grid{display:grid;gap:clamp(9px,1.2vw,16px)}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g5{grid-template-columns:repeat(5,1fr)}
 .big{font-family:var(--disp);font-weight:900;font-size:clamp(28px,4vw,58px);
-  line-height:1;color:var(--ambar)}
-.tag{display:inline-block;font-family:var(--mono);font-size:.72em;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--tinta);background:var(--ambar);
+  line-height:1;color:var(--acento)}
+.tag{display:inline-block;font-family:var(--mono);font-size:max(14px,.72em);
+  color:var(--texto);background:var(--ambar);
   padding:2px 8px;border-radius:4px;font-weight:700}
-.tag.g{background:var(--selva-cl)} .tag.r{background:var(--fuego);color:#fff}
-.tag.b{background:var(--cielo)}
+.tag.g{background:var(--verde);color:#fff} .tag.r{background:var(--rojo);color:#fff}
+.tag.b{background:var(--azul);color:#fff}
 .say{border-left:3px solid var(--ambar);padding:.15em 0 .15em .8em;
-  font-family:var(--disp);font-style:italic;font-size:clamp(13px,1.3vw,18px);color:var(--marfil2)}
-.note{font-size:clamp(11px,1.05vw,14px);color:#9DAFA2}
+  font-family:var(--disp);font-style:italic;font-size:clamp(15px,1.3vw,18px);color:var(--texto)}
+.note{font-size:clamp(14px,1.05vw,14px);color:var(--texto2)}
 
 /* ---------- TABLERO ---------- */
-.board{position:relative;aspect-ratio:1;width:100%;max-width:min(46vh,100%);
-  background:var(--tinta2);border-radius:12px;padding:4.6%;margin:0 auto;flex:none}
+.board{position:relative;aspect-ratio:1;width:100%;max-width:min(58vh,100%);container-type:inline-size;
+  background:var(--verde-osc);border-radius:10px;padding:4.6%;margin:0 auto;flex:none}
 .board.nc{padding:1.6%}
 .board .grid8{position:relative;width:100%;height:100%;display:grid;
   grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
   border-radius:3px;overflow:hidden}
 .sq{position:relative}
-.sq.lt{background:var(--marfil)} .sq.dk{background:var(--selva)}
+.sq.lt{background:var(--crema)} .sq.dk{background:var(--selva)}
 .sq::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s}
 .sq.mk::after{background:var(--ambar);opacity:.72}
-.sq.dg::after{background:var(--fuego);opacity:.66}
-.sq.nf::after{background:var(--cielo);opacity:.58}
+.sq.dg::after{background:var(--rojo);opacity:.66}
+.sq.nf::after{background:var(--azul);opacity:.58}
 .dot{position:absolute;left:50%;top:50%;width:31%;height:31%;transform:translate(-50%,-50%);
   background:var(--ambar);border:2px solid #3C2C0E;border-radius:50%;z-index:3;
   animation:pop .35s cubic-bezier(.34,1.56,.64,1) backwards}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(0)}}
 .pc{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;
   z-index:4;transition:transform .55s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.pc span{position:absolute;font-size:min(9.4vh,5.4vw);line-height:1;
-  font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif}
-.pc .f{color:#fff} .pc .o{color:#111C17}
-.pc.blk .f{color:#16211B} .pc.blk .o{color:var(--marfil)}
-.coord{position:absolute;font-family:var(--mono);font-size:min(1.9vh,1.05vw);
-  color:var(--marfil);opacity:.75}
+.pc span{position:absolute;font-size:11cqw;line-height:1;
+  font-family:var(--piezas)}
+.pc .f{color:#fff} .pc .o{color:#101512}
+.pc.blk .f{color:#080808} .pc.blk .o{display:none}
+.coord{position:absolute;font-family:var(--mono);font-size:max(10px,2.8cqw);font-weight:600;line-height:1;
+  color:#fff;opacity:.9}
 .arrow{position:absolute;inset:4.6%;z-index:5;pointer-events:none;overflow:visible}
 .board.nc .arrow{inset:1.6%}
-.play{display:inline-flex;align-items:center;gap:8px;background:var(--ambar);color:var(--tinta);
+.play{display:inline-flex;align-items:center;gap:8px;background:var(--ambar);color:var(--texto);
   border:0;border-radius:999px;padding:7px 18px;font-family:var(--body);font-weight:800;
-  font-size:clamp(11px,1.1vw,15px);cursor:pointer;transition:transform .15s,filter .15s;
+  font-size:clamp(14px,1.1vw,15px);cursor:pointer;transition:transform .15s,filter .15s;
   margin:9px auto 0}
 .play:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.play:focus-visible{outline:3px solid var(--cielo);outline-offset:3px}
+.play:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .bw{display:flex;flex-direction:column;align-items:center;min-width:0}
-.bw .cap{font-family:var(--mono);font-size:clamp(10px,1vw,13px);color:#9DAFA2;
-  margin-top:8px;text-align:center;letter-spacing:.04em}
+.bw .cap{font-family:var(--mono);font-size:clamp(14px,1vw,13px);color:var(--texto2);
+  margin-top:8px;text-align:center;}
 
 /* ---------- PORTADA ---------- */
-.cover{background:
-  radial-gradient(1100px 620px at 78% 18%,rgba(76,122,88,.42),transparent 62%),
-  radial-gradient(760px 520px at 12% 92%,rgba(233,167,60,.16),transparent 60%),var(--tinta)}
-.cover h1{font-size:clamp(42px,8.2vw,120px)}
+.cover{background:var(--verde-osc) url(assets/img/portada.webp) 50% 100%/cover no-repeat}
+.cover h1{font-size:clamp(42px,7.4vw,112px)}
+.cover h1,.cover h2,.cover>p,.cover>.eyebrow,.cover>.lead,.cover>p strong{color:#fff}
+.cover .chip{color:var(--texto)}
+.cover[data-t="Portada"]{align-items:flex-start;text-align:left}
+.cover[data-t="Portada"]>*{justify-content:flex-start!important}
+.cover:not([data-t="Portada"]){background-image:none}
+@media(max-width:820px){.cover[data-t="Portada"]{background:linear-gradient(var(--verde-osc),var(--verde-osc) calc(100% - 70vw),transparent calc(100% - 46vw)),var(--verde-osc) url(assets/img/portada-movil.webp) 50% 100%/100% auto no-repeat;justify-content:flex-start;padding-top:12vh}}
 
 /* ---------- NAVEGACIÓN ---------- */
 #rail{position:fixed;left:0;right:0;bottom:0;height:8px;display:flex;z-index:20}
-#rail i{flex:1;background:var(--tinta3);transition:background .3s}
-#rail i:nth-child(odd){background:#202D26}
-#rail i.done{background:var(--selva)}
+#rail i{flex:1;background:var(--hoja2);transition:background .3s}
+#rail i:nth-child(odd){background:var(--hoja2)}
+#rail i.done{background:var(--verde)}
 #rail i.cur{background:var(--ambar)}
-#hud{position:fixed;right:clamp(14px,2.4vw,30px);bottom:20px;display:flex;gap:9px;
+#hud{position:fixed;right:82px;bottom:20px;display:flex;gap:9px;
   align-items:center;z-index:21}
-#hud button{background:var(--tinta2);color:var(--marfil);border:1px solid #33473C;
-  width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:15px;
+#hud button{background:var(--hoja);color:var(--texto);border:1px solid var(--linea);
+  width:44px;height:44px;border-radius:9px;cursor:pointer;font-size:15px;
   display:grid;place-items:center;transition:background .15s}
-#hud button:hover{background:var(--selva)}
+#hud button:hover{background:var(--verde);color:#fff}
 #hud button:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
-#num{font-family:var(--mono);font-size:12px;color:#9DAFA2;letter-spacing:.08em;
-  background:var(--tinta2);padding:8px 12px;border-radius:9px;border:1px solid #33473C}
-#tt{position:fixed;left:clamp(14px,2.4vw,30px);bottom:22px;font-family:var(--mono);
-  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5E7568;z-index:21}
+#num{font-family:var(--mono);font-size:14px;color:var(--texto2);
+  background:var(--hoja);padding:8px 12px;border-radius:9px;border:1px solid var(--linea)}
+#tt{position:fixed;left:calc(clamp(14px,2.4vw,30px) + 92px);bottom:31px;font-family:var(--mono);
+  font-size:14px;color:var(--texto2);z-index:21}
 @media(max-width:820px){#tt{display:none}.body{flex-direction:column;overflow-y:auto}
   .g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}
-  .board{max-width:min(52vh,86%)}.pc span{font-size:9vw}}
-#home{position:fixed;left:clamp(14px,2.4vw,30px);top:16px;z-index:30;font-family:var(--mono);
-  font-size:12px;letter-spacing:.06em;color:#BFC7BD;background:var(--tinta2);border:1px solid #33473C;
-  padding:7px 13px;border-radius:9px;text-decoration:none;transition:background .15s}
-#home:hover{background:var(--selva);color:#fff}
+  .board{max-width:min(52vh,86%)}}
+#home{position:fixed;left:clamp(14px,2.4vw,30px);bottom:20px;z-index:30;font-family:var(--mono);
+  font-size:14px;color:var(--texto2);background:var(--hoja);border:1px solid var(--linea);
+  padding:0 15px;height:44px;display:flex;align-items:center;font-weight:600;border-radius:9px;text-decoration:none;transition:background .15s}
+#home:hover{background:var(--verde);color:#fff}
+.offline-toast{top:14px;bottom:auto;left:auto;right:16px}
 </style>
 </head>
 <body>
-<a id="home" href="index.html" aria-label="Volver al inicio" data-en="♞ Home">♞ Inicio</a>
+<a id="home" href="index.html" aria-label="Volver al inicio" data-en="Home">Inicio</a>
 <div id="deck">
 <!-- 1 -->
 <section class="slide cover center" data-t="Portada">
@@ -170,10 +164,10 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
   <h1>Ajedrez<br>en el Aula</h1>
   <p class="lead" style="margin-top:.7em;max-width:36ch">Todo lo que un maestro necesita para enseñar ajedrez desde CEFACEI hasta 9.° grado: movimientos, reglas, Leyes FIDE y cómo explicarlo con palabras que los niños entienden.</p>
   <div style="display:flex;gap:10px;margin-top:1.5em;flex-wrap:wrap;justify-content:center">
-    <span class="chip a mono" style="padding:6px 14px;border-radius:999px;font-size:12px">CEFACEI · 1.°</span>
-    <span class="chip b mono" style="padding:6px 14px;border-radius:999px;font-size:12px">2.° – 4.°</span>
-    <span class="chip c mono" style="padding:6px 14px;border-radius:999px;font-size:12px">5.° – 6.°</span>
-    <span class="chip d mono" style="padding:6px 14px;border-radius:999px;font-size:12px">7.° – 9.°</span>
+    <span class="chip a mono" style="padding:6px 14px;border-radius:999px;font-size:14px">CEFACEI · 1.°</span>
+    <span class="chip b mono" style="padding:6px 14px;border-radius:999px;font-size:14px">2.° – 4.°</span>
+    <span class="chip c mono" style="padding:6px 14px;border-radius:999px;font-size:14px">5.° – 6.°</span>
+    <span class="chip d mono" style="padding:6px 14px;border-radius:999px;font-size:14px">7.° – 9.°</span>
   </div>
   <p class="note" style="margin-top:2.2em">Usa ← → o la barra espaciadora para avanzar</p>
 </section>
@@ -186,16 +180,16 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
   <div class="body">
     <div class="col">
       <div class="grid g2" style="grid-template-columns:1fr 1fr">
-        <div class="card"><span class="chip a mono" style="font-size:11px;padding:3px 9px;border-radius:999px">CEFACEI · 1.°</span>
+        <div class="card"><span class="chip a mono" style="font-size:14px;padding:3px 9px;border-radius:999px">CEFACEI · 1.°</span>
           <h3 style="margin-top:.5em">Jugar antes que saber</h3>
           <p>Reconocer piezas, colores y el tablero. Mover una sola pieza por sesión. Nada de notación ni reloj.</p></div>
-        <div class="card"><span class="chip b mono" style="font-size:11px;padding:3px 9px;border-radius:999px">2.° – 4.°</span>
+        <div class="card"><span class="chip b mono" style="font-size:14px;padding:3px 9px;border-radius:999px">2.° – 4.°</span>
           <h3 style="margin-top:.5em">La partida completa</h3>
           <p>Todos los movimientos, reglas especiales, jaque y mate. Se introducen las coordenadas.</p></div>
-        <div class="card"><span class="chip c mono" style="font-size:11px;padding:3px 9px;border-radius:999px">5.° – 6.°</span>
+        <div class="card"><span class="chip c mono" style="font-size:14px;padding:3px 9px;border-radius:999px">5.° – 6.°</span>
           <h3 style="margin-top:.5em">Jugar bien</h3>
           <p>Notación algebraica, tablas, mates básicos, reloj. Ya pueden competir en un torneo interno.</p></div>
-        <div class="card"><span class="chip d mono" style="font-size:11px;padding:3px 9px;border-radius:999px">7.° – 9.°</span>
+        <div class="card"><span class="chip d mono" style="font-size:14px;padding:3px 9px;border-radius:999px">7.° – 9.°</span>
           <h3 style="margin-top:.5em">Reglamento FIDE</h3>
           <p>Leyes completas, planilla, arbitraje, sistema suizo. Pueden ser jueces auxiliares del torneo escolar.</p></div>
       </div>
@@ -257,25 +251,25 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
     <div class="col top">
       <div class="grid g4" style="align-items:stretch">
         <div class="card" style="border-top:none">
-          <span class="chip a mono" style="font-size:11px;padding:3px 9px;border-radius:999px">4 – 6 años</span>
+          <span class="chip a mono" style="font-size:14px;padding:3px 9px;border-radius:999px">4 – 6 años</span>
           <h3 style="margin-top:.6em">El tablero es un mapa</h3>
           <ul style="margin-top:.3em"><li>Claro y oscuro</li><li>Nombres de las piezas</li><li>Torre y rey solamente</li><li>Juegos de carrera con peones</li></ul>
           <p class="note" style="margin-top:.7em">Sesiones de 10 minutos. Sin partidas completas.</p>
         </div>
         <div class="card">
-          <span class="chip b mono" style="font-size:11px;padding:3px 9px;border-radius:999px">7 – 9 años</span>
+          <span class="chip b mono" style="font-size:14px;padding:3px 9px;border-radius:999px">7 – 9 años</span>
           <h3 style="margin-top:.6em">La partida completa</h3>
           <ul style="margin-top:.3em"><li>Los seis movimientos</li><li>Jaque y jaque mate</li><li>Enroque y coronación</li><li>Valor de las piezas</li></ul>
           <p class="note" style="margin-top:.7em">Ya juegan partidas de principio a fin.</p>
         </div>
         <div class="card">
-          <span class="chip c mono" style="font-size:11px;padding:3px 9px;border-radius:999px">10 – 12 años</span>
+          <span class="chip c mono" style="font-size:14px;padding:3px 9px;border-radius:999px">10 – 12 años</span>
           <h3 style="margin-top:.6em">Jugar con criterio</h3>
           <ul style="margin-top:.3em"><li>Notación algebraica</li><li>Captura al paso</li><li>Ahogado y tablas</li><li>Mate con dos torres</li><li>Reloj de ajedrez</li></ul>
           <p class="note" style="margin-top:.7em">Listos para el torneo interno.</p>
         </div>
         <div class="card">
-          <span class="chip d mono" style="font-size:11px;padding:3px 9px;border-radius:999px">13 – 15 años</span>
+          <span class="chip d mono" style="font-size:14px;padding:3px 9px;border-radius:999px">13 – 15 años</span>
           <h3 style="margin-top:.6em">Reglamento y competencia</h3>
           <ul style="margin-top:.3em"><li>Leyes FIDE completas</li><li>Pieza tocada, jugada ilegal</li><li>Llenar la planilla</li><li>Sistema suizo</li><li>Arbitrar a los pequeños</li></ul>
           <p class="note" style="margin-top:.7em">Se convierten en tus monitores.</p>
@@ -362,7 +356,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
       <p class="lead">Primero la <strong>letra</strong> de la columna, después el <strong>número</strong> de la fila. Siempre en ese orden y siempre en minúscula.</p>
       <div class="card">
         <h3>Cómo se lee</h3>
-        <p style="font-family:var(--mono);font-size:clamp(15px,1.9vw,26px);color:var(--ambar);margin:.35em 0">e4 &nbsp;·&nbsp; a1 &nbsp;·&nbsp; h8 &nbsp;·&nbsp; d5 &nbsp;·&nbsp; g7</p>
+        <p style="font-family:var(--mono);font-size:clamp(15px,1.9vw,26px);color:var(--acento);margin:.35em 0">e4 &nbsp;·&nbsp; a1 &nbsp;·&nbsp; h8 &nbsp;·&nbsp; d5 &nbsp;·&nbsp; g7</p>
         <p>Las letras corren siempre de izquierda a derecha <em>vistas desde las blancas</em>. Los números suben del lado de las blancas hacia el de las negras.</p>
       </div>
       <div class="card warm"><h3>Juego: «Encuentra la casilla»</h3>
@@ -712,7 +706,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
         <p>El rey enrocado queda encerrado por sus propios peones. Una torre o una dama entra por la última fila y no hay escape. Es el primer mate que todo estudiante debe reconocer, y también el que más partidas escolares decide.</p>
       </div>
       <div class="card"><h3>Cómo se anuncia</h3>
-        <p>En la planilla se escribe con el símbolo <span class="mono" style="color:var(--ambar)">#</span> o con doble signo: <span class="mono">Te8#</span>. El jaque simple lleva <span class="mono" style="color:var(--ambar)">+</span>.</p></div>
+        <p>En la planilla se escribe con el símbolo <span class="mono" style="color:var(--acento)">#</span> o con doble signo: <span class="mono">Te8#</span>. El jaque simple lleva <span class="mono" style="color:var(--acento)">+</span>.</p></div>
       <div class="say">«El rey está atrapado. No puede correr, no puede pelear y nadie puede taparlo. Perdió.»</div>
     </div>
     <div class="col" style="flex:.85"><div class="bw">
@@ -749,7 +743,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 <section class="slide" data-t="Las tablas">
   <div class="eyebrow">Bloque 4 · Fin de la partida <span class="chip c">5.° – 6.°</span></div>
   <h2>Las cinco formas<br>de terminar en tablas</h2>
-  <p class="lead">Tablas es empate: medio punto para cada jugador. En la planilla se anota <span class="mono" style="color:var(--ambar)">½ – ½</span>.</p>
+  <p class="lead">Tablas es empate: medio punto para cada jugador. En la planilla se anota <span class="mono" style="color:var(--acento)">½ – ½</span>.</p>
   <div class="body">
     <div class="col top">
       <div class="grid g5" style="margin-top:.4em;align-items:stretch">
@@ -819,7 +813,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
       </ul>
       <div class="card warm">
         <h3>Cómo acomodar sin jugar</h3>
-        <p>Si una pieza está torcida y quieres centrarla, debes avisar <strong>antes</strong> de tocarla, diciendo en voz alta <span class="mono" style="color:var(--ambar)">«compongo»</span> (en francés, <span class="mono">j'adoube</span>). Solo se puede hacer cuando es tu turno.</p>
+        <p>Si una pieza está torcida y quieres centrarla, debes avisar <strong>antes</strong> de tocarla, diciendo en voz alta <span class="mono" style="color:var(--acento)">«compongo»</span> (en francés, <span class="mono">j'adoube</span>). Solo se puede hacer cuando es tu turno.</p>
       </div>
     </div>
     <div class="col" style="flex:.8">
@@ -916,7 +910,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
           <p class="mono" style="line-height:2;font-size:clamp(12px,1.2vw,16px)">x &nbsp;captura<br>+ &nbsp;jaque<br># &nbsp;jaque mate<br>0-0 &nbsp;enroque corto<br>0-0-0 &nbsp;enroque largo<br>= &nbsp;coronación</p></div>
       </div>
       <div class="card warm"><h3>Ejemplos</h3>
-        <p class="mono" style="color:var(--ambar);font-size:clamp(12px,1.25vw,17px);line-height:1.9">e4 · Cf3 · Axc6 · Dh5+ · Te8# · b8=D · 0-0</p></div>
+        <p class="mono" style="color:var(--acento);font-size:clamp(12px,1.25vw,17px);line-height:1.9">e4 · Cf3 · Axc6 · Dh5+ · Te8# · b8=D · 0-0</p></div>
     </div>
     <div class="col" style="flex:.85"><div class="bw">
       <div class="board" data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR"
@@ -1013,16 +1007,16 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
         </ul>
       </div>
       <div class="card warm"><h3>Cuántas rondas</h3>
-        <p class="mono" style="line-height:1.9;font-size:clamp(12px,1.2vw,16px);color:var(--ambar)">
+        <p class="mono" style="line-height:1.9;font-size:clamp(12px,1.2vw,16px);color:var(--acento)">
           8 – 15 jugadores → 5 rondas<br>16 – 32 jugadores → 5 o 6 rondas<br>33 – 64 jugadores → 6 o 7 rondas</p>
         <p class="note">Si el número de jugadores es impar, uno descansa cada ronda y recibe 1 punto (<em>bye</em>).</p></div>
     </div>
     <div class="col" style="flex:.85">
       <div class="card cool"><h3>Puntuación</h3>
-        <p class="mono" style="line-height:2;font-size:clamp(13px,1.4vw,19px);color:var(--marfil)">
-          Victoria &nbsp;=&nbsp; <span style="color:var(--ambar)">1</span><br>
-          Tablas &nbsp;=&nbsp; <span style="color:var(--ambar)">½</span><br>
-          Derrota &nbsp;=&nbsp; <span style="color:var(--ambar)">0</span></p></div>
+        <p class="mono" style="line-height:2;font-size:clamp(13px,1.4vw,19px);color:var(--texto)">
+          Victoria &nbsp;=&nbsp; <span style="color:var(--acento)">1</span><br>
+          Tablas &nbsp;=&nbsp; <span style="color:var(--acento)">½</span><br>
+          Derrota &nbsp;=&nbsp; <span style="color:var(--acento)">0</span></p></div>
       <div class="card"><h3>Desempates, en orden</h3>
         <ol style="margin-top:.4em;font-size:.94em">
           <li><strong>Buchholz</strong> — suma de puntos de todos tus rivales. Premia a quien enfrentó a los más fuertes.</li>
@@ -1043,7 +1037,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
     <div class="col top">
       <div class="grid g3" style="align-items:stretch">
         <div class="card">
-          <span class="chip a mono" style="font-size:11px;padding:3px 9px;border-radius:999px">4 – 6 años</span>
+          <span class="chip a mono" style="font-size:14px;padding:3px 9px;border-radius:999px">4 – 6 años</span>
           <h3 style="margin-top:.6em">Cuento y cuerpo</h3>
           <ul style="margin-top:.3em;font-size:.94em">
             <li>Nombra todo con personajes: el castillo, el caballito, la reina.</li>
@@ -1054,7 +1048,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
           <div class="say" style="margin-top:.7em;font-size:.88em">«El caballito salta la cerca.»</div>
         </div>
         <div class="card">
-          <span class="chip b mono" style="font-size:11px;padding:3px 9px;border-radius:999px">7 – 10 años</span>
+          <span class="chip b mono" style="font-size:14px;padding:3px 9px;border-radius:999px">7 – 10 años</span>
           <h3 style="margin-top:.6em">Reglas y preguntas</h3>
           <ul style="margin-top:.3em;font-size:.94em">
             <li>Ya aceptan reglas por ser reglas.</li>
@@ -1065,7 +1059,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
           <div class="say" style="margin-top:.7em;font-size:.88em">«¿Qué crees que puede hacer el rey aquí?»</div>
         </div>
         <div class="card">
-          <span class="chip d mono" style="font-size:11px;padding:3px 9px;border-radius:999px">11 – 15 años</span>
+          <span class="chip d mono" style="font-size:14px;padding:3px 9px;border-radius:999px">11 – 15 años</span>
           <h3 style="margin-top:.6em">Razones y reglamento</h3>
           <ul style="margin-top:.3em;font-size:.94em">
             <li>Explica <strong>por qué</strong> existe cada regla.</li>
@@ -1291,14 +1285,14 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 <style>
 .sheet{font-family:var(--mono);font-size:clamp(11px,1.1vw,15px);width:100%}
 .sheet .hd,.sheet .rw{display:grid;grid-template-columns:2.4em 1fr 1fr;align-items:center}
-.sheet .hd{background:var(--tinta3);color:#9DAFA2;font-size:.82em;letter-spacing:.1em;
-  text-transform:uppercase;padding:7px 12px}
-.sheet .rw{padding:7px 12px;border-top:1px solid #2E3F36}
-.sheet .rw span{color:#4E6157;transition:color .3s,transform .3s}
-.sheet .rw span.n{color:#7B8E82}
-.sheet .rw span.lit{color:var(--ambar);font-weight:700;transform:translateX(2px)}
-.sheet .rw span.res{color:#7B8E82}
-.sheet .rw span.res.lit{color:var(--marfil)}
+.sheet .hd{background:var(--hoja2);color:var(--texto2);font-size:14px;
+  padding:7px 12px}
+.sheet .rw{padding:7px 12px;border-top:1px solid var(--linea)}
+.sheet .rw span{color:var(--texto2);transition:color .3s,transform .3s}
+.sheet .rw span.n{color:var(--texto2)}
+.sheet .rw span.lit{color:var(--acento);font-weight:700;transform:translateX(2px)}
+.sheet .rw span.res{color:var(--texto2)}
+.sheet .rw span.res.lit{color:var(--texto)}
 </style>
 
 <script src="assets/guia-i18n.js"></script>

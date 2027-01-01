@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Cuál es mi nivel? · Ajedrez en el Aula</title>
 <meta name="description" content="Test riguroso que evalúa tu nivel real de ajedrez por áreas (reglas, piezas, táctica, estrategia, finales, notación y competencia) y te ubica en uno de cinco niveles, con un desglose de tus fortalezas y qué practicar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
 .q-wrap{max-width:760px;margin:0 auto}
@@ -15,47 +13,56 @@
 .foco-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
 body.foco .nav,body.foco .foot,body.foco .disclaimer,
 body.foco .q-wrap>.eyebrow,body.foco .q-wrap>h1,body.foco .q-wrap>.lead,body.foco .foco-bar{display:none !important}
-body.foco{background:radial-gradient(1200px 700px at 50% -10%,rgba(76,122,88,.28),transparent 60%),var(--tinta)}
+body.foco{background:var(--fondo)}
 body.foco .q-wrap{padding-top:26px}
 .foco-exit{position:fixed;top:14px;right:16px;z-index:60}
 body:not(.foco) .foco-exit{display:none}
-.bar{height:8px;background:var(--tinta3);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.bar{height:8px;background:var(--hoja2);border-radius:99px;overflow:hidden;margin-bottom:20px}
 .bar>i{display:block;height:100%;background:var(--ambar);width:0;transition:width .3s}
-.opt{display:block;width:100%;text-align:left;background:var(--tinta2);color:var(--marfil);
-  border:1px solid #33473C;border-radius:12px;padding:13px 18px;margin-bottom:10px;cursor:pointer;
+.opt{display:block;width:100%;text-align:left;background:var(--hoja);color:var(--texto);
+  border:1px solid var(--linea);border-radius:12px;padding:13px 18px;margin-bottom:10px;cursor:pointer;
   font-family:var(--body);font-size:15.5px;transition:.15s}
-.opt:hover{background:var(--tinta3)}
-.opt.correct{background:#26402C;border-color:var(--selva-cl)}
-.opt.wrong{background:#3A211C;border-color:var(--fuego)}
+.opt:hover{background:var(--hoja2)}
+.opt.correct{background:var(--verde-suave);border-color:var(--verde)}
+.opt.wrong{background:var(--rojo-suave);border-color:var(--rojo)}
 .opt:disabled{cursor:default}
 .qboard{max-width:330px;margin:6px auto 0}
-.chipmini{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
-  background:var(--tinta3);color:#CFEBD8;padding:3px 9px;border-radius:999px}
+.chipmini{display:inline-block;font-family:var(--mono);font-size:14.5px;
+  background:var(--hoja2);color:var(--texto);padding:3px 9px;border-radius:999px}
 .result{display:none} .result.on{display:block}
-.level-badge{font-family:var(--disp);font-weight:900;font-size:clamp(30px,7vw,58px);color:var(--ambar);line-height:1}
-.gauge{height:12px;border-radius:99px;background:linear-gradient(90deg,#C8503C,#E9A73C,#6FA37C);position:relative;margin:14px 0 6px}
-.gauge .pin{position:absolute;top:-5px;width:4px;height:22px;background:#fff;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 2px var(--tinta)}
+.level-badge{font-family:var(--disp);font-weight:900;font-size:clamp(30px,7vw,58px);color:var(--acento);line-height:1}
+.gauge{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--rojo),var(--ambar),var(--selva));position:relative;margin:14px 0 6px}
+.gauge .pin{position:absolute;top:-5px;width:4px;height:22px;background:#fff;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 2px var(--fondo)}
 .area{display:flex;align-items:center;gap:10px;margin:7px 0}
-.area .nm{width:118px;font-size:13.5px;flex:none}
-.area .track{flex:1;height:9px;background:var(--tinta3);border-radius:99px;overflow:hidden}
-.area .fill{height:100%;background:var(--selva-cl);border-radius:99px}
-.area .pct{width:42px;text-align:right;font-family:var(--mono);font-size:12px;color:#9DAFA2;flex:none}
+.area .nm{width:118px;font-size:15px;flex:none}
+.area .track{flex:1;height:9px;background:var(--hoja2);border-radius:99px;overflow:hidden}
+.area .fill{height:100%;background:var(--verde);border-radius:99px}
+.area .pct{width:42px;text-align:right;font-family:var(--mono);font-size:14.5px;color:var(--texto2);flex:none}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk on" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk on" href="nivel.html" aria-current="page"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap q-wrap">
@@ -64,10 +71,10 @@ body:not(.foco) .foco-exit{display:none}
   <p class="lead" style="margin:.6em 0 1.4em">Una evaluación seria: preguntas de dificultad creciente sobre reglas, piezas, táctica, estrategia, finales, notación y competencia, más retos en el tablero. Al final te ubicamos en uno de <strong>cinco niveles</strong> con un desglose honesto de tus fortalezas y qué te conviene practicar. No es un examen escolar; solo se guarda tu mejor marca en este dispositivo, para animarte a superarla.</p>
 
   <div class="foco-bar">
-    <button class="btn ghost sm" id="focoBtn" type="button">🧘 Modo concentración</button>
+    <button class="btn ghost sm" id="focoBtn" type="button">Modo concentración</button>
     <span class="note" id="focoHint">Sin distracciones y sin pistas: aquí medimos tu nivel de verdad.</span>
   </div>
-  <button class="btn foco-exit" id="focoExit" type="button">✕ Salir</button>
+  <button class="btn foco-exit" id="focoExit" type="button">Salir</button>
 
   <div id="quiz">
     <div class="bar"><i id="prog"></i></div>
@@ -90,12 +97,12 @@ body:not(.foco) .foco-exit{display:none}
       <div class="note mono">Tu nivel estimado</div>
       <div class="level-badge" id="levelName">—</div>
       <div class="gauge"><div class="pin" id="gaugePin" style="left:0%"></div></div>
-      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#7E9086">
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:14.5px;color:var(--texto2)">
         <span>Principiante</span><span>Iniciado</span><span>Intermedio</span><span>Avanzado</span><span>Experto</span>
       </div>
       <p id="levelDesc" class="lead" style="margin:1em auto"></p>
-      <p class="mono" style="color:var(--selva-cl)"><span data-en="Weighted score:">Puntaje ponderado:</span> <span id="finalScore">0</span> / <span id="maxScore">0</span> (<span id="finalPct">0</span>%)</p>
-      <p id="bestMark" class="mono" style="color:#9DAFA2;margin-top:2px"></p>
+      <p class="mono" style="color:var(--verde)"><span data-en="Weighted score:">Puntaje ponderado:</span> <span id="finalScore">0</span> / <span id="maxScore">0</span> (<span id="finalPct">0</span>%)</p>
+      <p id="bestMark" class="mono" style="color:var(--texto2);margin-top:2px"></p>
       <div class="card" style="text-align:left;margin-top:18px">
         <h3>Tu desempeño por área</h3>
         <div id="areas" style="margin-top:.5em"></div>
@@ -128,9 +135,9 @@ window.PAGE_I18N={
     'A serious assessment: questions of rising difficulty on rules, pieces, tactics, strategy, endgames, notation and competition, plus board challenges. At the end we place you in one of <strong>five levels</strong> with an honest breakdown of your strengths and what to practice. It\'s not a school exam; only your best score is saved on this device, to spur you to beat it.',
   'Tu mejor marca':'Your best score','¡Nuevo récord!':'New record!',
   'Mejor marca anterior:':'Previous best:','Antes:':'Before:',
-  '🧘 Modo concentración':'🧘 Concentration mode',
+  'Modo concentración':'Concentration mode',
   'Sin distracciones y sin pistas: aquí medimos tu nivel de verdad.':'No distractions and no hints: here we measure your real level.',
-  '✕ Salir':'✕ Exit',
+  'Salir':'Exit',
   'Tu nivel estimado':'Your estimated level','Tu desempeño por área':'Your performance by area',
   'Qué te conviene practicar':'What you should practice','↻ Hacer el test otra vez':'↻ Take the test again',
   'Solo para enseñar y aprender. El resultado es orientativo y educativo. No otorga certificados, títulos ni acreditación ni equivale a un Elo oficial. Publicado con GitHub Pages.':
@@ -142,9 +149,9 @@ window.PAGE_I18N={
   'Fácil':'Easy','Media':'Medium','Difícil':'Hard',
   'Principiante':'Beginner','Iniciado':'Novice','Intermedio':'Intermediate','Avanzado':'Advanced','Experto':'Expert',
   'Pregunta':'Question','de':'of',
-  '✅ Correcto':'✅ Correct',
+  'Correcto':'Correct',
   'La respuesta correcta está en verde. Lee y pulsa Siguiente.':'The correct answer is in green. Read it and press Next.',
-  '✅ ¡Bien jugado!':'✅ Well played!','🔁 Esa no. Inténtalo otra vez.':'🔁 Not that one. Try again.',
+  '¡Bien jugado!':'Well played!','Esa no. Inténtalo otra vez.':'Not that one. Try again.',
   'Toca la pieza y llévala a una casilla que resuelva el ejercicio.':'Tap the piece and take it to a square that solves the exercise.',
   // niveles: descripciones
   'Estás dando tus primeros pasos. Ya reconoces el tablero y algunas piezas; ahora toca afianzar cómo se mueve cada una y las capturas.':
@@ -363,7 +370,7 @@ function answerMC(q,idx,btn){
   if(answered) return; answered=true;
   var buttons=optsEl.querySelectorAll('.opt'); buttons.forEach(function(b){b.disabled=true;});
   if(idx===q.correct){
-    btn.classList.add('correct'); credit(q); fb.textContent=T('✅ Correcto'); fb.className='status win';
+    btn.classList.add('correct'); credit(q); fb.textContent=T('Correcto'); fb.className='status win';
     nextBtn.style.display='none'; setTimeout(proceed,800);            // correcto: avanza solo
   } else {
     btn.classList.add('wrong'); buttons[q.correct].classList.add('correct');
@@ -374,10 +381,10 @@ function answerMC(q,idx,btn){
 function answerBoard(q,mv){
   if(answered) return false;
   if(q.check(mv)){
-    answered=true; credit(q); fb.textContent=T('✅ ¡Bien jugado!'); fb.className='status win';
+    answered=true; credit(q); fb.textContent=T('¡Bien jugado!'); fb.className='status win';
     qboardObj.lock(true); nextBtn.style.display='none'; setTimeout(proceed,850); return true;
   }
-  fb.textContent=T('🔁 Esa no. Inténtalo otra vez.'); fb.className='status lose'; return false;
+  fb.textContent=T('Esa no. Inténtalo otra vez.'); fb.className='status lose'; return false;
 }
 nextBtn.addEventListener('click', proceed);
 
@@ -403,7 +410,7 @@ function finish(){
     var p=Math.round((areaScore[a]/areaMax[a])*100);
     if(p<60) weak.push({a:a,p:p});
     var row=document.createElement('div'); row.className='area';
-    row.innerHTML='<span class="nm">'+T(a)+'</span><span class="track"><span class="fill" style="width:'+p+'%;background:'+(p>=60?'var(--selva-cl)':p>=34?'var(--ambar)':'var(--fuego)')+'"></span></span><span class="pct">'+p+'%</span>';
+    row.innerHTML='<span class="nm">'+T(a)+'</span><span class="track"><span class="fill" style="width:'+p+'%;background:'+(p>=60?'var(--verde)':p>=34?'var(--ambar)':'var(--rojo)')+'"></span></span><span class="pct">'+p+'%</span>';
     areasEl.appendChild(row);
   });
   // recomendaciones según áreas débiles
@@ -422,7 +429,7 @@ function finish(){
     recs.innerHTML='<p>'+T('¡Muy parejo en todas las áreas! Reta a la IA en nivel Difícil y ayuda a otros a aprender.')+'</p>';
   } else {
     var html='<p>'+T('Refuerza sobre todo estas áreas:')+'</p><ul style="list-style:none;display:flex;flex-direction:column;gap:.5em;margin-top:.4em">';
-    weak.slice(0,3).forEach(function(w){ html+='<li>📌 <strong>'+T(w.a)+'</strong> ('+w.p+'%): '+(LINKS[w.a]||'')+'</li>'; });
+    weak.slice(0,3).forEach(function(w){ html+='<li> <strong>'+T(w.a)+'</strong> ('+w.p+'%): '+(LINKS[w.a]||'')+'</li>'; });
     html+='</ul>';
     recs.innerHTML=html;
   }
@@ -433,9 +440,9 @@ function finish(){
   var bm=el('bestMark');
   if(bm){
     if(saved.improved && prevBest){
-      bm.innerHTML='🎉 <strong style="color:var(--ambar)">'+T('¡Nuevo récord!')+'</strong> '+T('Antes:')+' '+prevBest.pct+'%';
+      bm.innerHTML='<strong style="color:var(--acento)">'+T('¡Nuevo récord!')+'</strong> '+T('Antes:')+' '+prevBest.pct+'%';
     } else if(saved.improved){
-      bm.innerHTML='🎉 <strong style="color:var(--ambar)">'+T('¡Nuevo récord!')+'</strong>';
+      bm.innerHTML='<strong style="color:var(--acento)">'+T('¡Nuevo récord!')+'</strong>';
     } else if(prevBest){
       bm.textContent=T('Tu mejor marca')+': '+prevBest.pct+'% · '+T(prevBest.name||'');
     } else { bm.textContent=''; }
@@ -458,8 +465,8 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.b
   var best=(window.AA&&AA.getLevel)?AA.getLevel():null; if(!best) return;
   var bar=document.querySelector('.foco-bar'); if(!bar) return;
   var chip=document.createElement('span'); chip.className='chipmini';
-  chip.style.background='var(--tinta3)'; chip.style.color='var(--ambar)';
-  chip.textContent='🎯 '+T('Tu mejor marca')+': '+best.pct+'%';
+  chip.style.background='var(--hoja2)'; chip.style.color='var(--acento)';
+  chip.textContent=' '+T('Tu mejor marca')+': '+best.pct+'%';
   bar.appendChild(chip);
 })();
 

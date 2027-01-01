@@ -12,13 +12,11 @@
      desde el caché y, si hay internet, actualiza el caché en segundo plano.
      Sin conexión, sirve desde el caché; una navegación sin caché cae en
      index.html.
-   - fuentes de Google: caché aparte, para que también funcionen sin conexión.
 
    Al cambiar el sitio, sube el número de VERSION para renovar el caché.
    ============================================================ */
 'use strict';
-var VERSION = 'aa-cache-v8';
-var FONTS   = 'aa-fonts-v1';
+var VERSION = 'aa-cache-v9';
 
 // rutas relativas (funciona tanto en la raíz como en un subdirectorio de GitHub Pages)
 var PRECACHE = [
@@ -26,10 +24,12 @@ var PRECACHE = [
   'index.html','aprende.html','guia.html','pedagogia.html','reglas.html',
   'practicas.html','estrategias.html','aperturas.html','jugar.html','ruta.html','arbitraje.html',
   'imprimibles.html','nivel.html','aviso-legal.html',
-  'assets/theme.css','assets/app.js','assets/chess.js','assets/board.js',
+  'assets/base.css','assets/theme.css','assets/app.js','assets/chess.js','assets/board.js',
   'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/openings.js',
   // tablero 3D (ligeros). three.min.js pesa más: se guarda solo en los equipos que abren el 3D
   'assets/pieces3d.js','assets/board3d.js',
+  'assets/fonts/bitter.woff2','assets/fonts/atkinson.woff2','assets/fonts/aula-piezas.woff2',
+  'assets/img/portada.webp','assets/img/portada-movil.webp','assets/img/peon.webp','assets/img/caballo.webp','assets/img/rey.webp',
   'manifest.webmanifest','icon.svg','icon-maskable.svg','icon-180.png','icon-192.png','icon-512.png'
 ];
 
@@ -55,7 +55,7 @@ self.addEventListener('activate', function(e){
   e.waitUntil(
     caches.keys().then(function(keys){
       return Promise.all(keys.map(function(k){
-        if(k!==VERSION && k!==FONTS) return caches.delete(k);   // limpia versiones viejas
+        if(k!==VERSION) return caches.delete(k);   // limpia versiones viejas
       }));
     }).then(function(){ return self.clients.claim(); })
   );
@@ -66,22 +66,6 @@ self.addEventListener('fetch', function(e){
   if(req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch(err){ return; }
-
-  // Tipografías de Google: caché aparte, cache-first (para funcionar sin conexión)
-  if(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.hostname)){
-    e.respondWith(
-      caches.open(FONTS).then(function(cache){
-        return cache.match(req).then(function(hit){
-          var net = fetch(req).then(function(res){
-            if(res && (res.ok || res.type==='opaque')) cache.put(req, res.clone());
-            return res;
-          }).catch(function(){ return hit; });
-          return hit || net;
-        });
-      })
-    );
-    return;
-  }
 
   // Solo gestionamos nuestro propio origen
   if(url.origin !== self.location.origin) return;
