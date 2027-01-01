@@ -46,7 +46,7 @@ funciona en todas partes.
 | **`jugar.html`** | **Juega contra Stockfish 10**, un motor de ajedrez real que trabaja sin internet, en diez niveles que suben cuando ganas, **o en modo 2 jugadores**. Con tablero 3D, pantalla completa, pistas en dos pasos, avisos de piezas en peligro, repaso de errores, deshacer, lista de jugadas, capturas, **reloj** y un **reconocedor de aperturas** que nombra la apertura que estás jugando mientras mueves (p. ej. «Defensa Siciliana»). | Todos |
 | **`ruta.html`** | **Mi ruta:** un **árbol de habilidades tipo videojuego** que avanza de la iniciación a la competencia; cada nodo se ilumina al ganar su medalla, con **rango** y barra de progreso. | Alumnos |
 | **`arbitraje.html`** | Prácticas de **árbitro**: banco de **17 casos** de torneo (8 al azar por sesión) con la regla FIDE que los respalda y la adaptación para primaria. | Estudiantes de 7.º–9.º |
-| **`imprimibles.html`** | Materiales para **imprimir gratis**: tablero, fichas/cartas, planilla, hoja de actividad, **ficha del docente** (rúbrica + cotejo), **hoja de mini-juegos** y **diploma de participación**. | Maestros |
+| **`imprimibles.html`** | Materiales para **imprimir gratis**: tablero, fichas/cartas, planilla, hoja de actividad, **ficha del docente** (rúbrica + cotejo), **registro de clase** (asistencia y avances del plan de 12 clases), **hoja de mini-juegos** y **diploma de participación**. | Maestros |
 | **`nivel.html`** | Test **riguroso por áreas** (reglas, piezas, especiales, táctica, estrategia, finales, notación, competencia) con preguntas de dificultad creciente y retos en el tablero. Puntuación **ponderada** que ubica en **cinco niveles** (Principiante → Experto) con **desglose por área** y recomendaciones. | Alumnos |
 
 ---
