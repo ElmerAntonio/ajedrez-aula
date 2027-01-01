@@ -1,0 +1,133 @@
+/* ============================================================
+   Ajedrez en el Aula · Apoyos: lectura en voz alta y modo proyector
+   La carga assets/apoyos.js en todas las páginas.
+   Iconos: Lucide (licencia ISC), igual que en base.css.
+   ============================================================ */
+.i-volume-2{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E")}
+.i-play{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E")}
+.i-pause{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='3' width='5' height='18' rx='1'/%3E%3Crect x='5' y='3' width='5' height='18' rx='1'/%3E%3C/svg%3E")}
+.i-skip-back{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z'/%3E%3Cpath d='M3 20V4'/%3E%3C/svg%3E")}
+.i-skip-forward{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 4v16'/%3E%3Cpath d='M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z'/%3E%3C/svg%3E")}
+.i-projector{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7 3 5'/%3E%3Cpath d='M9 6V3'/%3E%3Cpath d='m13 7 2-2'/%3E%3Ccircle cx='9' cy='13' r='3'/%3E%3Cpath d='M11.83 12H20a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2.17'/%3E%3Cpath d='M16 16h2'/%3E%3C/svg%3E")}
+.i-a-arrow-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 11 4-4 4 4'/%3E%3Cpath d='M18 16V7'/%3E%3Cpath d='m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16'/%3E%3Cpath d='M3.304 13h6.392'/%3E%3C/svg%3E")}
+.i-a-arrow-down{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 12 4 4 4-4'/%3E%3Cpath d='M18 16V7'/%3E%3Cpath d='m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16'/%3E%3Cpath d='M3.304 13h6.392'/%3E%3C/svg%3E")}
+
+/* ---------- botón «Escuchar» (junto al de ayuda) ---------- */
+.ap-oir{position:fixed;right:76px;bottom:16px;z-index:80;height:50px;min-width:50px;padding:0 18px 0 15px;border-radius:25px;
+  border:1px solid var(--verde);background:var(--hoja);color:var(--verde);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--body);font-weight:600;font-size:17px;box-shadow:var(--sombra-alta)}
+.ap-oir .i{font-size:20px}
+.ap-oir:hover{background:var(--verde-suave)}
+@media(max-width:640px){.ap-oir{right:72px;bottom:12px;padding:0;width:50px}.ap-oir span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* ---------- barra de controles ---------- */
+.ap-barra{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:110;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;
+  max-width:calc(100vw - 24px);width:max-content;background:var(--verde-osc);color:#fff;border-radius:14px;padding:8px 10px;
+  font-family:var(--body);font-size:16px;line-height:1.35;box-shadow:var(--sombra-alta)}
+.ap-barra[hidden],.ap-barra [hidden],.ap-oir[hidden]{display:none}
+.ap-g{display:flex;align-items:center;gap:6px}
+.ap-g+.ap-g:not([hidden]){border-left:1px solid #5B8F68;padding-left:14px}
+.ap-g[hidden]+.ap-g{border-left:0;padding-left:0}
+.ap-barra button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;color:#fff;background:transparent;border:1px solid #7FA98A;border-radius:var(--r-s);
+  min-width:44px;height:44px;padding:0 11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.ap-barra button:hover{background:rgba(255,255,255,.14)}
+.ap-barra button:disabled{opacity:.45;cursor:not-allowed}
+.ap-barra .ap-pral{background:var(--ambar);border-color:var(--ambar);color:#241703}
+.ap-barra .ap-pral:hover{background:#FFC44E}
+.ap-barra .i{font-size:19px}
+.ap-barra button:focus-visible,.ap-oir:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.ap-barra button:focus-visible{outline-color:#fff}
+.ap-msg{flex:1 1 100%;max-width:62ch;margin:0;padding:2px 6px;font-size:16px;line-height:1.45;text-align:center;color:#fff}
+body.ap-con-barra{padding-bottom:84px}
+body.ap-con-barra .aa-help-btn,body.ap-con-barra .aa-help-panel{display:none}
+body.ap-con-barra .offline-toast,body.ap-con-barra .badge-toast{bottom:92px}
+/* en pantalla completa la mesa deja sitio a la barra */
+body.ap-con-barra .mesa.completa{bottom:68px}
+body.sin-scroll .ap-oir{display:none}
+body.sin-scroll .ap-barra{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;height:68px;align-items:center;border-radius:0;box-shadow:none}
+body.sin-scroll .ap-msg{display:none}
+/* guía docente: la barra va entre «Inicio» y las flechas */
+body.ap-guia.ap-con-barra{padding-bottom:0}
+body.ap-guia.ap-con-barra #hud{right:16px}
+body.ap-guia.ap-con-barra :is(#tt,.ap-proy,.ap-oir-hud,#fs){display:none}
+@media(min-width:901px){body.ap-guia .ap-barra{left:130px;transform:none;max-width:calc(100vw - 410px)}
+  body.ap-guia.ap-voz .ap-salir-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:900px){body.ap-guia .ap-barra{bottom:74px}body.ap-guia #hud .ap-proy{display:none}
+  body.ap-guia #hud .ap-oir-hud{position:fixed;right:12px;bottom:74px;width:50px;height:50px;border-radius:50%;color:var(--verde);font-size:20px;box-shadow:var(--sombra-alta)}}
+@media(max-width:640px){
+  .ap-barra{gap:6px 8px;padding:7px}
+  .ap-g{gap:5px}
+  .ap-barra button{padding:0 9px}
+  .ap-seg-tx,.ap-salir-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ap-g+.ap-g:not([hidden]){border-left:0;padding-left:0}
+}
+/* lo que se está leyendo: este ámbar se distingue sobre claro y sobre oscuro */
+.ap-leyendo{outline:4px solid #C77700!important;outline-offset:5px;border-radius:4px}
+body.ap-voz :is(p,li,h1,h2,h3,h4){cursor:pointer}
+
+/* ---------- entrada al modo proyector ---------- */
+.ap-proy-menu{display:none}
+body[data-role=nino] .ap-proy,body[data-role=estudiante] .ap-proy,
+body[data-role=nino] .ap-proy-menu,body[data-role=estudiante] .ap-proy-menu{display:none!important}
+@media(max-width:1199px){.nav .ap-proy{padding:0;width:44px;justify-content:center}.nav .ap-proy span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:980px){
+  .nav .ap-proy{display:none}
+  .ap-proy-menu{display:flex;align-items:center;gap:13px;width:100%;margin:12px 0 66px;padding:12px 11px;min-height:48px;text-align:left;cursor:pointer;
+    background:var(--hoja2);border:0;border-radius:var(--r-s);font-family:var(--body);font-size:17px;font-weight:600;color:var(--texto)}
+  .ap-proy-menu .i{font-size:20px;color:var(--verde)}
+}
+
+/* ---------- MODO PROYECTOR ----------
+   Agranda el contenido con zoom y devuelve los tableros a escala 1
+   (así el tablero 3D sigue leyendo bien los toques). El tablero crece
+   por su cuenta hasta llenar el alto de la pantalla. */
+html.proyector{--pz:1.35;scroll-padding-top:12px}
+html.proyector[data-pz="2"]{--pz:1.6}
+html.proyector[data-pz="3"]{--pz:1.9}
+html.proyector .nav{position:static}
+html.proyector .ap-barra{box-shadow:none}
+html.proyector .ap-salir-tx{position:static;width:auto;height:auto;clip-path:none}
+@media(min-width:901px){  /* a la derecha, para no tapar los botones del tablero */
+  html.proyector body:not(.ap-guia):not(.sin-scroll) .ap-barra{left:auto;right:12px;transform:none}
+}
+html.proyector .hero{background:linear-gradient(90deg,var(--verde-osc) 50%,rgba(23,63,42,.35) 78%,transparent),var(--verde-osc) url(img/portada.webp) 50% 100%/cover no-repeat}
+html.proyector .cb .pc span{font-size:12.3cqw}
+html.proyector body{--texto2:#2C3D33;--linea:#9DB0A0}
+html.proyector .wrap,html.proyector .foot,html.proyector .hero .in{zoom:var(--pz)}
+html.proyector .wrap{max-width:none;padding:18px 22px}
+html.proyector .cb{zoom:calc(1/var(--pz))}
+html.proyector .wrap .cb{max-width:min(100%,calc(100vh - 104px*var(--pz)))}
+html.proyector .lead{max-width:none}
+html.proyector .hero .lead{max-width:24em}
+html.proyector :is(.note,.eyebrow,.disclaimer p,.tag,.chip,.status,.mv p,.opt){font-size:17px}
+html.proyector .g3,html.proyector .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.proyector .toc{position:static}
+html.proyector .board-wrap{max-width:none!important}
+html.proyector .demo,html.proyector .concept{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html.proyector .demo .cb,html.proyector .mini,html.proyector .mv .cb,html.proyector .qboard{max-width:min(100%,calc(100vh - 104px*var(--pz)))}
+html.proyector :is(.q-wrap,.case,.tree){max-width:none}
+html.proyector .mesa.completa{zoom:calc(1/var(--pz))}
+html.proyector .mesa.completa .cb{zoom:1;max-width:none}
+html.proyector .mesa.completa :is(.status,.btn,.consejo){font-size:24px}
+@media(min-width:861px){
+  /* tablero lo más grande posible; el panel ocupa el resto */
+  html.proyector .game{grid-template-columns:minmax(0,1fr) minmax(230px,.62fr);gap:18px}
+}
+@media(max-width:860px){html.proyector .demo,html.proyector .concept,html.proyector .g2,html.proyector .g3,html.proyector .g4{grid-template-columns:minmax(0,1fr)}}
+/* la guía docente ya es una presentación: agranda cada lámina y deja bajar si no cabe */
+html.proyector #deck .slide{zoom:var(--gz,1.12);overflow-y:auto}
+html.proyector #deck .slide>*{flex-shrink:0}
+html.proyector #deck .slide>.body{flex:1 0 auto}
+html.proyector #deck{bottom:76px}
+html.proyector #deck .slide:not(.cover) h2{font-size:min(3.4vw,5.4vh)}
+html.proyector #deck .board{max-width:min(54vh,100%)}
+html.proyector #deck .slide{padding-bottom:20px}
+html.proyector[data-pz="2"]{--gz:1.3}
+html.proyector[data-pz="3"]{--gz:1.5}
+/* navegadores sin zoom (Firefox anterior a 126): solo crecen las letras */
+@supports not (zoom:1){
+  html.proyector :is(p,li,.btn,.opt,.status,.seg button,td,th){font-size:25px}
+  html.proyector h1{font-size:64px}html.proyector h2{font-size:46px}html.proyector h3{font-size:31px}
+}
+@media print{.ap-oir,.ap-barra{display:none!important}
+  html.proyector .wrap,html.proyector .cb{zoom:1}}
