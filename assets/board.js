@@ -11,6 +11,96 @@ var OUTL={k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'};
 
 function el(tag,cls){ var e=document.createElement(tag); if(cls)e.className=cls; return e; }
 
+/* casilla «e4» o [fila,columna] -> [fila,columna] */
+var MARCAS={sel:1,hint:1,cap:1,amb:1,mal:1,info:1};
+function rc(x){ return typeof x==='string' ? Chess.sqToRC(x) : x; }
+
+/* ---------- teclado y lector de pantalla ----------
+   Lo usan el tablero plano y el 3D. Se entra al tablero con Tab (una sola
+   parada), las flechas recorren las casillas, Intro o espacio elige y mueve,
+   Escape suelta la pieza, y escribir «e4» lleva a esa casilla. Las jugadas se
+   anuncian en voz del lector. Un tablero de muestra se describe como imagen. */
+var NOM={es:{p:'peón',n:'caballo',b:'alfil',r:'torre',q:'dama',k:'rey'},en:{p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}};
+function en(){ return !!(global.AA&&AA.lang&&AA.lang()==='en'); }
+function pieza(code){
+  var t=code.toLowerCase(), b=code!==t, i=en();
+  return i ? (b?'white ':'black ')+NOM.en[t] : NOM.es[t]+' '+(t==='r'||t==='q'?(b?'blanca':'negra'):(b?'blanco':'negro'));
+}
+/* «Cxf7+» dicho con palabras */
+function enPalabras(san){
+  var i=en(), fin=/#$/.test(san)?(i?', checkmate':', jaque mate'):/\+$/.test(san)?(i?', check':', jaque'):'';
+  var s=san.replace(/[+#]$/,'');
+  if(/^[O0]-/.test(s)) return (s.length>3?(i?'queenside castling':'enroque largo'):(i?'kingside castling':'enroque corto'))+fin;
+  var L={R:'k',D:'q',T:'r',A:'b',C:'n'}, n=i?NOM.en:NOM.es;   // las letras de la notación en español
+  var m=s.match(/^([A-Z]?)([a-h1-8]*?)(x?)([a-h][1-8])(?:=?([A-Z]))?/); if(!m) return san;
+  var tipo=function(c){ return n[L[c]||'p']; };
+  return tipo(m[1])+(m[3]?(i?' takes on ':' captura en '):(i?' to ':' a '))+m[4]+(m[5]?(i?', promotes to ':', corona ')+tipo(m[5]):'')+fin;
+}
+var vozEl=null;
+function di(t){
+  if(!vozEl){ vozEl=el('div','oculto-ver'); vozEl.setAttribute('aria-live','polite'); document.body.appendChild(vozEl); }
+  vozEl.textContent=''; setTimeout(function(){ vozEl.textContent=t; },60);
+}
+function etiquetaPromo(p){
+  p.setAttribute('role','dialog');
+  p.setAttribute('aria-label',en()?'Choose the new piece':'Elige la pieza nueva');
+  Array.prototype.forEach.call(p.querySelectorAll('button'),function(b,i){ b.setAttribute('aria-label',(en()?NOM.en:NOM.es)['qrbn'[i]]); });
+}
+function Accesible(tab,g,cells){
+  var act=[7,4], tecla='';
+  function celda(p){ return cells[p[0]+'-'+p[1]]; }
+  g.setAttribute('role',tab.interactive?'grid':'img');
+  if(tab.interactive){
+    g.setAttribute('aria-label',en()?'Chessboard. Arrow keys to move around, Enter to choose.':'Tablero de ajedrez. Flechas para recorrerlo, Intro para elegir.');
+    for(var k in cells){ cells[k].setAttribute('role','gridcell'); cells[k].tabIndex=-1; }
+    celda(act).tabIndex=0;
+    g.addEventListener('focusin',function(e){
+      var d=e.target.dataset; if(d.r==null) return;
+      celda(act).tabIndex=-1; act=[+d.r,+d.c]; celda(act).tabIndex=0;
+      var v=true; try{ v=e.target.matches(':focus-visible'); }catch(x){}
+      tab.foco=v?act:null; if(tab.enFoco) tab.enFoco();
+    });
+    g.addEventListener('focusout',function(){ tab.foco=null; if(tab.enFoco) tab.enFoco(); });
+    g.addEventListener('keydown',function(e){
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      var s=tab.flip?-1:1, d={ArrowUp:[-s,0],ArrowDown:[s,0],ArrowLeft:[0,-s],ArrowRight:[0,s]}[e.key], a=act.slice();
+      if(d){ a=[Math.max(0,Math.min(7,a[0]+d[0])),Math.max(0,Math.min(7,a[1]+d[1]))]; }
+      else if(e.key==='Home'||e.key==='End'){ a[1]=(e.key==='Home')!==tab.flip?0:7; }
+      else if(e.key==='Enter'||e.key===' '){ e.preventDefault(); elige(); return; }
+      else if(e.key==='Escape' && tab.sel){ e.stopPropagation(); tab.sel=null; tab.legal=[]; tab.render(); return; }
+      else if(/^[a-h]$/i.test(e.key)){ tecla=e.key.toLowerCase(); return; }
+      else if(/^[1-8]$/.test(e.key) && tecla){ a=Chess.sqToRC(tecla+e.key); tecla=''; }
+      else return;
+      e.preventDefault(); celda(a).focus();
+    });
+  }
+  function elige(){
+    var antes=tab.sel; tab._click(act[0],act[1]);
+    if(tab.pendingPromo){ var b=tab.promoEl.querySelector('button'); if(b) b.focus(); return; }
+    if(tab.sel && tab.sel!==antes){
+      var a=tab.legal.map(function(m){ return Chess.rcToSq(m.to[0],m.to[1]); }).filter(function(x,i,l){ return l.indexOf(x)===i; });
+      di(pieza(tab.state.board[act[0]][act[1]])+'. '+(a.length?(en()?'Can go to ':'Puede ir a ')+a.join(', '):(en()?'Has no moves':'No tiene jugadas')));
+    }
+  }
+  return {
+    lee:function(){
+      var b=tab.state.board, i=en(), r, c;
+      if(!tab.interactive && g.getAttribute('role')==='img'){
+        var W=[],N=[];
+        for(r=0;r<8;r++)for(c=0;c<8;c++) if(b[r][c]) (Chess.isWhite(b[r][c])?W:N).push(pieza(b[r][c]).replace(/^(white|black) | (blanc|negr)[oa]$/,'')+' '+Chess.rcToSq(r,c));
+        g.setAttribute('aria-label',(i?'Board. White: ':'Tablero. Blancas: ')+(W.join(', ')||(i?'none':'ninguna'))+(i?'. Black: ':'. Negras: ')+(N.join(', ')||(i?'none':'ninguna')));
+        return;
+      }
+      var va={}; (tab.sel?tab.legal:[]).forEach(function(m){ va[m.to[0]+'-'+m.to[1]]=1; });
+      for(r=0;r<8;r++)for(c=0;c<8;c++){
+        var k=r+'-'+c, es=tab.sel&&tab.sel[0]===r&&tab.sel[1]===c;
+        cells[k].setAttribute('aria-label',Chess.rcToSq(r,c)+', '+(b[r][c]?pieza(b[r][c]):(i?'empty':'vacía'))+(es?(i?', chosen':', elegida'):va[k]?(i?', can move here':', puede ir aquí'):''));
+      }
+    },
+    anuncia:function(san,st){ di(((st.turn==='b')?(en()?'White: ':'Blancas: '):(en()?'Black: ':'Negras: '))+enPalabras(san)); }
+  };
+}
+
 function ChessBoard(container, opts){
   opts=opts||{};
   this.box=container;
@@ -20,6 +110,7 @@ function ChessBoard(container, opts){
   this.allowedSide=opts.allowedSide||null;   // 'w','b' o null (ambos)
   this.onMove=opts.onMove||function(){};      // callback(move, san, state)
   this.onDrop=opts.onDrop||null;              // valida drop en modo práctica
+  this.letras=opts.letras!==false;
   this.flat=!!opts.flat;                      // desactiva el tablero 3D de sobremesa
   this.sel=null;                              // casilla seleccionada [r,c]
   this.legal=[];                              // jugadas legales de la selección
@@ -32,6 +123,7 @@ function ChessBoard(container, opts){
 ChessBoard.prototype._build=function(){
   var self=this;
   this.box.classList.add('cb');
+  this.box.classList.remove('cb3d');
   // tablero de sobremesa 3D por defecto (salvo que se pida plano con opts.flat
   // o la clase 'flat' en el contenedor)
   if(!this.flat && !this.box.classList.contains('flat')) this.box.classList.add('d3');
@@ -42,24 +134,15 @@ ChessBoard.prototype._build=function(){
   for(var r=0;r<8;r++)for(var c=0;c<8;c++){
     var sq=el('div','sq '+((r+c)%2===0?'lt':'dk'));
     sq.dataset.r=r; sq.dataset.c=c;
-    // accesibilidad: cada casilla es operable por teclado (WCAG 2.1.1)
-    if(this.interactive){
-      sq.setAttribute('role','button');
-      sq.setAttribute('tabindex','0');
-      sq.setAttribute('aria-label', Chess.rcToSq(r,c));
-    }
     (function(rr,cc){
       sq.addEventListener('click',function(){ self._click(rr,cc); });
-      sq.addEventListener('keydown',function(e){
-        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); self._click(rr,cc); }
-      });
     })(r,c);
     this.cells[r+'-'+c]=sq;
     g.appendChild(sq);
   }
   this.box.appendChild(g);
   // coordenadas
-  for(var i=0;i<8;i++){
+  if(this.letras) for(var i=0;i<8;i++){
     var f=el('div','coord'); f.textContent='abcdefgh'[i];
     f.style.cssText+=';left:calc(4.4% + '+((i+0.5)*11.4)+'%);bottom:.7%;transform:translateX(-50%)'+(this.flip?';rotate:180deg':'');
     this.box.appendChild(f);
@@ -76,6 +159,8 @@ ChessBoard.prototype._build=function(){
     opts.appendChild(btn);
   });
   promo.appendChild(opts); this.box.appendChild(promo); this.promoEl=promo;
+  etiquetaPromo(promo);
+  this.accesible=Accesible(this,g,this.cells);
 };
 
 ChessBoard.prototype._pieceEl=function(code){
@@ -121,20 +206,13 @@ ChessBoard.prototype.render=function(){
       if(m.capture||m.ep) cell.classList.add('cap');
     });
   }
-  // etiquetas accesibles con el contenido de cada casilla
-  if(this.interactive) this._aria();
-};
-
-var PNAME={p:'peón',n:'caballo',b:'alfil',r:'torre',q:'dama',k:'rey'};
-ChessBoard.prototype._aria=function(){
-  var b=this.state.board;
-  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
-    var cell=this.cells[r+'-'+c]; if(!cell) continue;
-    var sq=Chess.rcToSq(r,c), code=b[r][c];
-    cell.setAttribute('aria-label', code
-      ? (sq+', '+(Chess.isWhite(code)?'blanca':'negra')+' '+PNAME[code.toLowerCase()])
-      : (sq+', vacía'));
-  }
+  // casillas señaladas por la página (ver marca)
+  var M=this.marcas||{};
+  for(var cl in M) if(MARCAS[cl]) M[cl].forEach(function(x){ this._mark(rc(x),cl==='cap'?'hint':cl); if(cl==='cap') this._mark(rc(x),'cap'); },this);
+  Array.prototype.forEach.call(this.grid.querySelectorAll('.rotulo,.flechas'),function(e){ e.remove(); });
+  for(var q in M.texto||{}){ var z=rc(q), lb=el('div','rotulo'); lb.textContent=M.texto[q]; this.cells[z[0]+'-'+z[1]].appendChild(lb); }
+  if(M.flecha) this._flechas(M.flecha);
+  this.accesible.lee();
 };
 
 ChessBoard.prototype._mark=function(rc,cls){
@@ -143,6 +221,7 @@ ChessBoard.prototype._mark=function(rc,cls){
 
 ChessBoard.prototype._click=function(r,c){
   if(!this.interactive || this.pendingPromo || this._animating) return;
+  this.marcas=null;
   var st=Chess.status(this.state);
   if(st.over) return;
   var b=this.state.board, p=b[r][c];
@@ -194,7 +273,7 @@ ChessBoard.prototype._apply=function(mv){
   this._animate(mv, function(){
     self.state=Chess.makeMove(self.state, mv);
     self.lastMove=mv; self.sel=null; self.legal=[];
-    self.render();
+    self.render(); self.accesible.anuncia(san,self.state);
     self.onMove(mv, san, self.state);
   });
 };
@@ -234,19 +313,33 @@ ChessBoard.prototype._animate=function(mv, commit){
 /* API para uso externo */
 ChessBoard.prototype.setState=function(fen){
   this.state=Chess.parseFEN(fen);
-  this.sel=null; this.legal=[]; this.lastMove=null; this.pendingPromo=null;
+  this.sel=null; this.legal=[]; this.lastMove=null; this.pendingPromo=null; this.marcas=null;
   this.promoEl.classList.remove('on');
   this.render();
 };
 ChessBoard.prototype.applyMove=function(mv, cb){ // aplica sin interacción (jugada de la IA)
-  var self=this;
+  var self=this, san=this.interactive?Chess.toSAN(this.state,mv):'';
   this._animate(mv, function(){
     self.state=Chess.makeMove(self.state, mv);
     self.lastMove=mv; self.sel=null; self.legal=[];
-    self.render();
+    self.render(); if(san) self.accesible.anuncia(san,self.state);
     if(cb) cb();
   });
 };
+/* flechas de una casilla a otra, sobre las piezas */
+ChessBoard.prototype._flechas=function(l){
+  var h='<svg class="flechas" viewBox="0 0 80 80" aria-hidden="true">';
+  l.forEach(function(a){
+    var f=rc(a[0]), t=rc(a[1]), dx=t[1]-f[1], dy=t[0]-f[0], L=Math.sqrt(dx*dx+dy*dy), ux=dx/L, uy=dy/L;
+    var x=t[1]*10+5, y=t[0]*10+5, bx=x-ux*4, by=y-uy*4;
+    h+='<path d="M'+(f[1]*10+5)+' '+(f[0]*10+5)+'L'+bx+' '+by+'" stroke="#E9A73C" stroke-width="1.7" stroke-linecap="round"/>'+
+       '<path d="M'+x+' '+y+'L'+(bx-uy*2.6)+' '+(by+ux*2.6)+'L'+(bx+uy*2.6)+' '+(by-ux*2.6)+'Z" fill="#E9A73C"/>';
+  });
+  this.grid.insertAdjacentHTML('beforeend',h+'</svg>');
+};
+/* señala casillas; sin nada, las quita.
+   {sel:['e4'], hint:['e5'], cap:['d5'], amb:[…], mal:[…], info:[…], texto:{e4:'e4'}, flecha:[['c5','e3']]} */
+ChessBoard.prototype.marca=function(m){ this.marcas=m||null; this.render(); };
 ChessBoard.prototype.setFlip=function(v){
   this.flip=!!v;
   this.box.classList.toggle('flip',this.flip);
@@ -263,6 +356,7 @@ ChessBoard.prototype.senala=function(mv,conDestino){
 };
 ChessBoard.prototype.lock=function(v){ this.interactive=!v; };
 
+ChessBoard.Accesible=Accesible; ChessBoard.etiquetaPromo=etiquetaPromo; ChessBoard.casilla=rc;
 global.ChessBoard=ChessBoard;
 
 /* Confeti breve y ligero para celebrar aciertos y victorias. */

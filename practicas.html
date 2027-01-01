@@ -32,6 +32,7 @@ body.foco .game{gap:26px}
     </div></details>
     <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
       <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="partidas.html"><i class="i i-history" aria-hidden="true"></i><span><b>Mis partidas</b><small>Repasa jugada por jugada</small></span></a>
       <a class="lnk on" href="practicas.html" aria-current="page"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
       <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
       <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
@@ -60,19 +61,24 @@ body.foco .game{gap:26px}
       <button data-lv="medio">Medio</button>
       <button data-lv="dificil">Difícil</button>
       <button data-lv="notacion">Notación</button>
+      <button data-lv="repaso"><span data-en="Review">Repasar</span> <b id="nRep"></b></button>
     </div>
   </div>
   <button class="btn foco-exit" id="focoExit" type="button">Salir del foco</button>
 
   <div class="game">
-    <div class="board-wrap">
-      <div class="status" id="status">&nbsp;</div>
-      <div id="board" class="cb"></div>
-      <div class="controls" id="puzzleControls" style="justify-content:center;margin-top:4px">
-        <button class="btn ghost sm" id="hint">Pista</button>
-        <button class="btn ghost sm" id="show">Ver solución</button>
-        <button class="btn sm" id="skip">⏭ Siguiente</button>
-      </div>
+    <div>
+    <div class="mesa" id="mesa">
+      <div class="mesa-info"><div class="status" id="status">&nbsp;</div></div>
+      <div class="mesa-tab"><div id="board" class="cb"></div></div>
+      <div class="mesa-pie"><div class="controls" id="mesaControls">
+        <button class="btn ghost sm solo-ej" id="hint">Pista</button>
+        <button class="btn ghost sm solo-ej" id="show">Ver solución</button>
+        <button class="btn sm solo-ej" id="skip">Siguiente</button>
+        <button class="btn ghost sm" id="view3d" hidden>Ver en 3D</button>
+        <button class="btn ghost sm" id="full">Pantalla completa</button>
+      </div></div>
+    </div>
       <div id="notaOpts" style="display:none;width:100%;max-width:min(72vh,560px);margin:8px auto 0;
            grid-template-columns:repeat(2,1fr);gap:8px"></div>
     </div>
@@ -90,6 +96,7 @@ body.foco .game{gap:26px}
           <li>Toca una pieza tuya para ver a dónde puede ir.</li>
           <li>Toca la casilla de destino para mover.</li>
           <li>Verde = acertaste · rojo = inténtalo otra vez.</li>
+          <li>Lo que falles queda en «Repasar» y vuelve otros días hasta que te salga.</li>
         </ul>
       </div>
       <p class="note" style="margin-top:12px"><span data-en="Progress this round:">Progreso de esta tanda:</span> <span id="score" class="mono" style="color:var(--acento)">0</span> <span data-en="solved.">resueltos.</span></p>
@@ -115,11 +122,12 @@ window.PAGE_I18N={
   'Cada ejercicio tiene una única jugada correcta. Mueve las piezas del tablero; la página te dice al instante si acertaste. Empieza por Fácil y avanza cuando te sientas cómodo. Ideal para que el alumno practique solo o en parejas.':
     'Each exercise has a single correct move. Move the pieces on the board; the page tells you instantly if you got it right. Start with <strong>Easy</strong> and move up when you feel comfortable. Ideal for the student to practice alone or in pairs.',
   'Fácil':'Easy','Medio':'Medium','Difícil':'Hard','Notación':'Notation',
-  'Pista':'Hint','Ver solución':'See solution','⏭ Siguiente':'⏭ Next',
+  'Pista':'Hint','Ver solución':'See solution','Siguiente':'Next','Ver en 3D':'View in 3D','Ver plano':'View flat','Pantalla completa':'Full screen','Salir':'Exit',
   'Cómo se juega':'How to play',
   'Toca una pieza tuya para ver a dónde puede ir.':'Tap one of your pieces to see where it can go.',
   'Toca la casilla de destino para mover.':'Tap the destination square to move.',
   'Verde = acertaste · rojo = inténtalo otra vez.':'Green = correct · red = try again.',
+  'Lo que falles queda en «Repasar» y vuelve otros días hasta que te salga.':'What you miss stays in “Review” and comes back on other days until you get it.',
   'Solo para enseñar y aprender. Material educativo abierto. No otorga certificados ni acreditación. Publicado con GitHub Pages.':
     '<strong>For teaching and learning only.</strong> Open educational material. It grants no certificates or accreditation. Published with GitHub Pages.',
   // estados y textos dinámicos
@@ -140,6 +148,8 @@ window.PAGE_I18N={
 };
 </script>
 <script src="assets/app.js"></script>
+<script src="assets/vista.js"></script>
+<script src="assets/repaso.js"></script>
 <script src="assets/socratic.js"></script>
 <script>
 (function(){
@@ -151,15 +161,15 @@ var EN=function(){return !!(window.AA&&AA.lang&&AA.lang()==='en');};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var BANK=window.CHESS_PUZZLES.byLevel;
 var PUZZLES={ facil:shuffle(BANK.facil), medio:shuffle(BANK.medio), dificil:shuffle(BANK.dificil) };
+var TODOS=window.CHESS_PUZZLES.all, limpio=true;   // limpio: sin fallos ni ayudas en este ejercicio
 
 var level='facil';
 var idx=0;
 var solved={};
 var current;
 
-var board=new ChessBoard(document.getElementById('board'),{
-  onDrop:function(mv,state){ return validate(mv); }
-});
+var el=function(id){ return document.getElementById(id); };
+var board=Tablero(el('board'),{onDrop:function(mv){ return validate(mv); }},{mesa:el('mesa'),boton:el('view3d'),completa:el('full')});
 
 // posiciones para el modo Notación (se genera una jugada legal al azar y su notación correcta)
 var NOTA_FENS=[
@@ -176,13 +186,15 @@ var pdesc=document.getElementById('pdesc');
 var phint=document.getElementById('phint');
 var scoreEl=document.getElementById('score');
 var notaOpts=document.getElementById('notaOpts');
-var puzzleControls=document.getElementById('puzzleControls');
+function botones(si){ Array.prototype.forEach.call(document.querySelectorAll('.solo-ej'),function(b){ b.hidden=!si; }); }
 var notaSAN=null;
 
 function load(){
   if(level==='notacion'){ loadNotation(); return; }
-  puzzleControls.style.display='flex'; notaOpts.style.display='none';
-  current=PUZZLES[level][idx];
+  botones(true); notaOpts.style.display='none';
+  cuentaRepaso();
+  if(level==='repaso'){ if(!PUZZLES.repaso||!PUZZLES.repaso.length||!PUZZLES.repaso[idx]){ PUZZLES.repaso=shuffle(Repaso.toca(TODOS)); idx=0; } if(!PUZZLES.repaso.length){ nadaPendiente(); return; } }
+  limpio=true; current=PUZZLES[level][idx];
   board.setState(current.fen);
   board.setFlip(false);
   board.lock(false);
@@ -197,8 +209,26 @@ function load(){
   if(tut) tut.reset();
 }
 
+function cuentaRepaso(){ var n=Repaso.toca(TODOS).length; el('nRep').textContent=n?'('+n+')':''; }
+/* la caja de repaso está vacía por hoy */
+function nadaPendiente(){
+  var n=Repaso.esperan(TODOS); botones(false); el('socHost').style.display='none';
+  board.setState('8/8/8/8/8/8/8/8 w - - 0 1'); board.lock(true);
+  statusEl.textContent=''; pnum.textContent=EN()?'Review':'Repasar';
+  ptitle.textContent=EN()?'Nothing to review today':'Hoy no hay nada por repasar';
+  pdesc.textContent=n ? (EN()?n+' exercise(s) will come back in a few days.':(n===1?'1 ejercicio volverá':n+' ejercicios volverán')+' en unos días.')
+    : (EN()?'When you miss an exercise, or look at its solution, it will wait for you here.':'Cuando falles un ejercicio, o mires su solución, te esperará aquí.');
+  phint.style.display='none';
+}
+/* a la caja de repaso, y otra vez en esta tanda unos turnos después */
+function alRepaso(){
+  if(!limpio || level==='notacion') return;
+  limpio=false; Repaso.falla(current); cuentaRepaso();
+  PUZZLES[level].splice(Math.min(idx+4,PUZZLES[level].length),0,current);
+  pnum.textContent=(idx+1)+' / '+PUZZLES[level].length;
+}
 function loadNotation(){
-  puzzleControls.style.display='none'; notaOpts.style.display='grid';
+  botones(false); notaOpts.style.display='grid';
   document.getElementById('socHost').style.display='none';
   var fen=NOTA_FENS[Math.floor(Math.random()*NOTA_FENS.length)];
   var st=Chess.parseFEN(fen);
@@ -207,10 +237,7 @@ function loadNotation(){
   notaSAN=Chess.toSAN(st, mv);
   board.setState(fen); board.setFlip(false); board.lock(true);
   // marca la jugada: origen (ámbar) y destino (aro)
-  board.sel=mv.from;
-  board.legal=[];
-  board.render();
-  var toCell=board.cells[mv.to[0]+'-'+mv.to[1]]; if(toCell){toCell.classList.add('hint'); if(mv.capture||mv.ep) toCell.classList.add('cap');}
+  board.marca(mv.capture||mv.ep ? {sel:[mv.from],cap:[mv.to]} : {sel:[mv.from],hint:[mv.to]});
   var fromSq=Chess.rcToSq(mv.from[0],mv.from[1]), toSq=Chess.rcToSq(mv.to[0],mv.to[1]);
   ptitle.textContent=T('¿Cómo se anota esta jugada?');
   pdesc.innerHTML= EN()
@@ -258,9 +285,10 @@ function validate(mv){
     return true;
   });
   if(ok){
-    var key=level+idx;
+    var key=level+current.fen, r=limpio?Repaso.acierta(current):''; cuentaRepaso();
     if(!solved[key]){ solved[key]=true; scoreEl.textContent=countSolved(); }
-    statusEl.textContent=T('¡Correcto! Bien jugado.');
+    statusEl.textContent= r==='sale' ? (EN()?'Correct! You have mastered this one.':'¡Correcto! Este ya lo dominas.')
+      : r==='sube' ? (EN()?'Correct! It will come back in a few days to check.':'¡Correcto! Volverá en unos días para comprobar.') : T('¡Correcto! Bien jugado.');
     statusEl.className='status win';
     board.lock(true);
     if(window.AA) AA.award('practica');
@@ -268,7 +296,8 @@ function validate(mv){
     setTimeout(function(){ next(); }, 1250);
     return true; // deja que el tablero aplique la jugada para que se vea
   } else {
-    statusEl.textContent=T('Esa no es. Inténtalo de nuevo.');
+    alRepaso();
+    statusEl.textContent=EN()?'Not that one. Try again; it will come back later.':'Esa no es. Inténtalo de nuevo; volverá a salir más adelante.';
     statusEl.className='status lose';
     return false; // el tablero no aplica la jugada
   }
@@ -279,7 +308,7 @@ function countSolved(){ return Object.keys(solved).filter(function(k){return k.i
 function next(){
   if(level==='notacion'){ loadNotation(); return; }
   idx++;
-  if(idx>=PUZZLES[level].length){ PUZZLES[level]=shuffle(PUZZLES[level]); idx=0; } // rebaraja
+  if(idx>=PUZZLES[level].length){ PUZZLES[level]=level==='repaso'?[]:shuffle(BANK[level]); idx=0; } // rebaraja
   load();
 }
 
@@ -287,7 +316,7 @@ document.getElementById('tabs').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b) return;
   Array.prototype.slice.call(this.children).forEach(function(x){x.classList.remove('on');});
   b.classList.add('on');
-  level=b.dataset.lv; idx=0;
+  level=b.dataset.lv; idx=0; if(level==='repaso') PUZZLES.repaso=[];
   scoreEl.textContent = level==='notacion' ? notaScore : countSolved();
   load();
 });
@@ -296,15 +325,8 @@ document.getElementById('hint').addEventListener('click',function(){
   phint.style.display='block'; phint.textContent=' '+T(current.h);
 });
 document.getElementById('show').addEventListener('click',function(){
-  var s=current.sol[0];
-  var from=Chess.sqToRC(s[0]);
-  board.sel=from;
-  board.legal=Chess.legalMoves(board.state).filter(function(m){
-    return m.from[0]===from[0]&&m.from[1]===from[1];});
-  board.render();
-  var to=Chess.sqToRC(s[1]);
-  var cell=board.cells[to[0]+'-'+to[1]];
-  if(cell) cell.classList.add('sel');
+  alRepaso();
+  var s=current.sol[0]; board.sel=null; board.legal=[]; board.marca({sel:[s[0]],hint:[s[1]]});
   statusEl.textContent=T('La jugada correcta está marcada.');
   statusEl.className='status check';
 });
@@ -313,7 +335,7 @@ document.getElementById('show').addEventListener('click',function(){
    El tutor (tarjeta de preguntas escalonadas) vive en assets/socratic.js y se
    comparte con Estrategias. Aquí solo lo montamos con el tablero y el ejercicio
    actual, y envolvemos todo en una pantalla de foco sin distracciones. */
-var tut=Socratic.mount({ host:document.getElementById('socHost'), board:board, current:function(){return current;} });
+var tut=Socratic.mount({ host:document.getElementById('socHost'), board:board, current:function(){return current;}, alRevelar:function(){ alRepaso(); } });
 
 /* ---------- pantalla de foco (sin distracciones) ---------- */
 document.getElementById('focoBtn').addEventListener('click',function(){

@@ -139,11 +139,8 @@ global.Socratic={
       if(stage>=ladder.length) return;
       var step=ladder[stage];
       if(step&&step.reveal){
-        var fr=Chess.sqToRC(step.from), to=Chess.sqToRC(step.to);
-        board.sel=fr;
-        board.legal=Chess.legalMoves(board.state).filter(function(m){return m.from[0]===fr[0]&&m.from[1]===fr[1];});
-        board.render();
-        var cell=board.cells[to[0]+'-'+to[1]]; if(cell) cell.classList.add('sel');
+        board.sel=null; board.legal=[]; board.marca({sel:[step.from],hint:[step.to]});
+        if(opts.alRevelar) opts.alRevelar();
         qEl.textContent=t('La jugada es')+' '+step.from+' → '+step.to+'. '+t('Hazla en el tablero.');
         nextB.style.display='none'; resetB.style.display='';
       } else {

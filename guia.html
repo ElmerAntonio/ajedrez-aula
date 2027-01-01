@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajedrez en el Aula · Guía para Docentes</title>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/tablero.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -82,32 +83,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 .note{font-size:clamp(14px,1.05vw,14px);color:var(--texto2)}
 
 /* ---------- TABLERO ---------- */
-.board{position:relative;aspect-ratio:1;width:100%;max-width:min(58vh,100%);container-type:inline-size;
-  background:var(--verde-osc);border-radius:10px;padding:4.6%;margin:0 auto;flex:none}
-.board.nc{padding:1.6%}
-.board .grid8{position:relative;width:100%;height:100%;display:grid;
-  grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
-  border-radius:3px;overflow:hidden}
-.sq{position:relative}
-.sq.lt{background:var(--crema)} .sq.dk{background:var(--selva)}
-.sq::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s}
-.sq.mk::after{background:var(--ambar);opacity:.72}
-.sq.dg::after{background:var(--rojo);opacity:.66}
-.sq.nf::after{background:var(--azul);opacity:.58}
-.dot{position:absolute;left:50%;top:50%;width:31%;height:31%;transform:translate(-50%,-50%);
-  background:var(--ambar);border:2px solid #3C2C0E;border-radius:50%;z-index:3;
-  animation:pop .35s cubic-bezier(.34,1.56,.64,1) backwards}
-@keyframes pop{from{transform:translate(-50%,-50%) scale(0)}}
-.pc{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;
-  z-index:4;transition:transform .55s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.pc span{position:absolute;font-size:11cqw;line-height:1;
-  font-family:var(--piezas)}
-.pc .f{color:#fff} .pc .o{color:#101512}
-.pc.blk .f{color:#080808} .pc.blk .o{display:none}
-.coord{position:absolute;font-family:var(--mono);font-size:max(10px,2.8cqw);font-weight:600;line-height:1;
-  color:#fff;opacity:.9}
-.arrow{position:absolute;inset:4.6%;z-index:5;pointer-events:none;overflow:visible}
-.board.nc .arrow{inset:1.6%}
+.board{width:100%;max-width:min(68vh,100%);margin:0 auto;flex:none}
 .play{display:inline-flex;align-items:center;gap:8px;background:var(--ambar);color:var(--texto);
   border:0;border-radius:999px;padding:7px 18px;font-family:var(--body);font-weight:800;
   font-size:clamp(14px,1.1vw,15px);cursor:pointer;transition:transform .15s,filter .15s;
@@ -147,7 +123,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
   font-size:14px;color:var(--texto2);z-index:21}
 @media(max-width:820px){#tt{display:none}.body{flex-direction:column;overflow-y:auto}
   .g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}
-  .board{max-width:min(52vh,86%)}}
+  .board{max-width:min(54vh,100%)}}
 #home{position:fixed;left:clamp(14px,2.4vw,30px);bottom:20px;z-index:30;font-family:var(--mono);
   font-size:14px;color:var(--texto2);background:var(--hoja);border:1px solid var(--linea);
   padding:0 15px;height:44px;display:flex;align-items:center;font-weight:600;border-radius:9px;text-decoration:none;transition:background .15s}
@@ -1297,198 +1273,49 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 
 <script src="assets/guia-i18n.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/chess.js"></script>
+<script src="assets/board.js"></script>
+<script src="assets/vista.js"></script>
 <script>
 (function(){
 'use strict';
 var T=(window.AA&&AA.t)?AA.t:function(s){return s;};
-var FILL={k:'\u265a',q:'\u265b',r:'\u265c',b:'\u265d',n:'\u265e',p:'\u265f'};
-var OUTL={k:'\u2654',q:'\u2655',r:'\u2656',b:'\u2657',n:'\u2658',p:'\u2659'};
-
-function xy(sq){return [sq.charCodeAt(0)-97, 8-parseInt(sq[1],10)];}
-function expand(fen){
-  var g=[],rows=fen.split('/');
-  for(var i=0;i<8;i++){
-    var line=[],row=rows[i]||'8';
-    for(var j=0;j<row.length;j++){
-      var ch=row[j];
-      if(ch>='1'&&ch<='8'){for(var k=0;k<+ch;k++)line.push(null);}
-      else line.push(ch);
-    }
-    while(line.length<8)line.push(null);
-    g.push(line.slice(0,8));
-  }
-  return g;
-}
 function list(s){return (s||'').trim()?s.trim().split(/\s+/):[];}
 
-function makePiece(code){
-  var el=document.createElement('div');
-  el.className='pc'+(code===code.toLowerCase()?' blk':'');
-  var t=code.toLowerCase();
-  el.innerHTML='<span class="f">'+FILL[t]+'</span><span class="o">'+OUTL[t]+'</span>';
-  el.dataset.code=code;
-  return el;
-}
-function put(el,sq){
-  var p=xy(sq);
-  el.style.left=(p[0]*12.5)+'%';
-  el.style.top=(p[1]*12.5)+'%';
-  el.dataset.sq=sq;
-}
-
+/* arma el tablero de la lámina con lo que dicen sus data-… */
 function build(box){
-  var fen=box.dataset.fen||'8/8/8/8/8/8/8/8';
-  var coords=box.dataset.coords!=='0';
-  if(!coords) box.classList.add('nc');
-  var g=document.createElement('div'); g.className='grid8';
-  var marks=list(box.dataset.mark),dang=list(box.dataset.danger),
-      info=list(box.dataset.info),dots=list(box.dataset.dots);
-  var labels={};
-  (box.dataset.labels||'').split('|').forEach(function(s){
-    if(!s)return; var p=s.split(':'); labels[p[0]]=p[1];
-  });
-  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
-    var d=document.createElement('div');
-    var sq='abcdefgh'[c]+(8-r);
-    d.className='sq '+((r+c)%2===0?'lt':'dk');
-    d.dataset.sq=sq;
-    if(marks.indexOf(sq)>-1)d.classList.add('mk');
-    if(dang.indexOf(sq)>-1)d.classList.add('dg');
-    if(info.indexOf(sq)>-1)d.classList.add('nf');
-    if(labels[sq]){
-      var lb=document.createElement('div');
-      lb.style.cssText='position:absolute;inset:0;display:grid;place-items:center;'+
-        'font-family:var(--mono);font-weight:700;font-size:min(1.9vh,1.05vw);color:#2A2110;z-index:2';
-      lb.textContent=labels[sq]; d.appendChild(lb);
-    }
-    g.appendChild(d);
-  }
-  box.appendChild(g);
-
-  var grid=expand(fen),map={};
-  for(var r2=0;r2<8;r2++)for(var c2=0;c2<8;c2++){
-    var code=grid[r2][c2];
-    if(!code)continue;
-    var sq2='abcdefgh'[c2]+(8-r2);
-    var pc=makePiece(code); put(pc,sq2); g.appendChild(pc); map[sq2]=pc;
-  }
-  box.__map=map; box.__g=g;
-
-  dots.forEach(function(sq,i){
-    var cell=g.querySelector('[data-sq="'+sq+'"]');
-    if(!cell)return;
-    var d=document.createElement('div'); d.className='dot';
-    d.style.animationDelay=(i*0.035)+'s';
-    cell.appendChild(d);
-  });
-
-  var arrows=(box.dataset.arrows||'').split(/\s+/).filter(Boolean);
-  if(arrows.length){
-    var ns='http://www.w3.org/2000/svg';
-    var svg=document.createElementNS(ns,'svg');
-    svg.setAttribute('class','arrow'); svg.setAttribute('viewBox','0 0 80 80');
-    var defs=document.createElementNS(ns,'defs');
-    var uid='ah'+Math.random().toString(36).slice(2,8);
-    defs.innerHTML='<marker id="'+uid+'" markerWidth="4" markerHeight="4" refX="2.6" refY="2" orient="auto">'+
-      '<path d="M0,0 L4,2 L0,4 z" fill="#E9A73C"/></marker>';
-    svg.appendChild(defs);
-    arrows.forEach(function(a){
-      var p=a.split('-'); if(p.length<2)return;
-      var f=xy(p[0]),t=xy(p[1]);
-      var ln=document.createElementNS(ns,'line');
-      ln.setAttribute('x1',f[0]*10+5); ln.setAttribute('y1',f[1]*10+5);
-      ln.setAttribute('x2',t[0]*10+5); ln.setAttribute('y2',t[1]*10+5);
-      ln.setAttribute('stroke','#E9A73C'); ln.setAttribute('stroke-width','1.7');
-      ln.setAttribute('stroke-linecap','round');
-      ln.setAttribute('marker-end','url(#'+uid+')');
-      svg.appendChild(ln);
-    });
-    box.appendChild(svg);
-  }
-
-  if(coords){
-    for(var i=0;i<8;i++){
-      var f=document.createElement('div'); f.className='coord';
-      f.textContent='abcdefgh'[i];
-      f.style.cssText+=';left:calc(4.6% + '+((i+0.5)*11.36)+'%);bottom:.9%;transform:translateX(-50%)';
-      box.appendChild(f);
-      var n=document.createElement('div'); n.className='coord';
-      n.textContent=(8-i);
-      n.style.cssText+=';top:calc(4.6% + '+((i+0.5)*11.36)+'%);left:1.4%;transform:translateY(-50%)';
-      box.appendChild(n);
-    }
-  }
-
-  if(box.dataset.anim){
-    var btn=document.createElement('button');
+  var d=box.dataset, caja=document.createElement('div'), texto={};
+  box.classList.add('escena'); box.appendChild(caja);
+  var tab=Tablero(caja,{fen:(d.fen||'8/8/8/8/8/8/8/8')+' w - - 0 1',interactive:false,letras:d.coords!=='0'});
+  (d.labels||'').split('|').forEach(function(s){ if(s) texto[s.split(':')[0]]=s.split(':')[1]; });
+  var marcas={amb:list(d.mark),mal:list(d.danger),info:list(d.info),hint:list(d.dots),texto:texto,
+    flecha:list(d.arrows).map(function(a){ return a.split('-'); })};
+  tab.marca(marcas);
+  if(d.anim){
+    var btn=document.createElement('button'), ini=tab.state;
     btn.className='play'; btn.type='button';
-    btn.innerHTML='<span>▶</span> '+T('Mostrar la jugada');
+    btn.innerHTML='<span aria-hidden="true">▶</span> '+T('Mostrar la jugada');
     box.parentNode.insertBefore(btn,box.nextSibling);
-    btn.addEventListener('click',function(){play(box,btn);});
-    box.__initial={fen:fen};
+    btn.addEventListener('click',function(){ play(tab,ini,marcas,d,btn); });
   }
 }
-
-function reset(box){
-  var g=box.__g;
-  Array.prototype.slice.call(g.querySelectorAll('.pc')).forEach(function(p){p.remove();});
-  var grid=expand(box.__initial.fen),map={};
-  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
-    var code=grid[r][c]; if(!code)continue;
-    var sq='abcdefgh'[c]+(8-r);
-    var pc=makePiece(code); put(pc,sq); g.appendChild(pc); map[sq]=pc;
-  }
-  box.__map=map;
-  var sh=box.dataset.sheet&&document.querySelector(box.dataset.sheet);
-  if(sh)Array.prototype.slice.call(sh.querySelectorAll('span')).forEach(function(s){s.classList.remove('lit');});
-}
-
-function play(box,btn){
-  if(box.__busy)return;
-  box.__busy=true; btn.disabled=true; btn.style.opacity='.55';
-  reset(box);
-  var steps=box.dataset.anim.split(',').map(function(s){return s.trim();});
-  var sh=box.dataset.sheet&&document.querySelector(box.dataset.sheet);
-  var i=0;
+/* jugadas separadas por comas: e2-e4 · b7-b8=Q corona · e5-d6!d5 captura al paso */
+function play(tab,ini,marcas,d,btn){
+  btn.disabled=true; btn.style.opacity='.55';
+  var steps=d.anim.split(',').map(function(s){return s.trim();}), sh=d.sheet&&document.querySelector(d.sheet), i=0;
+  if(sh) Array.prototype.forEach.call(sh.querySelectorAll('span'),function(s){s.classList.remove('lit');});
+  tab.state=ini; tab.lastMove=null; tab.marca(marcas);
   function step(){
-    if(i>=steps.length){
-      setTimeout(function(){
-        box.__busy=false; btn.disabled=false; btn.style.opacity='1';
-      },900);
-      return;
-    }
-    var tok=steps[i], promo=null, kill=null;
-    var m=tok.match(/=([QRBN])$/); if(m){promo=m[1];tok=tok.replace(/=[QRBN]$/,'');}
-    var k=tok.match(/!([a-h][1-8])$/); if(k){kill=k[1];tok=tok.replace(/![a-h][1-8]$/,'');}
-    var p=tok.split('-'), from=p[0], to=p[1];
-    var pc=box.__map[from];
-    if(pc){
-      var victim=box.__map[to];
-      if(victim){victim.style.opacity='0';victim.style.transform='scale(.4)';
-        setTimeout(function(){victim.remove();},400); delete box.__map[to];}
-      if(kill&&box.__map[kill]){
-        var v2=box.__map[kill]; v2.style.opacity='0'; v2.style.transform='scale(.4)';
-        setTimeout(function(){v2.remove();},400); delete box.__map[kill];
+    if(i>=steps.length){ setTimeout(function(){ btn.disabled=false; btn.style.opacity='1'; },500); return; }
+    var m=steps[i].match(/^(..)-(..)(?:=([QRBN]))?(?:!(..))?$/), f=Chess.sqToRC(m[1]), t=Chess.sqToRC(m[2]), b=tab.state.board;
+    tab.applyMove({from:f,to:t,piece:b[f[0]][f[1]],capture:b[t[0]][t[1]]||(m[4]?'p':null),ep:!!m[4],promotion:m[3]&&m[3].toLowerCase()},function(){
+      if(i===0) tab.marca(null);
+      if(sh){
+        var cell=sh.querySelector('[data-i="'+i+'"]'); if(cell) cell.classList.add('lit');
+        var res=sh.querySelector('.res'); if(i===steps.length-1 && res) setTimeout(function(){res.classList.add('lit');},500);
       }
-      delete box.__map[from];
-      put(pc,to); box.__map[to]=pc;
-      if(promo){
-        setTimeout(function(){
-          var code=pc.dataset.code===pc.dataset.code.toUpperCase()?promo:promo.toLowerCase();
-          var t=code.toLowerCase();
-          pc.innerHTML='<span class="f">'+FILL[t]+'</span><span class="o">'+OUTL[t]+'</span>';
-          pc.dataset.code=code; pc.style.transform='scale(1.28)';
-          setTimeout(function(){pc.style.transform='';},320);
-        },600);
-      }
-    }
-    if(sh){
-      var cell=sh.querySelector('[data-i="'+i+'"]');
-      if(cell)cell.classList.add('lit');
-      if(i===steps.length-1){var res=sh.querySelector('.res'); if(res)setTimeout(function(){res.classList.add('lit');},500);}
-    }
-    i++;
-    setTimeout(step, promo?1150:820);
+      i++; setTimeout(step,620);
+    });
   }
   setTimeout(step,320);
 }

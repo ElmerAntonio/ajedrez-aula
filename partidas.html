@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis partidas · Ajedrez en el Aula</title>
+<meta name="description" content="Repasa tus partidas de ajedrez jugada por jugada, mira dónde cambió la ventaja y sigue jugando desde cualquier posición. Se guardan solo en tu equipo.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk on" href="partidas.html" aria-current="page"><i class="i i-history" aria-hidden="true"></i><span><b>Mis partidas</b><small>Repasa jugada por jugada</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
+</div></nav>
+
+<div class="wrap">
+  <div class="eyebrow">Practicar · repaso de partidas</div>
+  <h1>Mis partidas</h1>
+  <p class="lead" style="margin:.6em 0 1.4em">Recorre una partida jugada por jugada, busca dónde cambió la ventaja y vuelve a jugar desde ese momento. Se guardan solo en este equipo y sin nombres.</p>
+
+  <div class="game">
+    <div class="mesa" id="mesa">
+      <div class="mesa-info"><div class="status" id="status" role="status">&nbsp;</div></div>
+      <div class="mesa-tab"><div id="board" class="cb"></div></div>
+      <div class="mesa-pie">
+        <div class="controls">
+          <button class="btn ghost sm" id="ini">Inicio</button>
+          <button class="btn sm" id="atras">Anterior</button>
+          <button class="btn sm" id="sig">Siguiente</button>
+          <button class="btn ghost sm" id="fin">Final</button>
+          <button class="btn ghost sm" id="flip">Girar tablero</button>
+          <button class="btn ghost sm" id="view3d" hidden>Ver en 3D</button>
+          <button class="btn ghost sm" id="full">Pantalla completa</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="field">
+        <label for="cual">Partida</label>
+        <select id="cual"></select>
+      </div>
+      <div class="field">
+        <label>Jugadas</label>
+        <div class="moves ficha" id="moves"></div>
+      </div>
+      <div class="field">
+        <label>Quién llevaba ventaja</label>
+        <div id="graf" class="graf"></div>
+        <p class="note" id="grafTx">La computadora revisa cada posición y marca las jugadas que más cambiaron la partida.</p>
+        <button class="btn sm" id="analiza" style="align-self:flex-start">Buscar los momentos clave</button>
+        <ul class="repaso" id="claves"></ul>
+      </div>
+      <div class="controls">
+        <button class="btn ghost sm" id="seguir">Jugar desde aquí</button>
+        <button class="btn ghost sm" id="baja">Descargar PGN</button>
+        <button class="btn ghost sm" id="sube">Abrir un PGN</button>
+        <button class="btn ghost sm" id="borra">Borrar</button>
+      </div>
+      <input type="file" id="arch" accept=".pgn,text/plain" hidden>
+      <p class="note" style="margin-top:10px">PGN es el formato que usan todos los programas de ajedrez: sirve para pasar una partida a otro equipo.</p>
+    </div>
+  </div>
+
+  <div class="disclaimer" style="margin-top:26px">
+    <strong>Solo para enseñar y aprender.</strong> Material educativo abierto. No otorga certificados ni acreditación. Publicado con GitHub Pages.
+  </div>
+</div>
+
+<div class="foot">Ajedrez en el Aula · material educativo libre · alojado en <a href="https://github.com/elmerantonio/ajedrez-aula">GitHub</a></div>
+
+<script>
+window.PAGE_I18N={
+  __title:'My games · Chess in the Classroom',
+  'Practicar · repaso de partidas':'Practice · game review','Mis partidas':'My games',
+  'Recorre una partida jugada por jugada, busca dónde cambió la ventaja y vuelve a jugar desde ese momento. Se guardan solo en este equipo y sin nombres.':
+    'Go through a game move by move, find where the advantage changed and play again from that moment. Games are saved only on this device, with no names.',
+  'Inicio':'Start','Anterior':'Back','Siguiente':'Next','Final':'End','Girar tablero':'Flip board',
+  'Partida':'Game','Jugadas':'Moves','Quién llevaba ventaja':'Who was ahead',
+  'La computadora revisa cada posición y marca las jugadas que más cambiaron la partida.':'The computer checks each position and marks the moves that changed the game the most.',
+  'Buscar los momentos clave':'Find the key moments','Jugar desde aquí':'Play from here','Descargar PGN':'Download PGN','Abrir un PGN':'Open a PGN','Borrar':'Delete',
+  'PGN es el formato que usan todos los programas de ajedrez: sirve para pasar una partida a otro equipo.':'PGN is the format every chess program uses: it lets you move a game to another device.',
+  'Solo para enseñar y aprender. Material educativo abierto. No otorga certificados ni acreditación. Publicado con GitHub Pages.':
+    '<strong>For teaching and learning only.</strong> Open educational material. It grants no certificates or accreditation. Published with GitHub Pages.'
+};
+</script>
+<script src="assets/chess.js"></script>
+<script src="assets/board.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/vista.js"></script>
+<script src="assets/motor.js"></script>
+<script src="assets/partidas.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){ return document.getElementById(id); };
+var EN=!!(window.AA&&AA.lang&&AA.lang()==='en'); function L(a,b){ return EN?b:a; }
+/* una partida famosa para estrenar la página: Morphy contra dos aficionados, Ópera de París, 1858 */
+var OPERA={id:'opera',m:'ejemplo',l:'w',r:'1-0',u:('e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 '+
+  'c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8').split(' ')};
+var tab=Tablero($('board'),{interactive:false},{mesa:$('mesa'),boton:$('view3d'),completa:$('full')});
+var p=null, pasos=[], k=0, ronda=0, mide=false;
+
+function nombre(x){
+  if(x.m==='ejemplo') return L('Ejemplo: la partida de la Ópera (Morphy, 1858)','Example: the Opera game (Morphy, 1858)');
+  var d=new Date(x.f), f=d.toLocaleDateString(EN?'en':'es',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(EN?'en':'es',{hour:'numeric',minute:'2-digit'});
+  var yo=x.l==='b'?'0-1':'1-0', r=x.r==='*'?L('sin terminar','unfinished'):x.r==='1/2-1/2'?L('tablas','draw')
+    : x.m==='ia' ? (x.r===yo?L('ganada','won'):L('perdida','lost')) : x.r==='1-0'?L('ganan blancas','White wins'):L('ganan negras','Black wins');
+  return f+' · '+(x.m==='ia'?L('IA nivel ','AI level ')+x.n:x.m==='2p'?L('2 jugadores','2 players'):L('abierta de un PGN','opened from a PGN'))+' · '+r;
+}
+function lista(id){
+  var l=Partidas.todas().concat([OPERA]); $('cual').innerHTML='';
+  l.forEach(function(x){ var o=document.createElement('option'); o.value=x.id; o.textContent=nombre(x); $('cual').appendChild(o); });
+  abre(l.filter(function(x){ return x.id===id; })[0]||l[0]);
+}
+function abre(x){
+  p=x; ronda++; mide=false; $('cual').value=x.id; pasos=Partidas.recorre(x.u);
+  $('borra').disabled=x.m==='ejemplo'; tab.setFlip(x.l==='b'); pintaJugadas(); pintaEv(); ve(0);
+}
+function ve(n,anima){
+  n=Math.max(0,Math.min(pasos.length-1,n)); var va=anima && n===k+1; k=n;
+  var x=pasos[k];
+  if(va) tab.applyMove(x.mv); else { tab.state=x.estado; tab.lastMove=x.mv||null; tab.marca(null); }
+  var t=k ? Math.ceil(k/2)+(k%2?'. ':'… ')+x.san : L('Posición inicial','Starting position');
+  if(k===pasos.length-1 && p.r!=='*') t+=' · '+p.r.replace(/1\/2/g,'½');
+  $('status').textContent=t;
+  Array.prototype.forEach.call($('moves').querySelectorAll('button'),function(b){ var s=+b.dataset.k===k; b.classList.toggle('on',s); if(s){ b.setAttribute('aria-current','true'); var m=$('moves'); m.scrollTop=b.offsetTop-m.offsetTop-m.clientHeight/2; } else b.removeAttribute('aria-current'); });
+  $('ini').disabled=$('atras').disabled=!k; $('fin').disabled=$('sig').disabled=k===pasos.length-1;
+  $('seguir').disabled=Chess.status(x.estado).over;
+  var c=$('graf').querySelector('.aqui'); if(c) c.setAttribute('x',k/Math.max(1,pasos.length-1)*300-1);
+}
+/* lo que perdió cada jugada, en centésimas de peón */
+function tope(v){ return Math.max(-1000,Math.min(1000,v)); }
+function pierde(i){ var e=p.ev; if(!e||e[i]==null||e[i-1]==null) return 0; var d=tope(e[i-1])-tope(e[i]); return i%2?d:-d; }
+function pintaJugadas(){
+  var h=''; for(var i=1;i<pasos.length;i+=2){ h+='<div><b>'+((i+1)/2)+'.</b> ';
+    for(var j=i;j<i+2&&j<pasos.length;j++){ var g=pierde(j); h+='<button type="button" data-k="'+j+'">'+pasos[j].san+(g>=300?' ??':g>=150?' ?':'')+'</button> '; } h+='</div>'; }
+  $('moves').innerHTML=h;
+}
+function peones(v){ return Math.abs(v)>=9000 ? L('mate a la vista','forced mate') : (Math.abs(v)/100).toFixed(1).replace('.',EN?'.':',')+L(' puntos',' points'); }
+function pintaEv(){
+  var e=p.ev, n=pasos.length-1, ok=e&&e.length===pasos.length;
+  $('analiza').hidden=ok; $('graf').hidden=!ok; $('claves').innerHTML='';
+  $('grafTx').textContent=ok?L('Claro arriba: mejor las blancas. Oscuro abajo: mejor las negras. Toca un punto para ir a esa jugada.','Light on top: White is better. Dark below: Black is better. Tap a point to go to that move.')
+    :L('La computadora revisa cada posición y marca las jugadas que más cambiaron la partida.','The computer checks each position and marks the moves that changed the game the most.');
+  if(!ok) return;
+  var y=function(v){ return 50-45*(2/(1+Math.exp(-v/250))-1); };
+  var d='M0 100'; e.forEach(function(v,i){ d+='L'+(i/Math.max(1,n)*300).toFixed(1)+' '+y(v).toFixed(1); });
+  $('graf').innerHTML='<svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="'+L('Ventaja a lo largo de la partida','Advantage through the game')+'"><rect width="300" height="100" fill="#15100B"/><path d="'+d+'L300 100Z" fill="#F4ECDC"/><path d="M0 50H300" stroke="#E9A73C" stroke-width="1" vector-effect="non-scaling-stroke"/><rect class="aqui" width="2.5" height="100" fill="#2f7fc4"/></svg>';
+  var l=[]; for(var i=1;i<pasos.length;i++) if(pierde(i)>=150) l.push(i);
+  l.sort(function(a,b){ return pierde(b)-pierde(a); }); l=l.slice(0,5).sort(function(a,b){ return a-b; });
+  l.forEach(function(i){
+    var li=document.createElement('li'), b=document.createElement('button'), mj=p.mj&&p.mj[i-1]&&Motor.jugada(pasos[i-1].estado,p.mj[i-1]);
+    b.type='button'; b.className='enlace'; b.textContent=Math.ceil(i/2)+(i%2?'. ':'… ')+pasos[i].san;
+    b.addEventListener('click',function(){ ve(i); }); li.appendChild(b);
+    li.appendChild(document.createTextNode((mj?L(': era mejor ',': better was ')+Chess.toSAN(pasos[i-1].estado,mj):'')+'.')); $('claves').appendChild(li);
+  });
+  if(!l.length) $('claves').innerHTML='<li>'+L('No hubo errores grandes. Buena partida.','There were no big mistakes. Well played.')+'</li>';
+  $('claves').querySelectorAll('li').length; ve(k);
+}
+/* mira cada posición un momento; el resultado se guarda con la partida */
+function analiza(){
+  var r=++ronda, ev=[], mj=[], i=0, ms=pasos.length>80?120:200; mide=true; $('analiza').disabled=true;
+  (function otra(){
+    if(r!==ronda){ $('analiza').disabled=false; return; }
+    if(i===pasos.length){ mide=false; $('analiza').disabled=false; p.ev=ev; p.mj=mj; if(p.m!=='ejemplo'&&Partidas.una(p.id)) Partidas.guarda(p); pintaJugadas(); pintaEv(); return; }
+    $('grafTx').textContent=L('Revisando la jugada ','Checking move ')+i+L(' de ',' of ')+(pasos.length-1)+'…';
+    var s=pasos[i].estado, st=Chess.status(s);
+    function pon(v,m){ ev.push(v); mj.push(m||''); i++; otra(); }
+    if(st.over){ setTimeout(function(){ pon(st.result==='checkmate'?(s.turn==='w'?-10000:10000):0); },0); return; }
+    Motor.analiza(s,ms,function(x){
+      if(!x){ mide=false; $('analiza').disabled=false; $('grafTx').textContent=L('Este equipo no puede abrir el analizador. Puedes recorrer la partida igual.','This device cannot open the analyzer. You can still go through the game.'); return; }
+      pon(s.turn==='w'?x.cp:-x.cp,x.mejor);
+    });
+  })();
+}
+$('analiza').addEventListener('click',analiza);
+$('graf').addEventListener('click',function(e){ var r=this.getBoundingClientRect(); ve(Math.round((e.clientX-r.left)/r.width*(pasos.length-1))); });
+$('moves').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) ve(+b.dataset.k); });
+$('ini').addEventListener('click',function(){ ve(0); }); $('fin').addEventListener('click',function(){ ve(pasos.length-1); });
+$('atras').addEventListener('click',function(){ ve(k-1); }); $('sig').addEventListener('click',function(){ ve(k+1,true); });
+$('flip').addEventListener('click',function(){ tab.setFlip(!tab.flip); });
+$('cual').addEventListener('change',function(){ lista(this.value); });
+document.addEventListener('keydown',function(e){
+  if(e.target.closest('select,input,.nav,[role=dialog]')) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); ve(k+1,true); } else if(e.key==='ArrowLeft'){ e.preventDefault(); ve(k-1); }
+});
+$('seguir').addEventListener('click',function(){
+  try{ sessionStorage.setItem('aa_seguir',JSON.stringify({u:p.u.slice(0,k),m:p.m==='2p'?'2p':'ia',l:p.m==='ia'?p.l:pasos[k].estado.turn})); }catch(e){}
+  location.href='jugar.html';
+});
+$('baja').addEventListener('click',function(){
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([Partidas.aPGN(p.f?p:Object.assign({f:Date.UTC(1858,10,2)},p))],{type:'application/x-chess-pgn'}));
+  a.download='partida-ajedrez.pgn'; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+});
+$('sube').addEventListener('click',function(){ $('arch').click(); });
+$('arch').addEventListener('change',function(){
+  var f=this.files[0], q=this; if(!f) return;
+  var lector=new FileReader(); lector.onload=function(){ q.value='';
+    var x=f.size<200000 && Partidas.dePGN(String(lector.result));
+    if(x){ Partidas.guarda(x); lista(x.id); } else $('status').textContent=L('No pude leer ese archivo: no parece una partida en PGN.','I could not read that file: it does not look like a PGN game.');
+  }; lector.readAsText(f);
+});
+/* borrar pide un segundo toque */
+var seguro=0;
+$('borra').addEventListener('click',function(){
+  var b=this; if(!seguro){ b.textContent=L('¿Borrar? Toca otra vez','Delete? Tap again'); seguro=setTimeout(function(){ seguro=0; b.textContent=L('Borrar','Delete'); },3500); return; }
+  clearTimeout(seguro); seguro=0; b.textContent=L('Borrar','Delete'); Partidas.borra(p.id); lista();
+});
+lista(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
