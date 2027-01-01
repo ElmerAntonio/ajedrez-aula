@@ -10,6 +10,12 @@ celular. Los tableros se ven con un **estilo de sobremesa en 3D** (solo CSS, sin
 librerías), cada página trae un **ayudante** con consejos rápidos, y hay un
 **explorador de aperturas** que nombra la apertura que juegas.
 
+En el explorador, si el equipo lo aguanta, el tablero se puede ver en **3D real
+con WebGL** (piezas torneadas, luz y sombras; botón «Ver en 3D»). La detección
+es automática: en equipos viejos, celulares con poca memoria o sin WebGL se usa
+el tablero plano, que funciona en todas partes. La librería 3D (Three.js) se
+guarda local y solo se descarga en los equipos que de verdad la usan.
+
 > [!IMPORTANT]
 > ### 📌 Este material es solo para enseñar y educar
 > - **No acredita nada.** No otorga certificados, títulos, notas oficiales ni
@@ -108,7 +114,9 @@ ajedrez-aula/
 │   ├── theme.css       Tema visual compartido + animaciones
 │   ├── chess.js        Motor de ajedrez + IA (sin dependencias)
 │   ├── puzzles.js      Banco de 36 ejercicios verificados con el motor
-│   ├── board.js        Tablero interactivo 3D de sobremesa + confeti
+│   ├── board.js        Tablero interactivo 3D de sobremesa (CSS) + confeti
+│   ├── board3d.js      Tablero 3D real (WebGL/Three.js), opcional y detectado
+│   ├── vendor/three.min.js  Three.js local (solo lo carga el explorador en 3D)
 │   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos
 │   ├── socratic.js     Tutor Socrático reutilizable (Prácticas y Estrategias)
 │   ├── i18n-puzzles.js Traducción EN del banco de ejercicios (compartida)

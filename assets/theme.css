@@ -375,6 +375,11 @@ select{background:var(--tinta);color:var(--marfil);border:1px solid #33473C;bord
 .cb.d3.walnut .coord{color:#f4ecdc;opacity:.85}
 .cb.d3.walnut .grid8{box-shadow:inset 0 2px 12px rgba(0,0,0,.5)}
 
+/* --- Tablero WebGL 3D (board3d.js): el lienzo ocupa el cuadro y es
+   transparente para dejar ver el foco de lámpara del contenedor --- */
+.cb.cb3d{padding:0;background:transparent;box-shadow:none}
+.cb3d-canvas{display:block;width:100%;height:100%;border-radius:14px;touch-action:manipulation}
+
 /* ============================================================
    AYUDANTE FLOTANTE  (botón de ayuda contextual en cada página)
    ============================================================ */

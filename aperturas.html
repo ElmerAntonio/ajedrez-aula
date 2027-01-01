@@ -78,6 +78,7 @@ h3.ah{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:
       <div class="controls" style="justify-content:center;margin-top:4px">
         <button class="btn ghost sm" id="undo">↶ Atrás</button>
         <button class="btn ghost sm" id="flip">⇅ Voltear</button>
+        <button class="btn ghost sm" id="view3d" hidden>♞ Ver en 3D</button>
         <button class="btn sm" id="reset">↻ Reiniciar</button>
       </div>
     </div>
@@ -132,6 +133,7 @@ window.PAGE_I18N={
     'Every game starts on a named road. Move the pieces on the board and the map tells you which opening you are playing, which famous roads lead out of this position and what they are called. Tap a famous opening to travel it. Everything happens in your browser — no internet, no account.',
   'Mueve una pieza para empezar a explorar.':'Move a piece to start exploring.',
   '↶ Atrás':'↶ Back','⇅ Voltear':'⇅ Flip','↻ Reiniciar':'↻ Restart',
+  'Ver en 3D':'View in 3D','Ver plano':'Flat view',
   'Estás en':'You are at','La posición inicial':'The starting position',
   'Aún no hay jugadas. Juegan las blancas.':'No moves yet. White to play.',
   'Jugadas':'Moves','Líneas por delante':'Named lines ahead',
@@ -160,7 +162,56 @@ var $=function(id){return document.getElementById(id);};
 var Op=window.Openings;
 
 var route=[]; // lista de SAN jugadas
-var board=new ChessBoard($('board'),{allowedSide:null, onMove:onUserMove});
+var board, is3D=false;
+
+/* -------- tablero plano vs 3D (WebGL) con detección de capacidad --------
+   El tablero plano siempre funciona (incluso en equipos viejos/celulares).
+   El 3D (Three.js) se carga SOLO si el equipo lo aguanta; si algo falla,
+   se queda en plano. El usuario puede forzar una u otra con el botón. */
+var VKEY='aa_view3d';   // '1' forzar 3D · '0' forzar plano · '' automático
+function vpref(){ try{ return localStorage.getItem(VKEY)||''; }catch(e){ return ''; } }
+function vset(v){ try{ localStorage.setItem(VKEY,v); }catch(e){} }
+function webglOk(){ try{ var c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+function capable3D(){               // ¿conviene arrancar en 3D?
+  if(vpref()==='0') return false;
+  if(!webglOk()) return false;
+  if(vpref()==='1') return true;    // el usuario lo pidió explícito
+  try{ if(navigator.connection && navigator.connection.saveData) return false; }catch(e){}
+  var mem=navigator.deviceMemory, cores=navigator.hardwareConcurrency;
+  if(mem && mem<3) return false;    // equipos con poca memoria → plano
+  if(cores && cores<4) return false;
+  return true;
+}
+var _loaded3d=false, _loading3d=false;
+function loadScript(src,cb){ var s=document.createElement('script'); s.src=src;
+  s.onload=function(){cb(true);}; s.onerror=function(){cb(false);}; document.head.appendChild(s); }
+function ensure3D(cb){
+  if(_loaded3d){ cb(!!window.Board3D); return; }
+  if(_loading3d) return;
+  _loading3d=true;
+  loadScript('assets/vendor/three.min.js',function(ok){
+    if(!ok){ _loading3d=false; cb(false); return; }
+    loadScript('assets/board3d.js',function(ok2){ _loading3d=false; _loaded3d=true; cb(ok2 && !!window.Board3D); });
+  });
+}
+function mountFlat(){
+  if(board && board.destroy) board.destroy();
+  $('board').className='cb d3 walnut';
+  board=new ChessBoard($('board'),{allowedSide:null, onMove:onUserMove});
+  is3D=false; try{window.AA_board=board;}catch(e){} setRoute(route.slice()); syncView();
+}
+function mount3D(){
+  try{
+    if(board && board.destroy) board.destroy();
+    $('board').className='cb';
+    board=new Board3D($('board'),{allowedSide:null, onMove:onUserMove});
+    is3D=true; try{window.AA_board=board;}catch(e){} setRoute(route.slice()); syncView();
+  }catch(e){ mountFlat(); }   // cualquier fallo de WebGL → plano
+}
+function syncView(){
+  var vb=$('view3d');
+  vb.innerHTML = is3D ? '▭ '+T('Ver plano') : '♞ '+T('Ver en 3D');
+}
 
 function sanList(){ return route.slice(); }
 
@@ -266,6 +317,23 @@ $('take').addEventListener('click',function(){ var s=$('suggest').__san; if(s) p
 $('undo').addEventListener('click',function(){ if(route.length) setRoute(route.slice(0,-1)); });
 $('reset').addEventListener('click',function(){ setRoute([]); });
 $('flip').addEventListener('click',function(){ board.setFlip(!board.flip); });
+
+/* botón Ver en 3D / Ver plano (solo si el equipo tiene WebGL) */
+var vbtn=$('view3d');
+if(webglOk()){
+  vbtn.hidden=false;
+  vbtn.addEventListener('click',function(){
+    if(is3D){ vset('0'); mountFlat(); }
+    else { vset('1'); vbtn.disabled=true; var prev=vbtn.innerHTML; vbtn.innerHTML='…';
+      ensure3D(function(ok){ vbtn.disabled=false;
+        if(ok){ mount3D(); } else { vbtn.innerHTML=prev; } }); }
+  });
+}
+
+/* arranque: siempre plano primero (seguro e instantáneo); si el equipo
+   es capaz y no se pidió plano, se mejora a 3D al cargar la librería */
+mountFlat();
+if(capable3D()){ ensure3D(function(ok){ if(ok && vpref()!=='0') mount3D(); }); }
 
 update();
 })();
