@@ -33,6 +33,26 @@ const guardados = [...bloque.matchAll(/'([^']+)'/g)].map((m) => m[1]);
 for (const ruta of guardados) comprobar(ruta === './' || existsSync(join(raiz, ruta)), `sw.js: no existe ${ruta}`);
 for (const ruta of [...paginas, ...guiones]) comprobar(guardados.includes(ruta), `sw.js: falta ${ruta} en PRECACHE`);
 
+// 3b. Buscadores y enlaces compartidos: cada página tiene sus etiquetas y está en el mapa del sitio.
+const SITIO = 'https://elmerantonio.github.io/ajedrez-aula/';
+const enMapa = [...leer('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const direcciones = paginas.map((p) => SITIO + (p === 'index.html' ? '' : p));
+paginas.forEach((pagina, i) => {
+  const html = leer(pagina);
+  const dato = (patron) => html.match(patron)?.[1];
+  const titulo = dato(/<title>([^<]+)<\/title>/);
+  const descripcion = dato(/<meta name="description" content="([^"]+)">/);
+  comprobar(descripcion, `${pagina}: falta la descripción`);
+  comprobar(dato(/<link rel="canonical" href="([^"]+)">/) === direcciones[i], `${pagina}: la dirección canónica no es ${direcciones[i]}`);
+  comprobar(dato(/<meta property="og:url" content="([^"]+)">/) === direcciones[i], `${pagina}: og:url no es ${direcciones[i]}`);
+  comprobar(dato(/<meta property="og:title" content="([^"]+)">/) === titulo, `${pagina}: og:title no coincide con el título`);
+  comprobar(dato(/<meta property="og:description" content="([^"]+)">/) === descripcion, `${pagina}: og:description no coincide con la descripción`);
+  const imagen = dato(/<meta property="og:image" content="([^"]+)">/);
+  comprobar(imagen?.startsWith(SITIO) && existsSync(join(raiz, imagen.slice(SITIO.length))), `${pagina}: falta la imagen para compartir`);
+  comprobar(enMapa.includes(direcciones[i]), `sitemap.xml: falta ${pagina}`);
+});
+for (const d of enMapa) comprobar(direcciones.includes(d), `sitemap.xml: ${d} no existe`);
+
 // 4. El motor genera el número conocido de jugadas legales.
 const contexto = vm.createContext({});
 contexto.window = contexto;

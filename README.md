@@ -1,21 +1,24 @@
 # ♞ Ajedrez en el Aula
 
+[![Ajedrez en el Aula: enseñar y aprender ajedrez en la escuela](assets/img/compartir.jpg)](https://elmerantonio.github.io/ajedrez-aula/)
+
 **Plataforma educativa libre para enseñar y aprender ajedrez en la escuela.**
+
+### [Abrir el sitio](https://elmerantonio.github.io/ajedrez-aula/)
+
 Pensada para maestros que nunca han dado una clase de ajedrez y para alumnos que
-mueven su primera pieza — desde CEFACEI hasta 9.° grado.
+mueven su primera pieza, desde CEFACEI hasta 9.° grado. Funciona en el navegador
+de la computadora o del celular, **sin cuenta, sin costo y, una vez abierta, sin
+internet**.
 
-Todo funciona en el navegador: **sin cuenta, sin costo y, una vez cargada la
-página, sin necesidad de internet.** Funciona igual en la computadora y en el
-celular. Los tableros se ven con un **estilo de sobremesa en 3D** (solo CSS, sin
-librerías), cada página trae un **ayudante** con consejos rápidos, y hay un
-**explorador de aperturas** que nombra la apertura que juegas.
+*In English: a free, open platform to teach and learn chess at school, with a
+teacher's guide, 36 exercises, an opening explorer, a chess engine to play
+against and printables. No account needed, works offline after the first visit.
+Use the language button on the site to switch to English.*
 
-En **Jugar** y en el explorador, si el equipo lo aguanta, el tablero se puede ver en **3D real
-con WebGL** (piezas estilo Staunton creadas por código, luz y sombras; botón «Ver en 3D»). La detección
-es automática: en equipos viejos, celulares con poca memoria o sin WebGL se usa
-el tablero plano, que funciona en todas partes. Los dos se pueden poner a
-**pantalla completa**. La librería 3D (Three.js) se
-guarda local y solo se descarga en los equipos que de verdad la usan.
+En **Jugar** y en el explorador de aperturas, el tablero se puede ver en **3D**
+(WebGL) si el equipo lo aguanta. En los demás se usa el tablero plano, que
+funciona en todas partes.
 
 > [!IMPORTANT]
 > ### 📌 Este material es solo para enseñar y educar
@@ -50,26 +53,17 @@ guarda local y solo se descarga en los equipos que de verdad la usan.
 
 ## 🤖 ¿Cómo funciona la IA?
 
-No usa internet ni un modelo de lenguaje. Es un **motor de ajedrez clásico**
-escrito desde cero en JavaScript (`assets/chess.js`) que:
+No usa internet ni un modelo de lenguaje. En **Jugar**, el rival es
+**Stockfish 10**, que trabaja dentro del navegador (`assets/motor.js`), con
+**diez niveles**. Los primeros mezclan jugadas de principiante, para que quien
+empieza pueda ganar sus primeras partidas; los últimos juegan en serio.
 
-1. Genera **todos los movimientos legales** (incluye enroque, captura al paso,
-   coronación, detección de jaque, jaque mate y ahogado).
-2. Busca con el algoritmo **minimax con poda alfa-beta**, mirando hasta 3
-   jugadas de anticipación, y evalúa las posiciones por material y posición de
-   las piezas.
+El sitio tiene además un **motor propio** en JavaScript (`assets/chess.js`), que
+genera todas las jugadas legales, comprueba los ejercicios y reemplaza a
+Stockfish en los equipos que no pueden con él. Busca con **minimax y poda
+alfa-beta**.
 
-Los tres niveles son **reales** y distintos:
-
-- **Fácil** — juega rápido y a veces deja piezas a propósito, para que un
-  principiante gane sus primeras partidas y no se desanime.
-- **Medio** — mira unas 3 jugadas hacia adelante con algo de variedad.
-- **Difícil** — usa **profundización iterativa con límite de tiempo** (~1,8 s),
-  **búsqueda de reposo (quiescence)** para no regalar piezas en los cambios y
-  **extensión por jaque** para encontrar mates. Da pelea de verdad tanto a
-  maestros como a alumnos.
-
-El motor está verificado con pruebas **perft** estándar
+El motor propio está verificado con pruebas **perft** estándar
 (`perft(4) = 197 281` desde la posición inicial y la posición *Kiwipete*), que
 es la forma habitual de comprobar que la generación de movimientos es correcta.
 
@@ -115,7 +109,7 @@ ajedrez-aula/
 │   ├── base.css        Letras, colores, iconos y ayudante (cambia aquí los colores)
 │   ├── theme.css       Tema visual compartido: menú, tarjetas, botones, tableros
 │   ├── fonts/          Letras del sitio y letra de las piezas (sin internet)
-│   ├── img/            Portada y piezas, hechas con los modelos 3D del sitio
+│   ├── img/            Portada, piezas e imagen para compartir el enlace
 │   ├── chess.js        Motor de ajedrez + IA (sin dependencias)
 │   ├── puzzles.js      Banco de 36 ejercicios verificados con el motor
 │   ├── board.js        Tablero interactivo 3D de sobremesa (CSS) + confeti
@@ -134,6 +128,8 @@ ajedrez-aula/
 ├── manifest.webmanifest  App instalable (PWA)
 ├── icon.svg            Logo e icono de la app (caballo sobre un libro abierto)
 ├── icon-maskable.svg, icon-180/192/512.png  Variantes del icono para instalar en celular
+├── sitemap.xml         Lista de páginas para los buscadores
+├── CONTRIBUTING.md     Cómo colaborar
 ├── LICENSE             Licencia CC BY-NC-SA 4.0 + avisos legales
 └── README.md
 ```
@@ -252,6 +248,11 @@ Aplicando las pautas **WCAG 2.2**:
 - **Videos:** por ahora no se incluyen (requerirían alojamiento externo). Las
   explicaciones son con texto, diagramas y tableros animados.
 - Prácticas de mate en dos jugadas y guardado de partidas.
+
+## 🤝 Colaborar
+
+Puedes avisar de un error, proponer una idea o enviar un cambio, aunque no sepas
+programar. Lee [cómo colaborar](CONTRIBUTING.md).
 
 ## 🧑‍🏫 Créditos y licencia
 
