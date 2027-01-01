@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { archivosUSB } from '../herramientas/version-usb.mjs';
 import probarTorneos from './torneo.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -166,6 +167,31 @@ for (const pagina of readdirSync(raiz).filter((f) => f.endsWith('.html'))) {
 // virada conserva el giro, el guion del reverso queda invisible.
 comprobar(/@media\(max-width:700px\)\{[^}]*\.gira\.vuelta \.gira-in[^}]*\{transform:none\}/.test(leer('pedagogia.html')),
   'pedagogia.html: en el teléfono, la ficha virada no debe quedar girada');
+
+// 10. La versión para USB se puede preparar, está completa y trae el motor sin cambios.
+try {
+  const usb = archivosUSB();
+  const texto = (ruta) => usb.get(ruta).toString('utf8');
+  for (const pagina of paginas) {
+    comprobar(usb.has(`ajedrez/${pagina}`), `USB: falta ${pagina}`);
+    const html = texto(`ajedrez/${pagina}`).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, (s) => s.slice(0, s.indexOf('>') + 1));
+    for (const [, destino] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(destino)) continue;
+      const ruta = destino.split(/[?#]/)[0];
+      if (ruta) comprobar(usb.has(`ajedrez/${ruta}`), `USB: ${pagina} usa ${ruta}, que no está en la copia`);
+    }
+  }
+  for (const [ruta, dato] of usb) if (ruta.endsWith('.js')) new vm.Script(dato.toString('utf8'), { filename: ruta });
+  // Se abre el paquete del motor y se compara con los archivos originales.
+  let partes;
+  const caja = vm.createContext({ window: {}, URL: { createObjectURL: (b) => b }, Blob: function (p) { partes = p; }, Worker: function () {} });
+  vm.runInContext(texto('ajedrez/assets/vendor/stockfish/stockfish-usb.js'), caja);
+  vm.runInContext('window.StockfishUSB()', caja);
+  const hilo = vm.createContext({ atob });
+  vm.runInContext('self=this;' + partes[0] + 'x=new self.XMLHttpRequest;x.open();x.send()', hilo);
+  comprobar(partes[1] === leer('assets/vendor/stockfish/stockfish.js')
+    && Buffer.from(hilo.x.response).equals(readFileSync(join(raiz, 'assets/vendor/stockfish/stockfish.wasm'))), 'USB: el motor empaquetado no es igual al original');
+} catch (e) { fallos.push(e.message); }
 
 if (fallos.length) {
   console.error(fallos.map((f) => `✗ ${f}`).join('\n'));

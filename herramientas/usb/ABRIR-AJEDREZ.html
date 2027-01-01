@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajedrez en el Aula</title>
+<style>
+/* Estilos sencillos a propósito: esta página debe verse hasta en Internet Explorer. */
+body{margin:0;background:#173F2A;color:#fff;font:19px/1.55 "Segoe UI",Verdana,Arial,sans-serif}
+.caja{max-width:620px;margin:0 auto;padding:12vh 24px 40px}
+h1{font:bold 40px/1.1 Georgia,serif;margin:0 0 22px}
+ol{padding-left:26px} li{margin-bottom:10px}
+a{color:#F2B233;font-weight:bold}
+.aviso{display:none}
+</style>
+</head>
+<body>
+<div class="caja">
+  <h1>Ajedrez en el Aula</h1>
+  <p id="abriendo">Abriendo…</p>
+
+  <div id="falta" class="aviso">
+    <p><strong>Falta la carpeta «ajedrez».</strong> Casi siempre pasa porque el archivo ZIP se abrió sin descomprimirlo.</p>
+    <ol>
+      <li>Cierra esta ventana.</li>
+      <li>Haz clic derecho en el archivo ZIP y elige «Extraer todo».</li>
+      <li>Entra en la carpeta que se crea y abre ABRIR-AJEDREZ.</li>
+    </ol>
+  </div>
+
+  <div id="viejo" class="aviso">
+    <p><strong>Este navegador es muy antiguo</strong> y no puede mostrar bien el sitio.</p>
+    <ol>
+      <li>Cierra esta ventana.</li>
+      <li>Haz clic derecho en ABRIR-AJEDREZ y elige «Abrir con».</li>
+      <li>Escoge Google Chrome, Microsoft Edge o Firefox.</li>
+    </ol>
+    <p><a href="ajedrez/index.html">Intentar de todos modos</a></p>
+  </div>
+
+  <noscript><p>Este navegador tiene apagado JavaScript. Actívalo para usar los tableros, o <a href="ajedrez/index.html">entra de todos modos</a>.</p></noscript>
+</div>
+<script>
+function muestra(id){
+  document.getElementById('abriendo').style.display='none';
+  document.getElementById(id).style.display='block';
+}
+function entra(){
+  var c=window.CSS&&CSS.supports;
+  if(!c || !CSS.supports('aspect-ratio','1 / 1') || !CSS.supports('inset','0')){ muestra('viejo'); return; }
+  location.replace('ajedrez/index.html');
+}
+</script>
+<script src="ajedrez/presente.js" onload="entra()" onerror="muestra('falta')"></script>
+</body>
+</html>
