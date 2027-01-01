@@ -5,6 +5,7 @@ Sitio educativo estático, en español, para docentes y estudiantes. Se publica 
 - `assets/chess.js` es el motor de reglas y la IA. `assets/puzzles.js` contiene los ejercicios y sus soluciones.
 - `sw.js` guarda el sitio para usarlo sin internet. Si cambias un archivo del sitio, sube `VERSION`. Si añades una página o un recurso, agrégalo a `PRECACHE`.
 - Cada página lleva etiquetas para buscadores y está en `sitemap.xml`; si añades una, hazlo también ahí. Un `robots.txt` aquí no sirve: los buscadores solo leen el de la raíz del dominio.
+- No borres `googleea992e362ca5711f.html`: mantiene la verificación del sitio en Google Search Console.
 - No añadas cuentas, analítica ni recogida de datos: el sitio promete que no pide datos personales.
 - Comprueba con `node tests/comprobar.mjs`.
 
