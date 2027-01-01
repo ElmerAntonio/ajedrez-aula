@@ -266,7 +266,7 @@ El sitio incluye recursos de terceros con licencia libre: las letras
 [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)
 (SIL Open Font License 1.1), los iconos de [Lucide](https://lucide.dev) (ISC) y
 [Three.js](https://threejs.org) (MIT). El rival de «Jugar» es
-[Stockfish.js 10](https://github.com/nmrugg/stockfish.js), un programa aparte con
+[Stockfish.js 10](https://github.com/nmrugg/stockfish.js/tree/8e50b722353b5fc111b240ea060e872b8b97f42e), un programa aparte con
 licencia **GPL 3.0**; su licencia y el enlace a su código fuente están en
 `assets/vendor/stockfish/`. La letra de las piezas se genera con
 `herramientas/fuente-piezas.py`.
