@@ -10,39 +10,88 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
-.sheet-card{background:var(--tinta2);border:1px solid #2E3F36;border-radius:16px;padding:20px;margin-bottom:22px}
-.sheet-card .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-/* --- material imprimible: fondo blanco para ahorrar tinta y verse en papel --- */
-.printable{background:#fff;color:#111;border-radius:10px;padding:20px}
-.printable h3,.printable p,.printable td,.printable th,.printable div{color:#111}
-/* tablero */
-.pboard{width:min(100%,420px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);
-  grid-template-rows:repeat(8,1fr);margin:0 auto;border:2px solid #111}
-.pboard div{display:grid;place-items:center;font-size:11px;color:#555}
-.pboard .d{background:#bfbfbf}
-/* fichas/cartas para recortar */
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:640px;margin:0 auto}
-@media(max-width:560px){.cards{grid-template-columns:repeat(3,1fr)}}
-.pcard{border:2px dashed #999;border-radius:10px;padding:8px 4px;text-align:center;background:#fff}
-.pcard .g{font-size:38px;line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif;color:#111}
-.pcard .g.w{color:#111;-webkit-text-stroke:1px #111}
-.pcard .n{font-family:var(--body);font-weight:800;font-size:13px}
-.pcard .v{font-size:10px;color:#666}
-/* planilla */
-.psheet{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
-.psheet th,.psheet td{border:1px solid #999;padding:6px 8px;text-align:left;height:26px}
-.psheet th{background:#eee}
-.psheet .meta td{height:30px}
-/* actividad */
-.act-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px dashed #bbb}
-.act-row .g{font-size:34px;font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif;width:50px;text-align:center}
-.act-row .line{flex:1;border-bottom:1.5px solid #333;height:22px}
+/* ===== tarjeta contenedora (pantalla) ===== */
+.sheet-card{margin-bottom:34px}
+.sheet-card .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sheet-card .head h2{font-size:24px;margin:0}
+.sheet-card .head .note{margin:.25em 0 0}
+
+/* ===== HOJA IMPRIMIBLE (documento con membrete) =====
+   Papel blanco y tinta mínima para que rinda en cualquier impresora. */
+.printable{background:#fff;color:#1c1512;border:1.5px solid #1c1512;border-radius:10px;overflow:hidden;
+  box-shadow:7px 9px 0 -3px rgba(28,21,18,.13);      /* sombra de "hoja", solo en pantalla */
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.printable *{color:#1c1512}
+/* membrete */
+.printable .doc-hd{display:flex;align-items:center;gap:13px;padding:15px 24px 13px;
+  border-bottom:2.5px solid #1c1512;background:#faf7ef}
+.printable .doc-hd .mk{width:38px;height:38px;flex:none}
+.printable .doc-hd .mk svg{display:block;width:100%;height:100%}
+.printable .doc-hd .ttls{flex:1;min-width:0}
+.printable .doc-hd .kick{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#9a8c77;margin:0}
+.printable .doc-hd h3{font-family:var(--disp);font-weight:900;font-size:clamp(19px,2.6vw,24px);line-height:1.04;margin:2px 0 0;text-align:left}
+.printable .doc-hd .brandline{font-family:var(--mono);font-size:9px;line-height:1.5;color:#b3a690;text-align:right;white-space:nowrap}
+.printable .doc-bd{padding:20px 24px 22px}
+.printable .doc-bd>p{font-size:12.5px}
+.printable .doc-ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 24px;border-top:1px solid #e7e0d2;background:#faf7ef;
+  font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:#a99c88}
+.cutline{display:flex;align-items:center;gap:10px;margin:2px 0 16px;color:#b0a691;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.cutline::before,.cutline::after{content:'✂';flex:0 0 auto;color:#c7bca4}
+.cutline::before,.cutline::after{content:'';flex:1;border-top:1.6px dashed #c7bca4}
+
+/* --- tablero --- */
+.pboard{width:min(100%,430px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  margin:6px auto 2px;border:2.5px solid #1c1512;border-radius:2px;box-shadow:0 0 0 6px #fff,0 0 0 7.5px #1c1512}
+.pboard .sq{position:relative}
+.pboard .d{background:#d4cbb6}                 /* casilla oscura en tono marfil, poca tinta */
+.pboard .co{position:absolute;font-family:var(--mono);font-size:8.5px;font-weight:700;color:#6b5a4c;line-height:1}
+.pboard .co.f{right:3px;bottom:2px}
+.pboard .co.r{left:3px;top:2px}
+
+/* --- fichas / cartas para recortar --- */
+.cards{display:grid;grid-template-columns:repeat(6,1fr);max-width:720px;margin:0 auto;
+  border-top:1.4px dashed #b7ad97;border-left:1.4px dashed #b7ad97}
+@media(max-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
+.pcard{border-right:1.4px dashed #b7ad97;border-bottom:1.4px dashed #b7ad97;padding:11px 5px 10px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff}
+.pcard .g{font-size:36px;line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif}
+.pcard .g.w{-webkit-text-stroke:1.2px #1c1512;color:#fff}
+.pcard .n{font-family:var(--disp);font-weight:900;font-size:14px;line-height:1}
+.pcard .v{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;background:#1c1512;color:#fff !important;border-radius:999px;padding:2px 9px}
+.pcard .mv{font-size:9px;color:#6b5a4c;line-height:1.3;min-height:2.6em}
+
+/* --- planilla y tablas --- */
+.psheet{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+.psheet th,.psheet td{border:1px solid #c9bfa9;padding:5px 8px;text-align:left;height:24px}
+.psheet th{background:#ece5d6;font-weight:700;letter-spacing:.03em;border-bottom:2px solid #1c1512}
+.psheet tr:nth-child(even) td{background:#f7f3ea}
+.psheet .meta td{height:32px;background:#fff !important;font-size:13px;letter-spacing:.02em}
+.psheet .meta td,.psheet tr.meta:nth-child(even) td{background:#fff !important}
+
+/* --- actividad niños --- */
+.act-row{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;padding:12px 0;border-bottom:1.4px dashed #c7bca4}
+.act-row .g{font-size:34px;font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif;text-align:center;-webkit-text-stroke:1.1px #1c1512;color:#fff}
+.act-row .line{border-bottom:1.6px solid #1c1512;height:20px}
+.act-row .dots{display:flex;gap:7px;align-items:center}
+.act-row .dots i{width:15px;height:15px;border:1.5px solid #1c1512;border-radius:50%;display:block}
+
+/* --- diploma --- */
+.diploma{position:relative;border:3px double #1c1512;border-radius:10px;padding:34px 30px 26px;text-align:center;background:#fffdf6}
+.diploma::before{content:'';position:absolute;inset:8px;border:1px solid #c9bfa9;border-radius:6px;pointer-events:none}
+.diploma .seal{width:68px;height:68px;margin:0 auto 2px}
+.diploma .seal svg{display:block;width:100%;height:100%}
+.diploma h3{font-family:var(--disp);font-weight:900;font-size:clamp(26px,4vw,34px);margin:8px 0 2px}
+.diploma .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a7d6a;margin:0}
+.diploma .who{border-bottom:1.6px solid #1c1512;max-width:360px;margin:22px auto 16px;height:30px}
+
 @media print{
   body{background:#fff}
-  .nav,.foot,.no-print,.eyebrow,.disclaimer,.intro{display:none !important}
+  .nav,.foot,.no-print,.eyebrow,.disclaimer,.intro,.aa-help-btn,.aa-help-panel{display:none !important}
   .sheet-card{border:none;padding:0;margin:0;background:#fff}
   .sheet-card .head{display:none}
-  .printable{page-break-after:always;padding:0}
+  .printable{page-break-after:always;border:1.2px solid #1c1512;box-shadow:none;border-radius:0}
+  .printable .doc-hd,.printable .doc-ft{background:#fff}
   .wrap{padding:0;max-width:none}
   /* imprime solo el material marcado */
   body.only .printable{display:none}
@@ -189,15 +238,15 @@
       <button class="btn" onclick="printOnly('diploma')">🖨 Imprimir diploma</button>
     </div>
     <div class="printable" id="m-diploma">
-      <div style="border:4px double #333;border-radius:12px;padding:30px;text-align:center">
-        <div style="font-size:40px">♞</div>
-        <h3 style="font-family:var(--disp);font-size:30px;margin:6px 0">Diploma de participación</h3>
-        <p style="font-size:13px">Ajedrez en el Aula · Torneo interno</p>
-        <p style="margin:22px 0 6px;font-size:14px">Se entrega a:</p>
-        <div style="border-bottom:1.5px solid #333;max-width:340px;margin:0 auto 22px;height:30px"></div>
+      <div class="diploma">
+        <div class="seal" id="diplomaSeal"></div>
+        <p class="sub">Ajedrez en el Aula · Torneo interno</p>
+        <h3>Diploma de participación</h3>
+        <p style="margin:18px 0 4px;font-size:14px">Se entrega a:</p>
+        <div class="who"></div>
         <p style="font-size:14px">por jugar con esfuerzo, respetar el turno y dar la mano al terminar.</p>
-        <p style="margin-top:26px;font-size:12px" data-en="Date: ____________   ·   Teacher's signature: ____________________">Fecha: ____________   ·   Firma del docente: ____________________</p>
-        <p style="margin-top:14px;font-size:10.5px;color:#777">Recuerdo educativo, sin carácter oficial ni acreditación.</p>
+        <p style="margin-top:24px;font-size:12px" data-en="Date: ____________   ·   Teacher's signature: ____________________">Fecha: ____________   ·   Firma del docente: ____________________</p>
+        <p style="margin-top:12px;font-size:10px;color:#9a8c77">Recuerdo educativo, sin carácter oficial ni acreditación.</p>
       </div>
     </div>
   </div>
@@ -255,40 +304,89 @@ window.PAGE_I18N={
   'Solo para enseñar y aprender. Material educativo abierto y gratuito. No otorga certificados ni acreditación. Publicado con GitHub Pages.':
     '<strong>For teaching and learning only.</strong> Open and free educational material. It grants no certificates or accreditation. Published with GitHub Pages.',
   // fichas (JS)
-  'Rey':'King','Dama':'Queen','Torre':'Rook','Alfil':'Bishop','Caballo':'Knight','Peón':'Pawn','Vale:':'Value:'
+  'Rey':'King','Dama':'Queen','Torre':'Rook','Alfil':'Bishop','Caballo':'Knight','Peón':'Pawn','Vale:':'Value:',
+  // membretes (kicker de cada hoja)
+  'Material para recortar':'Material to cut out','Fichas · juego de cartas':'Pieces · card game',
+  'Para anotar la partida':'To record the game','Para los más pequeños':'For the youngest',
+  'Evaluación sin examen':'Assessment, no exam','Seis juegos de clase':'Six class games',
+  'Material educativo libre · no otorga acreditación':'Free educational material · grants no accreditation',
+  // cómo se mueve cada pieza (tarjetas)
+  'Una casilla en cualquier dirección':'One square in any direction',
+  'Recto y en diagonal, sin límite':'Straight and diagonal, no limit',
+  'En línea recta (filas y columnas)':'In a straight line (ranks and files)',
+  'Solo en diagonal':'Diagonally only',
+  'En forma de L; salta piezas':'In an L shape; jumps over pieces',
+  'Avanza una; captura en diagonal':'Moves one; captures diagonally'
 };
 </script>
 <script src="assets/app.js"></script>
 <script>
 'use strict';
 var T=(window.AA&&AA.t)?AA.t:function(s){return s;};
+/* logo reutilizable: membrete (sólido) y sello del diploma (con aro) */
+function knightSVG(ring){
+  var mk=(window.AA&&AA.logoMark)?AA.logoMark('#1c1512','#fffdf6'):'';
+  return '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">'+
+    (ring ? '<circle cx="32" cy="32" r="30.5" fill="#fffdf6" stroke="#1c1512" stroke-width="1.6"/><circle cx="32" cy="32" r="27.5" fill="none" stroke="#c9bfa9" stroke-width="1"/><g transform="translate(10.2 9.4) scale(.68)">'+mk+'</g>' : mk)+'</svg>';
+}
 function printOnly(name){
   document.body.className='only only-'+name;
   window.print();
   setTimeout(function(){document.body.className='';},300);
 }
-// tablero
+
+/* ---- membrete (cabecera + pie) en cada hoja, sin repetir el HTML ---- */
+var KICK={ 'm-tablero':'Material para recortar', 'm-cartas':'Fichas · juego de cartas',
+  'm-planilla':'Para anotar la partida', 'm-actividad':'Para los más pequeños',
+  'm-docente':'Evaluación sin examen', 'm-juegos':'Seis juegos de clase' };
+Object.keys(KICK).forEach(function(id){
+  var doc=document.getElementById(id); if(!doc) return;
+  var h3=doc.querySelector('h3'), title=h3?h3.innerHTML:'';
+  if(h3 && h3.parentNode) h3.parentNode.removeChild(h3);
+  var bd=document.createElement('div'); bd.className='doc-bd';
+  while(doc.firstChild) bd.appendChild(doc.firstChild);
+  var hd=document.createElement('div'); hd.className='doc-hd';
+  hd.innerHTML='<span class="mk">'+knightSVG(false)+'</span>'+
+    '<div class="ttls"><p class="kick">'+T(KICK[id])+'</p><h3>'+title+'</h3></div>'+
+    '<span class="brandline">Ajedrez en el Aula<br>ajedrez-aula</span>';
+  var ft=document.createElement('div'); ft.className='doc-ft';
+  ft.innerHTML='<span>'+T('Material educativo libre · no otorga acreditación')+'</span><span>ajedrez-aula · GitHub Pages</span>';
+  doc.appendChild(hd); doc.appendChild(bd); doc.appendChild(ft);
+});
+/* sello del diploma */
+var ds=document.getElementById('diplomaSeal'); if(ds) ds.innerHTML=knightSVG(true);
+
+/* ---- tablero con coordenadas en el borde ---- */
 var pb=document.getElementById('pboard');
 for(var r=0;r<8;r++)for(var c=0;c<8;c++){
-  var d=document.createElement('div');
-  if((r+c)%2===1)d.className='d';
-  if(c===0)d.textContent=(8-r);
-  if(r===7)d.textContent=(d.textContent||'')+' '+'abcdefgh'[c];
+  var d=document.createElement('div'); d.className='sq'+((r+c)%2===1?' d':'');
+  if(c===0){ var rk=document.createElement('span'); rk.className='co r'; rk.textContent=(8-r); d.appendChild(rk); }
+  if(r===7){ var fl=document.createElement('span'); fl.className='co f'; fl.textContent='abcdefgh'[c]; d.appendChild(fl); }
   pb.appendChild(d);
 }
-// fichas
-var PIECES=[['♔','♚','Rey','—'],['♕','♛','Dama','9'],['♖','♜','Torre','5'],
-            ['♗','♝','Alfil','3'],['♘','♞','Caballo','3'],['♙','♟','Peón','1']];
+
+/* ---- fichas / cartas: glifo + nombre + valor + cómo se mueve ---- */
+var PIECES=[
+ ['♔','♚','Rey','—','Una casilla en cualquier dirección'],
+ ['♕','♛','Dama','9','Recto y en diagonal, sin límite'],
+ ['♖','♜','Torre','5','En línea recta (filas y columnas)'],
+ ['♗','♝','Alfil','3','Solo en diagonal'],
+ ['♘','♞','Caballo','3','En forma de L; salta piezas'],
+ ['♙','♟','Peón','1','Avanza una; captura en diagonal']
+];
 var pc=document.getElementById('pcards');
-// dos juegos: blancas y negras
 [['w',0],['b',1]].forEach(function(side){
   PIECES.forEach(function(p){
     var card=document.createElement('div'); card.className='pcard';
-    card.innerHTML='<div class="g '+(side[0]==='w'?'w':'')+'">'+p[side[1]]+'</div><div class="n">'+T(p[2])+'</div><div class="v">'+T('Vale:')+' '+p[3]+'</div>';
+    card.innerHTML='<div class="g '+(side[0]==='w'?'w':'')+'">'+p[side[1]]+'</div>'+
+      '<div class="n">'+T(p[2])+'</div>'+
+      '<div class="v">'+T('Vale:')+' '+p[3]+'</div>'+
+      '<div class="mv">'+T(p[4])+'</div>';
     pc.appendChild(card);
   });
 });
-// planilla
+
+/* ---- planilla ---- */
 var pl=document.getElementById('planilla');
 pl.innerHTML='<tr><th>#</th><th>'+T('Blancas')+'</th><th>'+T('Negras')+'</th><th>#</th><th>'+T('Blancas')+'</th><th>'+T('Negras')+'</th></tr>';
 for(var k=1;k<=20;k++){
@@ -296,13 +394,16 @@ for(var k=1;k<=20;k++){
   tr.innerHTML='<td>'+k+'</td><td></td><td></td><td>'+(k+20)+'</td><td></td><td></td>';
   pl.appendChild(tr);
 }
-// actividad
+
+/* ---- actividad: glifo para colorear, línea para escribir y puntos de color ---- */
 var act=document.getElementById('activity');
 PIECES.forEach(function(p){
   var row=document.createElement('div'); row.className='act-row';
-  row.innerHTML='<div class="g">'+p[1]+'</div><div class="line"></div>';
+  row.innerHTML='<div class="g">'+p[1]+'</div><div class="line"></div><div class="dots"><i></i><i></i><i></i></div>';
   act.appendChild(row);
 });
+
+if(window.AA&&AA.translateEls) AA.translateEls();
 </script>
 </body>
 </html>

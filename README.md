@@ -6,7 +6,15 @@ mueven su primera pieza — desde CEFACEI hasta 9.° grado.
 
 Todo funciona en el navegador: **sin cuenta, sin costo y, una vez cargada la
 página, sin necesidad de internet.** Funciona igual en la computadora y en el
-celular.
+celular. Los tableros se ven con un **estilo de sobremesa en 3D** (solo CSS, sin
+librerías), cada página trae un **ayudante** con consejos rápidos, y hay un
+**explorador de aperturas** que nombra la apertura que juegas.
+
+En el explorador, si el equipo lo aguanta, el tablero se puede ver en **3D real
+con WebGL** (piezas estilo Staunton creadas por código, luz y sombras; botón «Ver en 3D»). La detección
+es automática: en equipos viejos, celulares con poca memoria o sin WebGL se usa
+el tablero plano, que funciona en todas partes. La librería 3D (Three.js) se
+guarda local y solo se descarga en los equipos que de verdad la usan.
 
 > [!IMPORTANT]
 > ### 📌 Este material es solo para enseñar y educar
@@ -30,7 +38,8 @@ celular.
 | **`reglas.html`** | Referencia **completa y explicada** de todas las reglas, con diagramas: el objetivo del juego, el tablero, cómo se mueve cada pieza, **el valor de las piezas**, enroque, al paso, coronación, jaque, mate, tablas, **cómo termina una partida**, reglas de competencia, notación y una sección de **dudas frecuentes**. | Todos |
 | **`practicas.html`** | **36 ejercicios** en 3 niveles reales (fácil, medio, difícil) tomados de un banco verificado y **barajados** para que no se repitan, **más un modo de notación**. Con pistas, solución y verificación automática, y un **Modo Foco Socrático**. | Alumnos |
 | **`estrategias.html`** | **Ocho tácticas** (con **clips animados** del movimiento), **nociones de final** (oposición, peón pasado), **escuelas históricas** (romántica, clásica, hipermoderna, moderna) y planes de medio juego, más una **prueba interactiva con selector de dificultad**, clips y **Modo Foco Socrático**. | Alumnos y maestros |
-| **`jugar.html`** | **Juega contra una IA** en tres niveles reales **o en modo 2 jugadores**. Con pistas, deshacer, lista de jugadas, capturas y **reloj**. | Todos |
+| **`aperturas.html`** | **Explorador de aperturas:** mueve en un **tablero de sobremesa 3D** y el mapa nombra la apertura que juegas (con su **código ECO**), sugiere la continuación más trillada, muestra los **caminos con nombre** que salen de cada posición y deja **recorrer aperturas famosas con un toque**. Más de **50 aperturas** en español. | Alumnos y maestros |
+| **`jugar.html`** | **Juega contra una IA** en tres niveles reales **o en modo 2 jugadores**. Con pistas, deshacer, lista de jugadas, capturas, **reloj** y un **reconocedor de aperturas** que nombra la apertura que estás jugando mientras mueves (p. ej. «Defensa Siciliana»). | Todos |
 | **`ruta.html`** | **Mi ruta:** un **árbol de habilidades tipo videojuego** que avanza de la iniciación a la competencia; cada nodo se ilumina al ganar su medalla, con **rango** y barra de progreso. | Alumnos |
 | **`arbitraje.html`** | Prácticas de **árbitro**: banco de **17 casos** de torneo (8 al azar por sesión) con la regla FIDE que los respalda y la adaptación para primaria. | Estudiantes de 7.º–9.º |
 | **`imprimibles.html`** | Materiales para **imprimir gratis**: tablero, fichas/cartas, planilla, hoja de actividad, **ficha del docente** (rúbrica + cotejo), **hoja de mini-juegos** y **diploma de participación**. | Maestros |
@@ -94,6 +103,7 @@ ajedrez-aula/
 ├── reglas.html         Reglamento completo (referencia)
 ├── practicas.html      Ejercicios interactivos + notación
 ├── estrategias.html    Estrategias + prueba interactiva
+├── aperturas.html      Explorador de aperturas (tablero 3D + mapa)
 ├── jugar.html          Jugar contra la IA (con reloj)
 ├── ruta.html           Mi ruta (árbol de habilidades tipo videojuego)
 ├── arbitraje.html      Prácticas de árbitro
@@ -104,14 +114,19 @@ ajedrez-aula/
 │   ├── theme.css       Tema visual compartido + animaciones
 │   ├── chess.js        Motor de ajedrez + IA (sin dependencias)
 │   ├── puzzles.js      Banco de 36 ejercicios verificados con el motor
-│   ├── board.js        Tablero interactivo + confeti
+│   ├── board.js        Tablero interactivo 3D de sobremesa (CSS) + confeti
+│   ├── board3d.js      Tablero 3D real (WebGL/Three.js), opcional y detectado
+│   ├── pieces3d.js     Modelos 3D propios de las seis piezas (sin archivos externos)
+│   ├── vendor/three.min.js  Three.js local (solo lo carga el explorador en 3D)
+│   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos
 │   ├── socratic.js     Tutor Socrático reutilizable (Prácticas y Estrategias)
 │   ├── i18n-puzzles.js Traducción EN del banco de ejercicios (compartida)
 │   ├── guia-i18n.js    Traducción EN de las 40 láminas de la guía
 │   └── app.js          Rol, medallas, navegación, idioma y accesibilidad
 ├── sw.js               Service Worker (funcionamiento sin conexión)
 ├── manifest.webmanifest  App instalable (PWA)
-├── icon.svg            Icono de la app
+├── icon.svg            Logo e icono de la app (caballo sobre un libro abierto)
+├── icon-maskable.svg, icon-180/192/512.png  Variantes del icono para instalar en celular
 ├── LICENSE             Licencia CC BY-NC-SA 4.0 + avisos legales
 └── README.md
 ```
@@ -134,6 +149,9 @@ ahí:
 - Cuando vuelve el internet, el contenido se **actualiza solo** en segundo plano
   (estrategia *stale-while-revalidate*). Al publicar cambios grandes, se sube el
   número de versión del caché en `sw.js` para renovarlo del todo.
+- Si hay una **versión nueva** del sitio, aparece un aviso discreto
+  **«Nueva versión disponible»**: la persona decide cuándo actualizar (con un
+  toque), para no interrumpir una partida o un ejercicio a medias.
 - Requiere abrirse por **HTTPS** (como en GitHub Pages) o en `localhost`; con
   `file://` el navegador no permite el modo sin conexión.
 
@@ -168,9 +186,12 @@ clase sin internet.
 - **Mi ruta** (`ruta.html`) muestra esas medallas como un **árbol de habilidades
   tipo videojuego**: cada nodo se ilumina al conseguir su medalla y el progreso
   otorga un **rango** (de Aprendiz a Gran maestro escolar).
-- El rol y las medallas se guardan **solo en tu dispositivo** (almacenamiento
-  local del navegador). **No se envía nada a ningún servidor** y no hace falta
-  cuenta.
+- El **test de nivel** (`nivel.html`) guarda tu **mejor marca** (porcentaje y
+  nivel alcanzado) y la muestra como objetivo a superar, tanto al empezar el
+  test como en «Mi ruta».
+- El rol, las medallas y la mejor marca se guardan **solo en tu dispositivo**
+  (almacenamiento local del navegador). **No se envía nada a ningún servidor** y
+  no hace falta cuenta.
 
 ## 🌐 Idioma e interfaz
 

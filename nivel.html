@@ -61,7 +61,7 @@ body:not(.foco) .foco-exit{display:none}
 <div class="wrap q-wrap">
   <div class="eyebrow">Mi nivel · evaluación por áreas</div>
   <h1>¿Cuál es tu nivel real?</h1>
-  <p class="lead" style="margin:.6em 0 1.4em">Una evaluación seria: preguntas de dificultad creciente sobre reglas, piezas, táctica, estrategia, finales, notación y competencia, más retos en el tablero. Al final te ubicamos en uno de <strong>cinco niveles</strong> con un desglose honesto de tus fortalezas y qué te conviene practicar. No es un examen escolar y no se guarda nada.</p>
+  <p class="lead" style="margin:.6em 0 1.4em">Una evaluación seria: preguntas de dificultad creciente sobre reglas, piezas, táctica, estrategia, finales, notación y competencia, más retos en el tablero. Al final te ubicamos en uno de <strong>cinco niveles</strong> con un desglose honesto de tus fortalezas y qué te conviene practicar. No es un examen escolar; solo se guarda tu mejor marca en este dispositivo, para animarte a superarla.</p>
 
   <div class="foco-bar">
     <button class="btn ghost sm" id="focoBtn" type="button">🧘 Modo concentración</button>
@@ -95,6 +95,7 @@ body:not(.foco) .foco-exit{display:none}
       </div>
       <p id="levelDesc" class="lead" style="margin:1em auto"></p>
       <p class="mono" style="color:var(--selva-cl)"><span data-en="Weighted score:">Puntaje ponderado:</span> <span id="finalScore">0</span> / <span id="maxScore">0</span> (<span id="finalPct">0</span>%)</p>
+      <p id="bestMark" class="mono" style="color:#9DAFA2;margin-top:2px"></p>
       <div class="card" style="text-align:left;margin-top:18px">
         <h3>Tu desempeño por área</h3>
         <div id="areas" style="margin-top:.5em"></div>
@@ -123,8 +124,10 @@ window.PAGE_I18N={
   __title:'What\'s my level? · Chess in the Classroom',
   'Mi nivel · evaluación por áreas':'My level · assessment by area',
   '¿Cuál es tu nivel real?':'What\'s your real level?',
-  'Una evaluación seria: preguntas de dificultad creciente sobre reglas, piezas, táctica, estrategia, finales, notación y competencia, más retos en el tablero. Al final te ubicamos en uno de cinco niveles con un desglose honesto de tus fortalezas y qué te conviene practicar. No es un examen escolar y no se guarda nada.':
-    'A serious assessment: questions of rising difficulty on rules, pieces, tactics, strategy, endgames, notation and competition, plus board challenges. At the end we place you in one of <strong>five levels</strong> with an honest breakdown of your strengths and what to practice. It\'s not a school exam and nothing is saved.',
+  'Una evaluación seria: preguntas de dificultad creciente sobre reglas, piezas, táctica, estrategia, finales, notación y competencia, más retos en el tablero. Al final te ubicamos en uno de cinco niveles con un desglose honesto de tus fortalezas y qué te conviene practicar. No es un examen escolar; solo se guarda tu mejor marca en este dispositivo, para animarte a superarla.':
+    'A serious assessment: questions of rising difficulty on rules, pieces, tactics, strategy, endgames, notation and competition, plus board challenges. At the end we place you in one of <strong>five levels</strong> with an honest breakdown of your strengths and what to practice. It\'s not a school exam; only your best score is saved on this device, to spur you to beat it.',
+  'Tu mejor marca':'Your best score','¡Nuevo récord!':'New record!',
+  'Mejor marca anterior:':'Previous best:','Antes:':'Before:',
   '🧘 Modo concentración':'🧘 Concentration mode',
   'Sin distracciones y sin pistas: aquí medimos tu nivel de verdad.':'No distractions and no hints: here we measure your real level.',
   '✕ Salir':'✕ Exit',
@@ -424,6 +427,19 @@ function finish(){
     recs.innerHTML=html;
   }
   if(window.AA) AA.award('nivel');
+  // guarda (solo en este dispositivo) la mejor marca y muéstrala
+  var prevBest = (window.AA&&AA.getLevel) ? AA.getLevel() : null;
+  var saved = (window.AA&&AA.setLevel) ? AA.setLevel(pct, lvl.name) : {improved:false};
+  var bm=el('bestMark');
+  if(bm){
+    if(saved.improved && prevBest){
+      bm.innerHTML='🎉 <strong style="color:var(--ambar)">'+T('¡Nuevo récord!')+'</strong> '+T('Antes:')+' '+prevBest.pct+'%';
+    } else if(saved.improved){
+      bm.innerHTML='🎉 <strong style="color:var(--ambar)">'+T('¡Nuevo récord!')+'</strong>';
+    } else if(prevBest){
+      bm.textContent=T('Tu mejor marca')+': '+prevBest.pct+'% · '+T(prevBest.name||'');
+    } else { bm.textContent=''; }
+  }
   if(window.celebrate) setTimeout(function(){celebrate(el('levelName'));},200);
 }
 el('retry').addEventListener('click',function(){
@@ -436,6 +452,16 @@ el('retry').addEventListener('click',function(){
 document.getElementById('focoBtn').addEventListener('click',function(){ document.body.classList.add('foco'); window.scrollTo(0,0); });
 document.getElementById('focoExit').addEventListener('click',function(){ document.body.classList.remove('foco'); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.body.classList.contains('foco')) document.body.classList.remove('foco'); });
+
+// muestra la mejor marca previa (de este dispositivo) como objetivo a superar
+(function showPriorBest(){
+  var best=(window.AA&&AA.getLevel)?AA.getLevel():null; if(!best) return;
+  var bar=document.querySelector('.foco-bar'); if(!bar) return;
+  var chip=document.createElement('span'); chip.className='chipmini';
+  chip.style.background='var(--tinta3)'; chip.style.color='var(--ambar)';
+  chip.textContent='🎯 '+T('Tu mejor marca')+': '+best.pct+'%';
+  bar.appendChild(chip);
+})();
 
 render();
 })();

@@ -17,22 +17,25 @@
    Al cambiar el sitio, sube el número de VERSION para renovar el caché.
    ============================================================ */
 'use strict';
-var VERSION = 'aa-cache-v3';
+var VERSION = 'aa-cache-v8';
 var FONTS   = 'aa-fonts-v1';
 
 // rutas relativas (funciona tanto en la raíz como en un subdirectorio de GitHub Pages)
 var PRECACHE = [
   './',
   'index.html','aprende.html','guia.html','pedagogia.html','reglas.html',
-  'practicas.html','estrategias.html','jugar.html','ruta.html','arbitraje.html',
+  'practicas.html','estrategias.html','aperturas.html','jugar.html','ruta.html','arbitraje.html',
   'imprimibles.html','nivel.html','aviso-legal.html',
   'assets/theme.css','assets/app.js','assets/chess.js','assets/board.js',
-  'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js',
-  'manifest.webmanifest','icon.svg'
+  'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/openings.js',
+  // tablero 3D (ligeros). three.min.js pesa más: se guarda solo en los equipos que abren el 3D
+  'assets/pieces3d.js','assets/board3d.js',
+  'manifest.webmanifest','icon.svg','icon-maskable.svg','icon-180.png','icon-192.png','icon-512.png'
 ];
 
 self.addEventListener('install', function(e){
-  self.skipWaiting();
+  // No llamamos skipWaiting() aquí: una versión nueva espera a que la persona
+  // pulse «Actualizar», para no interrumpir una partida o un ejercicio a medias.
   e.waitUntil(
     caches.open(VERSION).then(function(cache){
       // guarda cada recurso por separado: si uno falla, no se pierde el resto
@@ -41,6 +44,11 @@ self.addEventListener('install', function(e){
       }));
     })
   );
+});
+
+// la página pide activar la versión nueva cuando la persona lo decide
+self.addEventListener('message', function(e){
+  if(e.data && e.data.type==='SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', function(e){

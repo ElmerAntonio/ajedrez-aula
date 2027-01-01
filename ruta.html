@@ -58,6 +58,7 @@
     <div class="name" id="rankName">—</div>
     <div class="xpbar"><i id="xp"></i></div>
     <div class="mono" style="color:var(--selva-cl)"><span data-en="Skills:">Habilidades:</span> <span id="xpCount">0</span> / 8</div>
+    <div class="mono" id="bestLvl" style="color:var(--ambar);margin-top:8px;display:none"></div>
   </div>
 
   <div class="tree" id="tree"></div>
@@ -92,7 +93,9 @@ window.PAGE_I18N={
   'Juez justo':'Fair judge','Apruebas las prácticas de árbitro':'You pass the referee practice',
   'Aprendiz':'Apprentice','Peón valiente':'Brave pawn','Escudero':'Squire','Caballero':'Knight',
   'Maestro del tablero':'Master of the board','Gran maestro escolar':'School grandmaster',
-  'repasar':'review','ir a ganarla →':'go earn it →'
+  'repasar':'review','ir a ganarla →':'go earn it →',
+  'Mejor nivel':'Best level','repetir test':'retake test',
+  'Principiante':'Beginner','Iniciado':'Novice','Intermedio':'Intermediate','Avanzado':'Advanced','Experto':'Expert'
 };
 </script>
 <script src="assets/app.js"></script>
@@ -149,6 +152,13 @@ document.getElementById('xpCount').textContent=earned;
 document.getElementById('xp').style.width=Math.round(earned/total*100)+'%';
 var rank=RANKS[Math.min(RANKS.length-1, Math.round(earned/total*(RANKS.length-1)))];
 document.getElementById('rankName').textContent=T(rank);
+// mejor marca del test de nivel (de este dispositivo)
+var best=(window.AA&&AA.getLevel)?AA.getLevel():null;
+if(best){
+  var bl=document.getElementById('bestLvl');
+  bl.style.display='block';
+  bl.innerHTML='🎯 '+T('Mejor nivel')+': '+T(best.name||'')+' ('+best.pct+'%) · <a href="nivel.html" style="color:var(--ambar)">'+T('repetir test')+'</a>';
+}
 })();
 </script>
 </body>
