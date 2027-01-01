@@ -344,3 +344,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--azul);outline-offs
 .graf[hidden]{display:none}
 .enlace{font:inherit;font-weight:600;color:var(--verde);background:none;border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #cual{width:100%;min-width:0}
+.field [hidden]{display:none}
+.discos,.discos li{margin:0;padding:0}
+/* en pantalla completa la consigna del ejercicio va con el tablero */
+.tarea{display:none}
+.completa .tarea{display:block;text-align:center;font-weight:600;font-size:18px;line-height:1.35;margin-bottom:6px}

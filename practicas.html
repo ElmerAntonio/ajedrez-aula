@@ -69,7 +69,7 @@ body.foco .game{gap:26px}
   <div class="game">
     <div>
     <div class="mesa" id="mesa">
-      <div class="mesa-info"><div class="status" id="status">&nbsp;</div></div>
+      <div class="mesa-info"><p class="tarea" id="tarea"></p><div class="status" id="status" role="status">&nbsp;</div></div>
       <div class="mesa-tab"><div id="board" class="cb"></div></div>
       <div class="mesa-pie"><div class="controls" id="mesaControls">
         <button class="btn ghost sm solo-ej" id="hint">Pista</button>
@@ -202,7 +202,7 @@ function load(){
   statusEl.className='status';
   pnum.textContent=(idx+1)+' / '+PUZZLES[level].length;
   ptitle.textContent=T(current.t);
-  pdesc.textContent=T(current.d);
+  pdesc.textContent=T(current.d); el('tarea').textContent=T(current.t)+'. '+T(current.d);
   phint.style.display='none';
   phint.textContent='';
   document.getElementById('socHost').style.display='';
@@ -214,7 +214,7 @@ function cuentaRepaso(){ var n=Repaso.toca(TODOS).length; el('nRep').textContent
 function nadaPendiente(){
   var n=Repaso.esperan(TODOS); botones(false); el('socHost').style.display='none';
   board.setState('8/8/8/8/8/8/8/8 w - - 0 1'); board.lock(true);
-  statusEl.textContent=''; pnum.textContent=EN()?'Review':'Repasar';
+  el('tarea').textContent=''; statusEl.textContent=''; pnum.textContent=EN()?'Review':'Repasar';
   ptitle.textContent=EN()?'Nothing to review today':'Hoy no hay nada por repasar';
   pdesc.textContent=n ? (EN()?n+' exercise(s) will come back in a few days.':(n===1?'1 ejercicio volverá':n+' ejercicios volverán')+' en unos días.')
     : (EN()?'When you miss an exercise, or look at its solution, it will wait for you here.':'Cuando falles un ejercicio, o mires su solución, te esperará aquí.');
@@ -240,6 +240,7 @@ function loadNotation(){
   board.marca(mv.capture||mv.ep ? {sel:[mv.from],cap:[mv.to]} : {sel:[mv.from],hint:[mv.to]});
   var fromSq=Chess.rcToSq(mv.from[0],mv.from[1]), toSq=Chess.rcToSq(mv.to[0],mv.to[1]);
   ptitle.textContent=T('¿Cómo se anota esta jugada?');
+  el('tarea').textContent=T('¿Cómo se anota esta jugada?');
   pdesc.innerHTML= EN()
     ? ('The piece goes from <strong class="mono">'+fromSq+'</strong> (marked square) to <strong class="mono">'+toSq+'</strong> (ring). Choose the correct notation.')
     : ('La pieza va de <strong class="mono">'+fromSq+'</strong> (casilla marcada) a <strong class="mono">'+toSq+'</strong> (aro). Elige la notación correcta.');

@@ -175,7 +175,7 @@ body.foco .game{gap:26px}
 
   <div class="game">
     <div class="mesa" id="mesa">
-      <div class="mesa-info"><div class="status" id="status">&nbsp;</div></div>
+      <div class="mesa-info"><p class="tarea" id="tarea"></p><div class="status" id="status" role="status">&nbsp;</div></div>
       <div class="mesa-tab"><div id="board" class="cb"></div></div>
       <div class="mesa-pie"><div class="controls" id="mesaControls">
         <button class="btn ghost sm" id="hint">Pista</button>
@@ -357,7 +357,7 @@ function load(){
   board.lock(false);
   statusEl.textContent=T('Las blancas mueven.'); statusEl.className='status';
   cnum.textContent=(idx+1)+' / '+DECK.length;
-  ctitle.textContent=T(cur.t); cdesc.textContent=T(cur.d);
+  ctitle.textContent=T(cur.t); cdesc.textContent=T(cur.d); el('tarea').textContent=T(cur.t)+'. '+T(cur.d);
   chint.style.display='none'; chint.textContent='';
   if(tut) tut.reset();
 }

@@ -10,7 +10,7 @@ celular. Los tableros se ven con un **estilo de sobremesa en 3D** (solo CSS, sin
 librerías), cada página trae un **ayudante** con consejos rápidos, y hay un
 **explorador de aperturas** que nombra la apertura que juegas.
 
-En **Jugar** y en el explorador, si el equipo lo aguanta, el tablero se puede ver en **3D real
+En todas las páginas con tablero, si el equipo lo aguanta, se ve en **3D real
 con WebGL** (piezas estilo Staunton creadas por código, luz y sombras; botón «Ver en 3D»). La detección
 es automática: en equipos viejos, celulares con poca memoria o sin WebGL se usa
 el tablero plano, que funciona en todas partes. Los dos se pueden poner a
@@ -106,6 +106,7 @@ ajedrez-aula/
 ├── estrategias.html    Estrategias + prueba interactiva
 ├── aperturas.html      Explorador de aperturas (tablero 3D + mapa)
 ├── jugar.html          Jugar contra la IA (con reloj)
+├── partidas.html       Mis partidas: repaso jugada por jugada, momentos clave y PGN
 ├── ruta.html           Mi ruta (árbol de habilidades tipo videojuego)
 ├── arbitraje.html      Prácticas de árbitro
 ├── imprimibles.html    Materiales para imprimir
@@ -114,6 +115,7 @@ ajedrez-aula/
 ├── assets/
 │   ├── base.css        Letras, colores, iconos y ayudante (cambia aquí los colores)
 │   ├── theme.css       Tema visual compartido: menú, tarjetas, botones, tableros
+│   ├── tablero.css     Aspecto del tablero plano y del 3D
 │   ├── fonts/          Letras del sitio y letra de las piezas (sin internet)
 │   ├── img/            Portada y piezas, hechas con los modelos 3D del sitio
 │   ├── chess.js        Motor de ajedrez + IA (sin dependencias)
@@ -124,7 +126,9 @@ ajedrez-aula/
 │   ├── vista.js        Elige tablero 3D o plano y pone la pantalla completa
 │   ├── motor.js        Niveles de la IA y comunicación con Stockfish
 │   ├── personajes.js   Frases de la maestra y del rival bromista
-│   ├── musica.js       Música de dominio público tocada por el navegador
+│   ├── musica.js       Diez piezas tocadas por el navegador (dominio público y propias)
+│   ├── partidas.js     Partidas guardadas en el equipo y lectura de PGN
+│   ├── repaso.js       Los ejercicios fallados vuelven otros días
 │   ├── vendor/stockfish/    Motor Stockfish 10 (GPL 3.0, licencia aparte)
 │   ├── vendor/three.min.js  Three.js local (solo se carga con el tablero 3D)
 │   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos
