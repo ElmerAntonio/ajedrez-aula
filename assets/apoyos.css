@@ -121,7 +121,7 @@ html.proyector #deck .slide>.body{flex:1 0 auto}
 html.proyector #deck{bottom:76px}
 html.proyector #deck .slide:not(.cover) h2{font-size:min(3.4vw,5.4vh)}
 html.proyector #deck .board{max-width:min(54vh,100%)}
-html.proyector #deck .slide{padding-bottom:20px}
+html.proyector #deck .slide{padding-top:22px;padding-bottom:8px}
 html.proyector[data-pz="2"]{--gz:1.3}
 html.proyector[data-pz="3"]{--gz:1.5}
 /* navegadores sin zoom (Firefox anterior a 126): solo crecen las letras */
