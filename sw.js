@@ -28,6 +28,8 @@ var PRECACHE = [
   'imprimibles.html','nivel.html','aviso-legal.html',
   'assets/theme.css','assets/app.js','assets/chess.js','assets/board.js',
   'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/openings.js',
+  // tablero 3D (ligeros). three.min.js pesa más: se guarda solo en los equipos que abren el 3D
+  'assets/pieces3d.js','assets/board3d.js',
   'manifest.webmanifest','icon.svg','icon-maskable.svg','icon-180.png','icon-192.png','icon-512.png'
 ];
 
