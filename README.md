@@ -123,6 +123,8 @@ ajedrez-aula/
 │   ├── pieces3d.js     Modelos 3D propios de las seis piezas (sin archivos externos)
 │   ├── vista.js        Elige tablero 3D o plano y pone la pantalla completa
 │   ├── motor.js        Niveles de la IA y comunicación con Stockfish
+│   ├── personajes.js   Frases de la maestra y del rival bromista
+│   ├── musica.js       Música de dominio público tocada por el navegador
 │   ├── vendor/stockfish/    Motor Stockfish 10 (GPL 3.0, licencia aparte)
 │   ├── vendor/three.min.js  Three.js local (solo se carga con el tablero 3D)
 │   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos

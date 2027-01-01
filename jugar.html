@@ -43,6 +43,8 @@
     <div class="mesa" id="mesa">
       <div class="mesa-info">
         <div class="status" id="status" role="status">Tú juegas con blancas. Te toca mover.</div>
+        <p class="voz" id="voz" hidden><span class="voz-f" id="vozF" aria-hidden="true"></span><span><b id="vozN"></b> <span id="vozT" aria-live="polite"></span></span></p>
+        <div class="balanza" id="balanza" role="img"><span id="balA"></span><i><b id="balB"></b></i><span id="balC"></span></div>
         <div class="relojes" id="clocks" hidden>
           <div id="boxHuman"><span id="lblHuman">Tú</span><b id="clkHuman">5:00</b></div>
           <div id="boxAI"><span id="lblAI">IA</span><b id="clkAI">5:00</b></div>
@@ -62,6 +64,7 @@
           <button class="btn ghost sm" id="undo">↶ Deshacer</button>
           <button class="btn ghost sm" id="newgame">↻ Nueva partida</button>
           <button class="btn ghost sm" id="flip">Girar tablero</button>
+          <button class="btn ghost sm" id="musica"></button>
           <button class="btn ghost sm" id="view3d" hidden>Ver en 3D</button>
           <button class="btn ghost sm" id="full">Pantalla completa</button>
         </div>
@@ -86,10 +89,19 @@
         </div>
       </div>
       <div class="field solo-ia">
+        <label>Tu rival</label>
+        <div class="seg" id="voces">
+          <button data-v="maestra">Maestra paciente</button>
+          <button data-v="bromista">Rival bromista</button>
+          <button data-v="no">En silencio</button>
+        </div>
+        <p class="note">Comenta la partida con frases ya escritas. No es una conversación.</p>
+      </div>
+      <div class="field solo-ia">
         <label for="level">Nivel de la IA</label>
         <output class="nivel-txt" id="levelTxt" for="level"></output>
         <input type="range" id="level" min="1" max="10" step="1">
-        <label class="marca"><input type="checkbox" id="auto" checked> <span>Subir el nivel cuando gano</span></label>
+        <div class="marca"><input type="checkbox" id="auto" checked><label for="auto">Subir el nivel cuando gano</label></div>
       </div>
       <div class="field solo-ia">
         <label>Ayudas para aprender</label>
@@ -107,6 +119,13 @@
           <button data-v="10">10 min</button>
           <button data-v="15">15+5</button>
         </div>
+      </div>
+      <div class="field">
+        <label>Marcador</label>
+        <p class="cuenta" id="cuenta"></p>
+        <div class="marca"><input type="checkbox" id="verBal"><label for="verBal">Mostrar quién lleva más puntos en piezas</label></div>
+        <p class="note">Peón 1, caballo y alfil 3, torre 5, dama 9. Tener más puntos ayuda, pero la partida se gana con jaque mate.</p>
+        <button class="btn ghost sm" id="cero" style="justify-self:start;align-self:flex-start">Poner el marcador en cero</button>
       </div>
       <div class="field">
         <label>Piezas capturadas</label>
@@ -159,6 +178,12 @@ window.PAGE_I18N={
   'Ayudas para aprender':'Learning aids','Con ayudas':'With aids','Sin ayudas':'No aids',
   'Te avisa si una pieza corre peligro y te deja cambiar una jugada que sale cara. La pista funciona siempre.':
     'It warns you when a piece is in danger and lets you change a costly move. The hint always works.',
+  'Tu rival':'Your opponent','Maestra paciente':'Patient teacher','Rival bromista':'Joking rival','En silencio':'Silent',
+  'Comenta la partida con frases ya escritas. No es una conversación.':'Comments on the game with pre-written lines. It is not a conversation.',
+  'Marcador':'Score','Mostrar quién lleva más puntos en piezas':'Show who has more points in pieces',
+  'Peón 1, caballo y alfil 3, torre 5, dama 9. Tener más puntos ayuda, pero la partida se gana con jaque mate.':
+    'Pawn 1, knight and bishop 3, rook 5, queen 9. Having more points helps, but the game is won by checkmate.',
+  'Poner el marcador en cero':'Reset the score',
   'Para repasar':'To review','Cambiar jugada':'Change move','Seguir así':'Keep it','Girar tablero':'Flip board',
   'Ver en 3D':'View in 3D','Ver plano':'View flat','Pantalla completa':'Full screen','Salir':'Exit',
   'Tablero 3D: tu equipo puede con él.':'3D board: your device can handle it.',
@@ -186,6 +211,8 @@ window.PAGE_I18N={
 <script src="assets/app.js"></script>
 <script src="assets/motor.js"></script>
 <script src="assets/vista.js"></script>
+<script src="assets/personajes.js"></script>
+<script src="assets/musica.js"></script>
 <script>
 (function(){
 'use strict';
@@ -220,6 +247,71 @@ function consejo(txt,conBotones){
   $('tip').hidden=!txt; $('tipText').textContent=txt||''; $('tipBtns').hidden=!conBotones;
 }
 
+/* ---------- el rival que comenta ---------- */
+var voz=lee('aa_ia_voz')||'maestra';
+function habla(tema,pieza){
+  if(mode!=='ia' || !Personajes.hay(voz)) return;
+  $('vozF').textContent=Personajes.ficha(voz); $('vozN').textContent=Personajes.nombre(voz,EN())+':';
+  $('vozT').textContent=tema ? Personajes.frase(voz,tema,EN(),pieza) : '';
+}
+function EN(){ return L(false,true); }
+function dice(txt){ habla(''); $('vozT').textContent=txt; }
+function pintaVoz(){ $('voz').hidden = mode!=='ia' || !Personajes.hay(voz); marcaSeg('voces',voz); }
+/* de tu jugada, lo más llamativo */
+function comentaTuya(mv){
+  if(mv.promotion) habla('corona');
+  else if(Chess.status(board.state).check) habla('leJaque');
+  else if(mv.castle) habla('enroque');
+  else if(mv.capture||mv.ep) habla('pierde',ficha(mv.ep?'p':mv.capture));
+  else return false;
+  return true;
+}
+var calladas=0;                                     // jugadas tranquilas desde el último comentario
+function comentaSuya(mv,san,previo,yaHablo){
+  if(Chess.status(board.state).check) habla('jaque');
+  else if(mv.capture||mv.ep) habla('come',ficha(mv.ep?'p':mv.capture));
+  else if(yaHablo || ++calladas<3) return;
+  else {
+    var porque=voz==='maestra' && Math.random()<.5 && motivo(previo,mv);
+    if(porque && porque!==motivo.nada()) dice(L('Jugué '+san+': ','I played '+san+': ')+porque+'.');
+    else habla('sigue');
+  }
+  calladas=0;
+}
+
+/* ---------- marcador ---------- */
+var verBal=lee('aa_ia_balanza')!=='0', cuentas;
+try{ cuentas=JSON.parse(lee('aa_cuentas')); }catch(e){}
+if(!cuentas || !cuentas.ia || !cuentas.dos) cuentas={ia:[0,0,0],dos:[0,0,0]};   // [gana el primero, tablas, gana el segundo]
+function pintaCuenta(){
+  var c=mode==='2p'?cuentas.dos:cuentas.ia;
+  $('cuenta').textContent = mode==='2p'
+    ? L('Blancas ','White ')+c[0]+L(' · Empates ',' · Draws ')+c[1]+L(' · Negras ',' · Black ')+c[2]
+    : L('Ganadas ','Won ')+c[0]+L(' · Empates ',' · Draws ')+c[1]+L(' · Perdidas ',' · Lost ')+c[2];
+}
+function suma(gana){
+  if(contada) return;
+  (mode==='2p'?cuentas.dos:cuentas.ia)[!gana?1:gana===primero()?0:2]++;
+  pon('aa_cuentas',JSON.stringify(cuentas)); pintaCuenta();
+}
+function pintaBalanza(){
+  $('balanza').hidden=!verBal; if(!verBal) return;
+  var a=primero(), d=0;
+  board.state.board.forEach(function(f){ f.forEach(function(p){
+    if(p && !/k/i.test(p)) d+=VALOR[p.toLowerCase()]*(Chess.colorOf(p)===a?1:-1); }); });
+  var n1=mode==='2p'?L('Blancas','White'):L('Tú','You'), n2=mode==='2p'?L('Negras','Black'):L('IA','AI');
+  $('balA').textContent=n1+(d>0?' +'+d:''); $('balC').textContent=n2+(d<0?' +'+(-d):'');
+  $('balanza').classList.toggle('negras',a==='b'); $('balB').style.width=Math.max(6,Math.min(94,50+d*3.5))+'%';
+  $('balanza').setAttribute('aria-label',d?(d>0?n1:n2)+' +'+Math.abs(d):L('Puntos iguales','Even points'));
+}
+
+/* ---------- música ---------- */
+var musica=lee('aa_musica')==='1';
+function pintaMusica(){
+  $('musica').innerHTML='<i class="i i-music" aria-hidden="true"></i>'+L('Música: ','Music: ')+(musica?L('sí','on'):L('no','off'));
+  $('musica').setAttribute('aria-pressed',musica?'true':'false');
+}
+
 /* ---------- nivel ---------- */
 function nombreNivel(n){
   return n<=2?L('para empezar','to get started'):n<=4?L('fácil','easy'):n<=6?L('medio','medium')
@@ -232,8 +324,7 @@ function pintaNivel(){
 }
 /* Cada victoria sube un nivel; dos derrotas seguidas bajan uno. */
 function cuenta(gano){
-  if(contada || mode!=='ia') return '';
-  contada=true;
+  if(contada) return '';
   derrotas = gano ? 0 : derrotas+1;
   var txt='';
   if(auto && gano && nivel<10){
@@ -300,6 +391,8 @@ function termina(gana,como){
     if(como==='tiempo') di('Se te acabó el tiempo. Ganó la IA.','You ran out of time. The AI won.','lose');
     else di('Jaque mate. Ganó la IA.','Checkmate. The AI won.','lose');
   }
+  if(mode==='ia') habla(!gana?'tablas':gana===humanSide?'gana':'derrota');
+  suma(gana); contada=true; Musica.para();
   consejo(extra); repaso();
 }
 function faltaMaterial(){
@@ -322,18 +415,21 @@ function checkEnd(sigue){
 function anota(mv,san){
   if(mv.capture||mv.ep){ var who=Chess.colorOf(mv.piece); captured[who].push(mv.ep?(who==='w'?'p':'P'):mv.capture); }
   sanList.push(san); claves.push(clave(board.state));
-  addIncrement(Chess.colorOf(mv.piece)); renderSide();
+  addIncrement(Chess.colorOf(mv.piece)); renderSide(); pintaBalanza();
 }
 function guarda(){                                  // antes de cada jugada de una persona
+  if(musica) Musica.toca();
   pila.push({fen:Motor.fen(board.state), san:sanList.slice(), w:captured.w.slice(), b:captured.b.slice(),
     claves:claves.slice(), last:board.lastMove, errores:errores.slice()});
 }
+var yaHablo=false;                                  // ¿comentó tu última jugada?
 function trasJugar(mv,san){
   pista=null; consejo('');
   var previa=antes, fenPrevio=pila.length?pila[pila.length-1].fen:null; antes=null;
   anota(mv,san);
   checkEnd(function(){
     if(mode==='2p'){ turno(); return; }
+    yaHablo=comentaTuya(mv);
     board.lock(true); thinking=true;
     di('La IA está pensando…','The AI is thinking…');
     if(ayudas && previa && fenPrevio) revisa(mv,san,previa,fenPrevio);
@@ -348,12 +444,12 @@ function juegaIA(){
     setTimeout(function(){                          // que no conteste de golpe
       if(r!==ronda || gameOver) return;
       if(!mv){ thinking=false; board.lock(false); return; }
-      var san=Chess.toSAN(board.state,mv);
+      var previo=board.state, san=Chess.toSAN(previo,mv);
       board.applyMove(mv,function(){
         if(r!==ronda || gameOver) return;
         thinking=false; board.lock(false);
         anota(mv,san);
-        checkEnd(turno);
+        checkEnd(function(){ comentaSuya(mv,san,previo,yaHablo); turno(); });
       });
     },Math.max(0,450-(Date.now()-t0)));
   });
@@ -418,7 +514,7 @@ function revisa(mv,san,previa,fenPrevio){
   });
 }
 $('tipGo').addEventListener('click',function(){ var f=pausa; pausa=null; consejo(''); if(f) f(); });
-$('tipBack').addEventListener('click',function(){ deshace(); });
+$('tipBack').addEventListener('click',function(){ deshace(); habla('cambia'); });
 
 /* por qué es buena una jugada, en palabras sencillas y comprobables */
 function motivo(s,m){
@@ -437,8 +533,9 @@ function motivo(s,m){
     var ya=alf(s).map(function(k){ return sq(k.from); });
     if(alf(tras).some(function(k){ return ya.indexOf(sq(k.from))<0; })) return L('abre el paso a un alfil','it opens the way for a bishop');
   }
-  return L('es la más fuerte según el motor','it is the strongest according to the engine');
+  return motivo.nada();
 }
+motivo.nada=function(){ return L('es la más fuerte según el motor','it is the strongest according to the engine'); };
 /* primera pulsación: qué pieza mirar · segunda: la jugada y su motivo */
 $('hint').addEventListener('click',function(){
   if(thinking || gameOver || board._animating || board.pendingPromo) return;
@@ -493,6 +590,12 @@ function marcaSeg(id,v){ Array.prototype.forEach.call($(id).children,function(x)
 seg('mode',function(v){ mode=v;
   Array.prototype.forEach.call(document.querySelectorAll('.solo-ia'),function(x){ x.style.display=v==='2p'?'none':''; });
   newGame(); });
+seg('voces',function(v){ voz=v; pon('aa_ia_voz',v); pintaVoz(); calladas=0; habla('inicio'); });
+$('verBal').addEventListener('change',function(){ verBal=this.checked; pon('aa_ia_balanza',verBal?'1':'0'); pintaBalanza(); });
+$('cero').addEventListener('click',function(){ cuentas[mode==='2p'?'dos':'ia']=[0,0,0]; pon('aa_cuentas',JSON.stringify(cuentas)); pintaCuenta(); });
+$('musica').hidden=!Musica.hay;
+$('musica').addEventListener('click',function(){ musica=!musica; pon('aa_musica',musica?'1':'0'); pintaMusica();
+  if(!musica) Musica.para(); else if(!gameOver) Musica.toca(); });
 seg('side',function(v){ humanSide=v; newGame(); });
 seg('clockSel',function(v){ clockBase=+v*60; clockInc=v==='15'?5:0; newGame(); });
 seg('aids',function(v){ ayudas=v==='1'; pon('aa_ia_ayudas',v);
@@ -513,7 +616,7 @@ function newGame(){
   board.setFlip(mode==='ia' && humanSide==='b'); board.lock(false);
   $('lblHuman').textContent = mode==='2p' ? L('Blancas','White') : L('Tú','You');
   $('lblAI').textContent    = mode==='2p' ? L('Negras','Black') : L('IA','AI');
-  consejo(''); repaso(); startClocks(); renderSide();
+  consejo(''); repaso(); startClocks(); renderSide(); pintaBalanza(); pintaCuenta(); pintaVoz(); calladas=0; habla('inicio');
   if(mode==='2p'){ turno(); return; }
   if(humanSide==='b'){ di('Tú juegas con negras. La IA abre.','You play Black. The AI opens.'); juegaIA(); return; }
   di('Tú juegas con blancas. Te toca mover.','You play White. Your move.');
@@ -526,7 +629,7 @@ function deshace(){
   board.setState(p.fen); board.lastMove=p.last||null; board.render(); board.lock(false);
   sanList=p.san; captured={w:p.w,b:p.b}; claves=p.claves; errores=p.errores;
   if(sigueReloj){ ['w','b'].forEach(function(c){ if(clocks[c]<=0) clocks[c]=30; }); corre(); }
-  consejo(''); repaso(); renderSide(); turno();
+  consejo(''); repaso(); renderSide(); pintaBalanza(); turno();
 }
 
 /* ---------- arranque ---------- */
@@ -541,7 +644,7 @@ Vista({caja:$('board'), mesa:$('mesa'), boton:$('view3d'), completa:$('full'), n
     window.AA_board=b;
   }});
 ['mode','side','clockSel'].forEach(function(id){ marcaSeg(id,$(id).querySelector('.on').dataset.v); });
-marcaSeg('aids',ayudas?'1':'0'); $('auto').checked=auto; pintaNivel();
+marcaSeg('aids',ayudas?'1':'0'); $('auto').checked=auto; $('verBal').checked=verBal; pintaNivel(); pintaMusica();
 newGame();
 /* el motor se abre con la página ya dibujada para no frenarla */
 window.addEventListener('load',function(){ setTimeout(function(){ empezado=true; Motor.prepara();
