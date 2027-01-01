@@ -256,6 +256,11 @@ ChessBoard.prototype.setFlip=function(v){
   });
   this.render();
 };
+/* pistas: elige la pieza y muestra todas sus jugadas o solo la sugerida */
+ChessBoard.prototype.senala=function(mv,conDestino){
+  this._select(mv.from[0],mv.from[1]);
+  if(conDestino){ this.legal=[mv]; this.render(); }
+};
 ChessBoard.prototype.lock=function(v){ this.interactive=!v; };
 
 global.ChessBoard=ChessBoard;

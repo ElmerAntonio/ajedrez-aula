@@ -40,6 +40,15 @@ BAJO LAS SIGUIENTES CONDICIONES:
   tecnológicas que restrinjan a otros hacer lo que la licencia permite.
 
 
+COMPONENTES DE TERCEROS:
+------------------------
+Esta licencia no cubre los programas, letras e iconos de terceros incluidos en
+el sitio: cada uno conserva la suya. En particular, el motor de ajedrez
+Stockfish.js 10 (carpeta assets/vendor/stockfish/) es un programa aparte con
+licencia GNU GPL 3.0; su texto, sus autores y el enlace a su código fuente están
+en esa carpeta. El resto se detalla en README.md.
+
+
 AVISOS IMPORTANTES (PROTECCIÓN LEGAL):
 --------------------------------------
 1. PROPÓSITO EDUCATIVO. Este es un material didáctico y de práctica. NO otorga
