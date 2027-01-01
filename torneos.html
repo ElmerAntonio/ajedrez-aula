@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizador de torneos de ajedrez · Ajedrez en el Aula</title>
+<meta name="description" content="Arma el torneo de ajedrez de tu clase gratis y sin internet: escribe los nombres y la página hace las rondas, lleva la tabla e imprime los emparejamientos.">
+<link rel="canonical" href="https://elmerantonio.github.io/ajedrez-aula/torneos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ajedrez en el Aula">
+<meta property="og:locale" content="es_PA">
+<meta property="og:title" content="Organizador de torneos de ajedrez · Ajedrez en el Aula">
+<meta property="og:description" content="Arma el torneo de ajedrez de tu clase gratis y sin internet: escribe los nombres y la página hace las rondas, lleva la tabla e imprime los emparejamientos.">
+<meta property="og:url" content="https://elmerantonio.github.io/ajedrez-aula/torneos.html">
+<meta property="og:image" content="https://elmerantonio.github.io/ajedrez-aula/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ajedrez en el Aula: piezas de ajedrez sobre un tablero verde">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+/* ---------- crear ---------- */
+.alta{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);margin-top:28px;align-items:start}
+.alta input[type=text],.alta textarea,.gente input{width:100%;border:1px solid #9DB0A0;border-radius:var(--r-s);background:var(--hoja);
+  color:var(--texto);padding:10px 12px;min-height:46px;font-size:17px}
+.alta textarea{min-height:300px;line-height:1.7;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.field .pista{display:flex;justify-content:space-between;gap:12px}
+.field fieldset,.alta fieldset{border:0;padding:0;margin:0 0 18px}
+.alta legend{font-size:16px;font-weight:600;margin-bottom:7px}
+.modo{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--linea);border-radius:var(--r-s);
+  background:var(--hoja);cursor:pointer;margin-bottom:8px}
+.modo input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--verde)}
+.modo b{display:block;font-size:17px;line-height:1.3}
+.modo small{display:block;font-size:15.5px;line-height:1.4;color:var(--texto2);margin-top:2px}
+.modo.on{border-color:var(--verde);background:var(--verde-suave)}
+.cuenta{font-size:17px;margin:0 0 14px}
+.aviso{background:var(--calido);border:1px solid var(--calido-borde);border-radius:var(--r-s);padding:11px 14px;font-size:16px;line-height:1.5;margin:0 0 16px}
+.aviso.mal{background:var(--rojo-suave);border-color:var(--rojo-borde)}
+.guardados{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--linea)}
+.guardados li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.guardados .qn{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.guardados b{display:block;line-height:1.3}
+
+/* ---------- torneo ---------- */
+.cab{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.cab h1{font-size:clamp(28px,3.6vw,42px);overflow-wrap:anywhere}
+.zona{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(22px,3.2vw,44px);align-items:start}
+.zona>*{min-width:0}
+.zona h2{font-size:clamp(22px,2.2vw,28px);margin:0}
+.fila-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rondas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.rondas button{min-width:44px;min-height:44px;border:1px solid #9DB0A0;border-radius:var(--r-s);background:var(--hoja);color:var(--texto);
+  font-family:var(--body);font-weight:600;font-size:17px;cursor:pointer}
+.rondas button:hover:not(:disabled){background:var(--hoja2)}
+.rondas .lista{background:var(--verde-suave);border-color:var(--selva)}
+.rondas [aria-pressed=true]{background:var(--verde);color:#fff;border-color:var(--verde)}
+.rondas button:disabled{border-style:dashed;color:var(--texto2);cursor:default}
+.mesas{list-style:none;padding:0;margin:0 0 16px;border-top:1px solid var(--linea)}
+.mesas li{display:grid;grid-template-columns:30px minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:stretch;padding:9px 0;border-bottom:1px solid var(--linea)}
+.mesas .num{align-self:center;font-weight:600;color:var(--texto2);font-variant-numeric:tabular-nums}
+.mesas button{font-family:var(--body);font-size:16.5px;line-height:1.25;color:var(--texto);background:var(--hoja);border:1px solid #9DB0A0;
+  border-radius:var(--r-s);min-height:50px;padding:7px 11px;cursor:pointer}
+.mesas button:not([aria-pressed=true]):hover{background:var(--hoja2);border-color:var(--verde)}
+.mesas .jg{display:flex;align-items:center;gap:10px;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.mesas .jg span:nth-child(2){flex:1;min-width:0}
+.mesas .col{width:18px;height:18px;border-radius:4px;border:2px solid #16261D;background:#fff;flex:none}
+.mesas .col.n{background:#16261D}
+.mesas .pt{font-variant-numeric:tabular-nums}
+.mesas .no{font-size:15px;color:var(--texto2)}
+.mesas [aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.mesas [aria-pressed=true] .col{border-color:#fff;outline:1px solid #16261D}
+.mesas .no[aria-pressed=true]{background:var(--texto2);border-color:var(--texto2);color:#fff}
+.mesas button:focus-visible,.rondas button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.mesas .pasa{grid-column:1/-1;font-size:16.5px}
+.tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tab th,.tab td{padding:9px 6px;border-bottom:1px solid var(--linea);text-align:right;font-size:16.5px;line-height:1.3}
+.tab th{font-size:15px;font-weight:600;color:var(--texto2);border-bottom:2px solid var(--texto)}
+.tab .nm{text-align:left;overflow-wrap:anywhere;width:60%}
+.tab .pto{font-weight:700;font-size:18px}
+.tab tr.uno td{background:var(--calido)}
+.tab .baja{color:var(--texto2);text-decoration:line-through}
+.plegable{border-top:1px solid var(--linea);margin-top:22px}
+.plegable>summary{cursor:pointer;font-weight:600;font-size:17px;padding:13px 0;min-height:46px}
+.plegable p,.plegable li{font-size:16.5px}
+.plegable[open]{padding-bottom:16px}
+.gente{list-style:none;padding:0;margin:0 0 14px}
+.gente li{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.gente input{flex:1;min-width:0}
+.gente .baja input{text-decoration:line-through;color:var(--texto2)}
+.nuevo{display:flex;gap:8px}
+.final{background:var(--verde);color:#fff;border-radius:var(--r);padding:20px 22px;margin-bottom:24px}
+.final h2{color:#fff}
+.final p{margin:.3em 0 0}
+.final a{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#papel{display:none}
+@media(max-width:860px){.alta,.zona{grid-template-columns:minmax(0,1fr)}.alta textarea{min-height:230px}}
+@media(max-width:620px){
+  .mesas li{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 0}
+  .mesas .num{grid-column:1/-1}
+  .mesas .num .sr{position:static;width:auto;height:auto;clip-path:none}
+  .mesas .jg{min-height:56px}
+  .mesas .bl{order:1}.mesas .ne{order:2}.mesas .ta{order:3}.mesas .no{order:4}
+}
+
+/* ---------- papel (carta, poca tinta) ---------- */
+@media print{
+  @page{size:letter;margin:15mm}
+  body{background:#fff}
+  .nav,.foot,.wrap,.skip-link,.aa-help-btn,.aa-help-panel,.offline-toast,.badge-toast{display:none!important}
+  #papel{display:block;color:#000}
+  #papel h1{font-size:21pt;margin:0 0 2pt}
+  #papel p{font-size:11pt;margin:0 0 10pt}
+  #papel table{width:100%;border-collapse:collapse}
+  #papel thead{display:table-header-group}
+  #papel tr{break-inside:avoid}
+  #papel th,#papel td{border-bottom:.6pt solid #888;padding:6.5pt 5pt;font-size:12.5pt;text-align:left;overflow-wrap:anywhere}
+  #papel th{border-bottom:1.4pt solid #000;font-size:10pt;overflow-wrap:normal}
+  #papel .c{text-align:center}
+  #papel .raya{display:inline-block;width:26pt;border-bottom:.8pt solid #000}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g on"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk on" href="torneos.html" aria-current="page"><i class="i i-trophy" aria-hidden="true"></i><span><b>Torneos</b><small>Rondas y tabla de tu clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
+</div></nav>
+
+<div class="wrap" id="main">
+  <div id="app"><noscript>Esta página necesita JavaScript para armar las rondas.</noscript></div>
+  <p class="sr" id="voz" role="status"></p>
+  <div class="disclaimer" style="margin-top:34px" data-en="<strong>Your students' names stay here.</strong> They are saved only in this browser and are never sent anywhere. Use first name and initial; if the device is shared, delete the tournament when you finish. Made for school tournaments: it does not replace the official software for rated events.">
+    <strong>Los nombres de tus estudiantes se quedan aquí.</strong> Se guardan solo en este navegador y no se envían a ninguna parte. Usa nombre e inicial y, si el equipo es compartido, borra el torneo al terminar. Está hecho para torneos escolares: no reemplaza al programa oficial de los torneos con valoración.
+  </div>
+</div>
+<div id="papel" aria-hidden="true"></div>
+
+<div class="foot">Ajedrez en el Aula · material educativo libre · alojado en <a href="https://github.com/elmerantonio/ajedrez-aula">GitHub</a></div>
+
+<script>window.PAGE_I18N={__title:'Chess tournament organizer · Chess in the Classroom'};</script>
+<script src="assets/app.js"></script>
+<script src="assets/torneo.js"></script>
+<script>
+(function(){
+'use strict';
+var EN=AA.lang()==='en', CLAVE='aa_torneos', T=window.Torneo;
+function L(es,en){ return EN?en:es; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
+function ico(n){ return '<i class="i i-'+n+'" aria-hidden="true"></i>'; }
+function num(p){ return p%1 ? (p>1?Math.floor(p):'')+'½' : String(p); }       // 2,5 → 2½
+function dec(p){ return String(Math.round(p*100)/100).replace('.',EN?'.':','); }
+function plural(n,es1,es2,en1,en2){ return n+' '+(n===1?L(es1,en1):L(es2,en2)); }
+
+/* ---------- guardado: solo en este navegador ---------- */
+var datos=[], sinGuardar=false;
+function cargar(){
+  datos=[];
+  try{
+    JSON.parse(localStorage.getItem(CLAVE)||'[]').forEach(function(x){
+      var t=T.validar(x); if(t){ t.id=String(x.id); datos.push(t); }
+    });
+  }catch(e){}
+}
+function guardar(){
+  try{ localStorage.setItem(CLAVE,JSON.stringify(datos)); sinGuardar=false; }
+  catch(e){ sinGuardar=true; }
+}
+function nuevoId(){ return Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36); }
+
+/* ---------- estado de la pantalla ---------- */
+var app=document.getElementById('app'), voz=document.getElementById('voz');
+var actual=null, ver=0, borrando=null, error='', abierto={};
+var form={nombre:'', lista:'', azar:true, sistema:null, rondas:null, vueltas:1};
+
+function decir(s){ voz.textContent=''; setTimeout(function(){ voz.textContent=s; },60); }
+/* vuelve a dibujar sin perder el foco del teclado */
+function pintar(){
+  var f=document.activeElement, k=f&&f.getAttribute&&f.getAttribute('data-k');
+  app.innerHTML=(sinGuardar?'<p class="aviso mal" role="alert">'+L('Este navegador no permite guardar. El torneo se perderá al cerrar la página: guarda una copia.','This browser does not allow saving. The tournament will be lost when you close the page: save a copy.')+'</p>':'')+
+    (actual?vistaTorneo(actual):vistaInicio());
+  if(!actual) resumen();
+  if(k){ var n=app.querySelector('[data-k="'+k+'"]'); if(n&&!n.disabled) n.focus(); }
+}
+function subir(){ pintar(); window.scrollTo(0,0); var h=app.querySelector('h1'); if(h){ h.tabIndex=-1; h.focus(); h.style.outline='none'; } }
+
+/* ---------- vista: crear ---------- */
+function nombres(){ return form.lista.split(/\n/).map(function(s){ return s.replace(/\s+/g,' ').trim().slice(0,40); }).filter(Boolean); }
+function repetido(a){
+  var v={}; for(var i=0;i<a.length;i++){ var k=a[i].toLowerCase(); if(v['_'+k]) return a[i]; v['_'+k]=1; } return '';
+}
+function estado(t){
+  if(T.terminado(t)) return L('Terminado','Finished');
+  if(t.sistema==='liga') return L('En juego','In progress');
+  return t.ron.length ? L('Ronda ','Round ')+t.ron.length+L(' de ',' of ')+t.rondas : L('Sin empezar','Not started');
+}
+function vistaInicio(){
+  var g='';
+  if(datos.length){
+    g='<section style="margin-top:28px"><h2 style="font-size:24px;margin:0">'+L('Tus torneos','Your tournaments')+'</h2><ul class="guardados">'+
+      datos.map(function(t){
+        return '<li><span class="qn"><b>'+esc(t.nombre)+'</b><span class="note">'+
+          plural(t.jug.length,'participante','participantes','player','players')+' · '+estado(t)+'</span></span>'+
+          (borrando===t.id
+            ? '<button class="btn sm" style="background:var(--rojo)" data-a="borrar" data-v="'+esc(t.id)+'" data-k="borrar">'+L('Sí, borrar','Yes, delete')+'</button><button class="btn ghost sm" data-a="noborrar">'+L('No','No')+'</button>'
+            : '<button class="btn sm" data-a="abrir" data-v="'+esc(t.id)+'">'+L('Abrir','Open')+'</button><button class="btn ghost sm" data-a="preborrar" data-v="'+esc(t.id)+'" aria-label="'+L('Borrar','Delete')+' '+esc(t.nombre)+'">'+L('Borrar','Delete')+'</button>')+'</li>';
+      }).join('')+'</ul></section>';
+  }
+  return '<h1>'+L('Organiza el torneo de tu clase','Organize your class tournament')+'</h1>'+
+  '<p class="lead" style="margin:.5em 0 0">'+L('Escribe los nombres. La página arma las rondas, reparte los colores y lleva la tabla, aunque no haya internet.','Type the names. The page sets up the rounds, assigns the colors and keeps the standings, even without internet.')+'</p>'+g+
+  '<form class="alta" id="alta" novalidate><div>'+
+    '<div class="field"><label for="fNom">'+L('Nombre del torneo','Tournament name')+'</label><input type="text" id="fNom" maxlength="60" autocomplete="off" value="'+esc(form.nombre)+'" placeholder="'+L('Torneo de 8.°','8th grade tournament')+'"></div>'+
+    '<div class="field"><label for="fLis">'+L('Participantes, uno por línea','Players, one per line')+'</label>'+
+      '<textarea id="fLis" spellcheck="false" autocomplete="off" aria-describedby="fPis" placeholder="'+L('Ana R.&#10;Luis G.&#10;Marta P.','Ana R.&#10;Luis G.&#10;Marta P.')+'">'+esc(form.lista)+'</textarea>'+
+      '<span class="note" id="fPis">'+L('Basta con el nombre y la inicial del apellido. Puedes pegar una lista.','First name and last initial are enough. You can paste a list.')+'</span></div>'+
+  '</div><div>'+
+    '<fieldset><legend>'+L('Cómo se juega','Format')+'</legend>'+
+      modo('liga',L('Todos contra todos','Round robin'),L('Cada quien juega con todos. Ideal hasta 7.','Everyone plays everyone. Best for up to 7.'))+
+      modo('suizo',L('Sistema suizo','Swiss system'),L('Pocas rondas, rivales con puntaje parecido y nadie queda eliminado. Ideal desde 8.','Few rounds, opponents with similar scores and nobody is knocked out. Best from 8 up.'))+
+    '</fieldset>'+
+    '<div class="field"><label for="fRon" id="lRon"></label><select id="fRon"></select></div>'+
+    '<div class="field"><label class="marca"><input type="checkbox" id="fAz"'+(form.azar?' checked':'')+'> '+L('Sortear el orden','Shuffle the order')+'</label>'+
+      '<span class="note">'+L('Quítalo si tu lista va de quien más sabe a quien menos: así los más fuertes no se cruzan al principio.','Turn it off if your list goes from strongest to weakest: that way the strongest do not meet early on.')+'</span></div>'+
+    '<p class="cuenta" id="cuenta"></p><p class="aviso mal" id="fErr" role="alert"'+(error?'':' hidden')+'>'+esc(error)+'</p>'+
+    '<div class="controls"><button class="btn" type="submit">'+L('Crear el torneo','Create the tournament')+'</button>'+
+      '<button class="btn ghost" type="button" data-a="importar">'+L('Abrir una copia','Open a copy')+'</button><input type="file" id="fArc" accept=".json,application/json" hidden></div>'+
+  '</div></form>';
+}
+function modo(v,a,b){ return '<label class="modo" data-m="'+v+'"><input type="radio" name="sis" value="'+v+'"><span><b>'+a+'</b><small>'+b+'</small></span></label>'; }
+/* lo que va cambiando mientras se escribe, sin tocar los campos */
+function resumen(){
+  var n=nombres().length, s=T.sugerir(Math.max(n,T.MIN)), sis=form.sistema||(n?s.sistema:'liga');
+  Array.prototype.forEach.call(app.querySelectorAll('.modo'),function(m){
+    var on=m.getAttribute('data-m')===sis; m.classList.toggle('on',on); m.querySelector('input').checked=on;
+  });
+  var sel=document.getElementById('fRon'), h='', i, total;
+  if(sis==='liga'){
+    document.getElementById('lRon').textContent=L('Veces que se enfrentan','Games between each pair');
+    h='<option value="1">'+L('Una vez','Once')+'</option><option value="2">'+L('Dos veces, con cada color','Twice, once with each color')+'</option>';
+    sel.innerHTML=h; sel.value=form.vueltas; total=(n-1+n%2)*form.vueltas;
+  } else {
+    document.getElementById('lRon').textContent=L('Rondas','Rounds');
+    var mx=T.maxRondas(Math.max(n,T.MIN)), def=Math.min(form.rondas||s.rondas,mx);
+    for(i=1;i<=mx;i++) h+='<option value="'+i+'">'+i+(i===s.rondas?L(' (recomendado)',' (recommended)'):'')+'</option>';
+    sel.innerHTML=h; sel.value=def; total=def;
+  }
+  document.getElementById('cuenta').innerHTML = n<T.MIN
+    ? L('Escribe al menos tres nombres.','Type at least three names.')
+    : '<strong>'+plural(n,'participante','participantes','player','players')+'</strong>: '+plural(total,'ronda','rondas','round','rounds')+
+      L(' y necesitas ',', and you need ')+plural(Math.floor(n/2),'tablero','tableros','board','boards')+'.'+
+      (n%2?' '+L('Como son impares, alguien descansa en cada ronda.','With an odd number, someone sits out each round.'):'');
+  return {sis:sis, total:total};
+}
+function fallo(s,campo){ error=s; var e=document.getElementById('fErr'); e.textContent=s; e.hidden=!s; if(s&&campo) document.getElementById(campo).focus(); }
+function crear(){
+  var a=nombres(), r=repetido(a), x=resumen();
+  if(a.length<T.MIN) return fallo(L('Faltan nombres: se necesitan al menos tres.','More names needed: at least three.'),'fLis');
+  if(a.length>T.MAX) return fallo(L('Son más de 64. Divide el grupo en dos torneos.','There are more than 64. Split the group into two tournaments.'),'fLis');
+  if(r) return fallo(L('«'+r+'» está dos veces. Agrega la inicial del apellido para distinguirlos.','“'+r+'” appears twice. Add the last initial to tell them apart.'),'fLis');
+  var t=T.crear({nombre:form.nombre.trim()||L('Torneo de la clase','Class tournament'), sistema:x.sis, vueltas:form.vueltas, rondas:x.total, nombres:form.azar?T.barajar(a):a});
+  t.id=nuevoId(); datos.unshift(t); guardar();
+  form={nombre:'',lista:'',azar:true,sistema:null,rondas:null,vueltas:1}; error='';
+  abrir(t);
+}
+function abrir(t){
+  actual=t; abierto={}; borrando=null; error='';
+  ver=0; for(var i=0;i<t.ron.length;i++){ ver=i; if(T.pendientes(t,i)) break; }
+  subir();
+}
+
+/* ---------- vista: torneo ---------- */
+function nom(t,i){ return esc(t.jug[i].n); }
+function vistaTorneo(t){
+  var suizo=t.sistema==='suizo', filas=T.tabla(t), fin=T.terminado(t), h='';
+  h+='<div class="cab"><div><p class="eyebrow">'+(suizo?L('Sistema suizo','Swiss system'):L('Todos contra todos','Round robin'))+' · '+
+      plural(t.jug.length,'participante','participantes','player','players')+'</p><h1>'+esc(t.nombre)+'</h1></div>'+
+    '<div class="controls"><button class="btn ghost sm" data-a="volver">'+L('Todos los torneos','All tournaments')+'</button>'+
+      '<button class="btn ghost sm" data-a="exportar" data-k="exportar">'+L('Guardar copia','Save a copy')+'</button></div></div>';
+  if(fin){
+    var p=filas.filter(function(f){ return f.puesto===1; });
+    h+='<section class="final"><h2>'+L('Primer lugar: ','First place: ')+p.map(function(f){ return nom(t,f.i); }).join(L(' y ',' and '))+'</h2><p>'+
+      (p.length>1?L('Empataron en todo y comparten el puesto. Si necesitas un solo nombre, pueden jugar una partida rápida. ','They tied on everything and share the place. If you need a single name, they can play a quick game. '):'')+
+      L('Imprime la tabla y entrega los ','Print the standings and hand out the ')+'<a href="imprimibles.html">'+L('diplomas de participación','participation diplomas')+'</a>.</p></section>';
+  }
+  h+='<div class="zona"><section>'+vistaRonda(t,suizo,fin)+'</section><section>'+vistaTabla(t,suizo,filas)+vistaGente(t,suizo)+'</section></div>';
+  return h;
+}
+function vistaRonda(t,suizo,fin){
+  var h='<div class="rondas" role="group" aria-label="'+L('Rondas','Rounds')+'">';
+  for(var i=0;i<t.rondas;i++){
+    var hay=i<t.ron.length, lista=hay&&!T.pendientes(t,i);
+    h+='<button type="button" data-a="ver" data-v="'+i+'" data-k="r'+i+'"'+(hay?' aria-pressed="'+(i===ver)+'"':' disabled')+(lista?' class="lista"':'')+
+      ' aria-label="'+L('Ronda ','Round ')+(i+1)+(lista?L(', completa',', complete'):'')+'">'+(i+1)+'</button>';
+  }
+  h+='</div>';
+  if(!t.ron.length) return h+'<p>'+L('Revisa la lista de participantes y arma la primera ronda.','Check the list of players and set up the first round.')+'</p><button class="btn" data-a="avanzar"'+(T.puedeAvanzar(t)?'':' disabled')+'>'+L('Armar la ronda 1','Set up round 1')+'</button>';
+  var r=t.ron[ver], ult=ver===t.ron.length-1, falta=T.pendientes(t,ver);
+  h+='<div class="fila-t"><h2>'+L('Ronda ','Round ')+(ver+1)+'</h2><button class="btn ghost sm" data-a="imprimir" data-v="ronda" data-k="impr">'+ico('printer')+L('Imprimir ronda','Print round')+'</button></div>'+
+    '<p class="note" style="margin-bottom:12px">'+L('Toca el nombre de quien ganó, o «Tablas». El cuadro blanco lleva las blancas.','Tap the name of the winner, or “Draw”. The white square plays White.')+'</p>';
+  if(r.rep) h+='<p class="aviso">'+L('En esta ronda hay una pareja que ya jugó: con este número de participantes no había otra combinación.','In this round one pair has already played: with this number of players there was no other combination.')+'</p>';
+  if(suizo&&!ult) h+='<p class="aviso">'+L('Esta ronda ya pasó. Si corriges un resultado, la tabla cambia, pero las parejas de las rondas siguientes se quedan igual.','This round is over. If you correct a result the standings change, but the pairings of later rounds stay the same.')+'</p>';
+  h+='<ol class="mesas">'+r.m.map(function(g,k){
+    var q=T.resultado(t,g), a=nom(t,g[0]), b=nom(t,g[1]);
+    function bt(v,cl,dentro,et){ return '<button type="button" class="'+cl+'" data-a="res" data-m="'+k+'" data-v="'+v+'" data-k="m'+k+v+'" aria-pressed="'+(q===v)+'" aria-label="'+et+'">'+dentro+'</button>'; }
+    var pa=q?(q==='1'?'1':q==='x'?'½':'0'):'', pb=q?(q==='0'?'1':q==='x'?'½':'0'):'';
+    return '<li><span class="num"><span class="sr">'+L('Mesa ','Board ')+'</span>'+(k+1)+'</span>'+
+      bt('1','jg bl','<span class="col"></span><span>'+a+'</span><span class="pt">'+pa+'</span>',L('Gana ','Winner: ')+a+L(', con blancas',', White'))+
+      bt('x','ta',L('Tablas','Draw'),L('Tablas entre ','Draw between ')+a+L(' y ',' and ')+b)+
+      bt('0','jg ne','<span class="col n"></span><span>'+b+'</span><span class="pt">'+pb+'</span>',L('Gana ','Winner: ')+b+L(', con negras',', Black'))+
+      bt('n','no',L('No se jugó','Not played'),L('No se jugó: ','Not played: ')+a+L(' y ',' and ')+b)+'</li>';
+  }).join('')+(r.d>=0?'<li><span class="pasa">'+L('Descansa: ','Sits out: ')+'<strong>'+nom(t,r.d)+'</strong>'+(suizo?L(' (recibe 1 punto)',' (gets 1 point)'):'')+'</span></li>':'')+'</ol>';
+  var aviso=falta?plural(falta,'resultado pendiente','resultados pendientes','result missing','results missing'):L('Ronda completa','Round complete');
+  h+='<div class="controls" style="align-items:center">';
+  if(suizo&&ult&&t.ron.length<t.rondas) h+='<button class="btn" data-a="avanzar" data-k="av"'+(T.puedeAvanzar(t)?'':' disabled')+'>'+L('Armar la ronda ','Set up round ')+(ver+2)+'</button>';
+  if(!suizo&&ver<t.ron.length-1) h+='<button class="btn'+(falta?' ghost':'')+'" data-a="ver" data-v="'+(ver+1)+'" data-k="av">'+L('Ir a la ronda ','Go to round ')+(ver+2)+'</button>';
+  h+='<span class="note">'+(fin?L('Torneo terminado','Tournament finished'):aviso)+'</span></div>';
+  if(suizo&&ult){
+    h+= borrando==='ronda'
+      ? '<p class="aviso" style="margin-top:16px">'+L('Se borran las parejas y los resultados de esta ronda. ','The pairings and results of this round will be deleted. ')+'<br><button class="btn sm" style="background:var(--rojo);margin-top:10px" data-a="deshacer" data-k="des">'+L('Sí, deshacer','Yes, undo')+'</button> <button class="btn ghost sm" data-a="noborrar">'+L('No','No')+'</button></p>'
+      : '<p style="margin-top:14px"><button class="btn ghost sm" data-a="predeshacer" data-k="des">'+L('Deshacer esta ronda','Undo this round')+'</button></p>';
+  }
+  return h;
+}
+function vistaTabla(t,suizo,filas){
+  return '<div class="fila-t"><h2>'+L('Tabla','Standings')+'</h2><button class="btn ghost sm" data-a="imprimir" data-v="tabla" data-k="impt">'+ico('printer')+L('Imprimir tabla','Print standings')+'</button></div>'+
+  '<table class="tab"><thead><tr><th scope="col"><span class="sr">'+L('Puesto','Place')+'</span></th><th scope="col" class="nm">'+L('Participante','Player')+'</th><th scope="col">'+L('Jugó','Played')+'</th><th scope="col">'+L('Puntos','Points')+'</th><th scope="col">'+L('Desempate','Tie-break')+'</th></tr></thead><tbody>'+
+  filas.map(function(f){
+    var j=t.jug[f.i];
+    return '<tr'+(f.puesto===1&&f.pts>0?' class="uno"':'')+'><td>'+f.puesto+'</td><td class="nm'+(j.baja?' baja':'')+'">'+esc(j.n)+'</td><td>'+f.jug+'</td><td class="pto">'+num(f.pts)+'</td><td>'+dec(f.des[0])+'</td></tr>';
+  }).join('')+'</tbody></table>'+
+  '<details class="plegable"'+(abierto.des?' open':'')+' data-d="des"><summary data-k="sdes">'+L('Cómo se desempata','How ties are broken')+'</summary>'+
+  '<p>'+L('Ganar vale 1 punto y hacer tablas, ½. Si hay empate en puntos, se mira en este orden:','A win is worth 1 point and a draw ½. If points are tied, this is the order:')+'</p><ol style="margin:.5em 0 .8em">'+
+  (suizo?'<li>'+L('<strong>Buchholz:</strong> la suma de los puntos de sus rivales. Es el número de la tabla.','<strong>Buchholz:</strong> the sum of the opponents’ points. It is the number in the table.')+'</li><li>'+L('<strong>Buchholz recortado:</strong> lo mismo, sin el rival que menos puntos hizo.','<strong>Buchholz Cut-1:</strong> the same, without the opponent who scored least.')+'</li>':'')+
+  '<li>'+L('<strong>Sonneborn-Berger:</strong> los puntos de los rivales a los que venció, más la mitad de los que empató.','<strong>Sonneborn-Berger:</strong> the points of the opponents beaten, plus half of those drawn with.')+(suizo?'':L(' Es el número de la tabla.',' It is the number in the table.'))+'</li>'+
+  '<li>'+L('<strong>Resultado directo:</strong> quién ganó cuando jugaron entre sí.','<strong>Direct encounter:</strong> who won when they played each other.')+'</li></ol><p>'+
+  L('Si todo sigue igual, comparten el puesto. Anuncia este orden antes de la primera ronda.','If everything is still equal, they share the place. Announce this order before round one.')+'</p></details>';
+}
+function vistaGente(t,suizo){
+  var puede=T.puedeAgregar(t);
+  return '<details class="plegable" style="margin-top:0"'+(abierto.gente?' open':'')+' data-d="gente"><summary data-k="sgen">'+L('Participantes: corregir, agregar o retirar','Players: edit, add or withdraw')+'</summary><ul class="gente">'+
+  t.jug.map(function(j,i){
+    return '<li'+(j.baja?' class="baja"':'')+'><input type="text" maxlength="40" autocomplete="off" value="'+esc(j.n)+'" data-n="'+i+'" data-k="n'+i+'" aria-label="'+L('Nombre','Name')+'">'+
+      '<button class="btn ghost sm" type="button" data-a="baja" data-v="'+i+'" data-k="b'+i+'" aria-label="'+(j.baja?L('Volver a incluir a ','Bring back '):L('Retirar a ','Withdraw '))+esc(j.n)+'">'+(j.baja?L('Vuelve','Return'):L('Retirar','Withdraw'))+'</button></li>';
+  }).join('')+'</ul>'+
+  (puede?'<form class="nuevo gente" id="nuevo"><input type="text" id="nNom" maxlength="40" autocomplete="off" data-k="nuevo" aria-label="'+L('Nombre de quien llega','Name of the new player')+'" placeholder="'+L('Quien llega tarde','Late arrival')+'"><button class="btn sm" type="submit">'+L('Agregar','Add')+'</button></form>':'')+
+  '<p class="aviso mal" id="nErr" role="alert"'+(error?'':' hidden')+'>'+esc(error)+'</p>'+
+  '<p class="note">'+(suizo
+    ? L('Quien llega tarde entra en la ronda siguiente, sin puntos por las anteriores. Quien se retira pierde la partida pendiente y no sale en las rondas que siguen.','Late arrivals join the next round, with no points for the earlier ones. Whoever withdraws loses the pending game and is left out of later rounds.')
+    : L('Quien se retira pierde sus partidas pendientes. ','Whoever withdraws loses their pending games. ')+(puede?L('Puedes agregar a alguien hasta que anotes el primer resultado: el calendario se vuelve a armar.','You can add someone until the first result is recorded: the schedule is set up again.'):L('Ya hay resultados, así que no se puede agregar a nadie más.','There are results already, so nobody else can be added.')))+'</p></details>';
+}
+
+/* ---------- papel ---------- */
+function imprimir(que){
+  var t=actual, h='<h1>'+esc(t.nombre)+'</h1>';
+  if(que==='ronda'){
+    var r=t.ron[ver];
+    h+='<p>'+L('Ronda ','Round ')+(ver+1)+L(' de ',' of ')+t.rondas+'</p><table><thead><tr><th class="c">'+L('Mesa','Board')+'</th><th>'+L('Blancas','White')+'</th><th class="c">'+L('Resultado','Result')+'</th><th>'+L('Negras','Black')+'</th></tr></thead><tbody>'+
+      r.m.map(function(g,k){
+        var q=T.resultado(t,g), s={'1':'1 – 0','x':'½ – ½','0':'0 – 1','n':'0 – 0'}[q]||'<span class="raya"></span> – <span class="raya"></span>';
+        return '<tr><td class="c">'+(k+1)+'</td><td>'+nom(t,g[0])+'</td><td class="c">'+s+'</td><td>'+nom(t,g[1])+'</td></tr>';
+      }).join('')+'</tbody></table>'+(r.d>=0?'<p style="margin-top:10pt">'+L('Descansa: ','Sits out: ')+nom(t,r.d)+'</p>':'');
+  } else {
+    var suizo=t.sistema==='suizo', hechas=t.ron.filter(function(x,i){ return !T.pendientes(t,i); }).length;
+    h+='<p>'+(T.terminado(t)?L('Tabla final','Final standings'):L('Tabla con ','Standings after ')+plural(hechas,'ronda completa','rondas completas','complete round','complete rounds'))+'</p><table><thead><tr><th class="c">'+L('Puesto','Place')+'</th><th>'+L('Participante','Player')+'</th><th class="c">'+L('Jugó','Played')+'</th><th class="c">'+L('Puntos','Points')+'</th>'+
+      (suizo?'<th class="c">Buchholz</th><th class="c">'+L('Recortado','Cut-1')+'</th>':'')+'<th class="c">Sonneborn-Berger</th></tr></thead><tbody>'+
+      T.tabla(t).map(function(f){ return '<tr><td class="c">'+f.puesto+'</td><td>'+nom(t,f.i)+'</td><td class="c">'+f.jug+'</td><td class="c"><b>'+num(f.pts)+'</b></td>'+f.des.map(function(d){ return '<td class="c">'+dec(d)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
+  }
+  document.getElementById('papel').innerHTML=h;
+  window.print();
+}
+
+/* ---------- copias ---------- */
+function exportar(){
+  var t=actual, a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(t)],{type:'application/json'}));
+  a.download='torneo-'+(t.nombre.toLowerCase().replace(/[^a-z0-9áéíóúñü]+/gi,'-').replace(/^-|-$/g,'')||'clase')+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+}
+function importar(archivo){
+  if(!archivo) return;
+  var malo=L('Ese archivo no es una copia de un torneo.','That file is not a tournament copy.');
+  if(archivo.size>1e6) return fallo(malo);
+  var l=new FileReader();
+  l.onload=function(){
+    var t=null; try{ t=T.validar(JSON.parse(l.result)); }catch(e){}
+    if(!t) return fallo(malo);
+    t.id=nuevoId(); datos.unshift(t); guardar(); abrir(t);
+  };
+  l.onerror=function(){ fallo(malo); };
+  l.readAsText(archivo);
+}
+
+/* ---------- acciones ---------- */
+var hacer={
+  abrir:function(v){ var t=datos.filter(function(x){ return x.id===v; })[0]; if(t) abrir(t); },
+  preborrar:function(v){ borrando=v; pintar(); var b=app.querySelector('[data-k=borrar]'); if(b) b.focus(); },
+  noborrar:function(){ borrando=null; pintar(); },
+  borrar:function(v){ datos=datos.filter(function(x){ return x.id!==v; }); borrando=null; guardar(); pintar(); decir(L('Torneo borrado','Tournament deleted')); },
+  importar:function(){ document.getElementById('fArc').click(); },
+  exportar:exportar,
+  volver:function(){ actual=null; borrando=null; error=''; subir(); },
+  ver:function(v){ ver=+v; borrando=null; pintar(); },
+  res:function(v,b){
+    var g=actual.ron[ver].m[+b.getAttribute('data-m')];
+    g[2]=g[2]===v?'':v; guardar(); pintar();
+    decir(T.terminado(actual)?L('Torneo terminado','Tournament finished'):g[2]?L('Resultado anotado','Result saved'):L('Resultado borrado','Result cleared'));
+  },
+  avanzar:function(){ if(T.avanzar(actual)){ ver=actual.ron.length-1; borrando=null; guardar(); pintar();
+    var b=app.querySelector('[data-k=r'+ver+']'); if(b){ b.focus({preventScroll:true}); b.scrollIntoView({block:'center'}); } decir(L('Ronda ','Round ')+(ver+1)+L(' lista',' ready')); } },
+  predeshacer:function(){ borrando='ronda'; pintar(); },
+  deshacer:function(){ actual.ron.pop(); ver=Math.max(0,actual.ron.length-1); borrando=null; guardar(); pintar(); decir(L('Ronda deshecha','Round undone')); },
+  baja:function(v){ var j=actual.jug[+v]; j.baja=!j.baja; guardar(); pintar(); },
+  imprimir:imprimir
+};
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]'); if(!b||b.disabled) return;
+  hacer[b.getAttribute('data-a')](b.getAttribute('data-v'),b);
+});
+app.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(e.target.id==='alta') return crear();
+  var s=document.getElementById('nNom').value.replace(/\s+/g,' ').trim(); if(!s) return;
+  error=nombreUsado(s,-1)?yaEsta(s):'';
+  if(!error){ T.agregar(actual,s); ver=Math.min(ver,Math.max(0,actual.ron.length-1)); guardar(); decir(s+L(' entra al torneo',' joins the tournament')); }
+  else { var q=document.getElementById('nErr'); q.textContent=error; q.hidden=false; return; }   // deja lo escrito para corregirlo
+  pintar();
+});
+function nombreUsado(s,i){ return actual.jug.some(function(j,k){ return k!==i && j.n.toLowerCase()===s.toLowerCase(); }); }
+function yaEsta(s){ return L('«'+s+'» ya está en la lista. Agrega la inicial del apellido.','“'+s+'” is already on the list. Add the last initial.'); }
+app.addEventListener('input',function(e){
+  var c=e.target;
+  if(c.id==='fNom') form.nombre=c.value;
+  if(c.id==='fLis'){ form.lista=c.value; fallo(''); resumen(); }
+});
+app.addEventListener('change',function(e){
+  var c=e.target, s;
+  if(c.name==='sis'){ form.sistema=c.value; resumen(); }
+  if(c.id==='fRon'){ if(resumenSis()==='liga') form.vueltas=+c.value; else form.rondas=+c.value; resumen(); }
+  if(c.id==='fAz') form.azar=c.checked;
+  if(c.id==='fArc') importar(c.files[0]);
+  if(c.hasAttribute('data-n')){
+    var i=+c.getAttribute('data-n'); s=c.value.replace(/\s+/g,' ').trim();
+    error=s&&nombreUsado(s,i)?yaEsta(s):'';
+    if(s&&!error){ actual.jug[i].n=s; guardar(); }
+    // espera a que termine el clic que sacó el foco del campo, para no quitarle el botón de debajo
+    setTimeout(pintar,200);
+  }
+});
+function resumenSis(){ return app.querySelector('.modo.on').getAttribute('data-m'); }
+app.addEventListener('toggle',function(e){ var d=e.target.getAttribute('data-d'); if(d) abierto[d]=e.target.open; },true);
+// si el torneo cambia en otra pestaña, se muestra lo último
+window.addEventListener('storage',function(e){
+  if(e.key!==CLAVE && e.key!==null) return;
+  cargar();
+  if(actual){ actual=datos.filter(function(x){ return x.id===actual.id; })[0]||null; if(actual) ver=Math.min(ver,Math.max(0,actual.ron.length-1)); }
+  pintar();
+});
+cargar(); pintar();
+})();
+</script>
+</body>
+</html>
