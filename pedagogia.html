@@ -80,7 +80,8 @@
 .frente p:not(.cuando){font-size:17.5px}
 @media (prefers-reduced-motion:reduce){.gira-in,.lado{transition:none}}
 /* en el teléfono no gira: cambia de cara y cada una mide lo justo */
-@media(max-width:700px){.gira .gira-in,.lado.atras{transform:none}.lado{transition:none}
+@media(max-width:700px){.gira .gira-in,.gira.vuelta .gira-in,.lado.atras{transform:none}.gira-in{transform-style:flat}
+  .lado{transition:none;backface-visibility:visible;-webkit-backface-visibility:visible}
   .lado.atras,.gira.vuelta .lado.frente{display:none}.gira.vuelta .lado.atras{display:flex}}
 
 /* ---------- clase multigrado ---------- */
