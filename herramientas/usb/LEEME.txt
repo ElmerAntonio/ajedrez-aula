@@ -1,0 +1,73 @@
+AJEDREZ EN EL AULA - VERSIÓN PARA USB
+Edición del {FECHA}
+
+Es el sitio completo para usarlo en computadoras sin internet.
+No se instala nada y no pide cuenta.
+
+
+CÓMO ABRIRLO
+
+1. Si tienes el archivo ZIP, descomprímelo primero:
+   clic derecho, «Extraer todo».
+2. Copia la carpeta «Ajedrez-en-el-Aula-USB» a la memoria.
+3. En la computadora de la escuela, abre esa carpeta y haz
+   doble clic en ABRIR-AJEDREZ.
+
+Deja juntos ABRIR-AJEDREZ y la carpeta «ajedrez»: uno no
+funciona sin el otro.
+
+Si vas a usar varias computadoras, copia la carpeta entera al
+Escritorio de cada una. Abre más rápido y puedes retirar la
+memoria.
+
+
+QUÉ NAVEGADOR USAR
+
+- Google Chrome o Microsoft Edge: los recomendados.
+- Firefox: también sirve, pero guarda por separado lo de cada
+  página. Las medallas no llegan a «Mi ruta» y las partidas
+  no llegan a «Mis partidas».
+- Internet Explorer no sirve.
+- En Windows 7 usa Chrome 109 o Firefox 115, que son las
+  últimas versiones para ese sistema.
+
+Si se abre con otro navegador: clic derecho en ABRIR-AJEDREZ,
+«Abrir con», y elige Chrome o Edge.
+
+
+DÓNDE SE GUARDA EL AVANCE
+
+Las medallas, las partidas, el rol y los torneos se guardan en
+la computadora, no en la memoria. Si cambias de computadora,
+empiezas de nuevo. Se borran si se borran los datos del
+navegador.
+
+En una computadora compartida, lo que guarda un estudiante lo
+ve el siguiente. Si escribes nombres en «Torneos», bórralos al
+terminar.
+
+
+QUÉ NO FUNCIONA SIN INTERNET
+
+- Los enlaces a otros sitios, como las fuentes de Pedagogía.
+- La lectura en voz alta necesita una voz en español instalada
+  en la computadora.
+
+Esta versión es para computadoras. En teléfonos usa el sitio:
+https://elmerantonio.github.io/ajedrez-aula/
+
+
+CÓMO ACTUALIZARLO
+
+Esta copia no se actualiza sola. Cuando haya una edición nueva,
+borra la carpeta vieja y copia la nueva. El avance no se pierde,
+porque está en el navegador de la computadora.
+
+
+LICENCIA
+
+Material educativo gratuito, CC BY-NC-SA 4.0: puedes copiarlo y
+compartirlo sin fines comerciales y con el crédito. El texto
+está en ajedrez/LICENSE. El motor Stockfish 10 tiene licencia
+GPL 3.0; su licencia y el enlace a su código están en
+ajedrez/assets/vendor/stockfish.

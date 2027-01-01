@@ -7,6 +7,7 @@ Sitio educativo estático, en español, para docentes y estudiantes. Se publica 
 - Cada página lleva etiquetas para buscadores y está en `sitemap.xml`; si añades una, hazlo también ahí. Un `robots.txt` aquí no sirve: los buscadores solo leen el de la raíz del dominio.
 - No borres `googleea992e362ca5711f.html`: mantiene la verificación del sitio en Google Search Console.
 - No añadas cuentas, analítica ni recogida de datos: el sitio promete que no pide datos personales.
+- `herramientas/version-usb.mjs` prepara la copia para memorias USB a partir de `PRECACHE` y ajusta algunos textos de `motor.js` y `app.js`. Si cambias esas líneas, la comprobación avisa.
 - Comprueba con `node tests/comprobar.mjs`.
 
 ## Cómo se trabaja

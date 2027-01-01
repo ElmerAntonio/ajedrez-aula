@@ -142,6 +142,7 @@ ajedrez-aula/
 │   ├── ensenar.js      Las 12 clases, los mini-juegos y los ejercicios de papel (ES y EN)
 │   ├── guia-i18n.js    Traducción EN de las 40 láminas de la guía
 │   └── app.js          Rol, medallas, navegación, idioma y accesibilidad
+├── herramientas/       Letra de las piezas y versión para USB
 ├── sw.js               Service Worker (funcionamiento sin conexión)
 ├── manifest.webmanifest  App instalable (PWA)
 ├── icon.svg            Logo e icono de la app (caballo sobre un libro abierto)
@@ -179,16 +180,30 @@ ahí:
 Ideal para el aula rural: se carga una vez donde haya señal y luego funciona en
 clase sin internet.
 
+### Versión para USB
+
+Para computadoras que **nunca** se conectan hay una copia que se abre con doble
+clic desde una memoria, con todo el sitio, el motor de ajedrez y el 3D. Se
+prepara así, con [Node.js](https://nodejs.org):
+
+```
+node herramientas/version-usb.mjs
+```
+
+Crea la carpeta `salida-usb/Ajedrez-en-el-Aula-USB`, con `ABRIR-AJEDREZ.html` y
+un `LEEME.txt` para el docente. Los ajustes se hacen solo en la copia: el sitio
+publicado no cambia. Conviene usarla con Chrome o Edge.
+
 ---
 
 ## 🚀 Cómo verlo
 
 - **En línea:** con GitHub Pages, activando *Settings → Pages → Branch: main*.
   El sitio queda disponible en `https://elmerantonio.github.io/ajedrez-aula/`.
-- **En tu computadora:** descarga el repositorio y abre `index.html` en
-  cualquier navegador. (Para que carguen `assets/`, ábrelo con un servidor
-  local simple, por ejemplo `python3 -m http.server`, o simplemente sube todo
-  a GitHub Pages.)
+- **En tu computadora, sin internet:** usa la [versión para USB](#versión-para-usb).
+- **Para programar:** descarga el repositorio y ábrelo con un servidor local
+  simple, por ejemplo `python3 -m http.server`. Si abres `index.html` con doble
+  clic, el sitio funciona, pero juega el motor sencillo en vez de Stockfish.
 
 ---
 
