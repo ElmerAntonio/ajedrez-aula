@@ -20,6 +20,9 @@
 .ap-oir:hover{background:var(--verde-suave)}
 @media(max-width:640px){.ap-oir{right:72px;bottom:12px;padding:0;width:50px}.ap-oir span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
+/* en el teléfono los avisos suben para no tapar «Escuchar» */
+@media(max-width:640px){body:not(.ap-con-barra) :is(.offline-toast,.badge-toast){bottom:74px}}
+
 /* ---------- barra de controles ---------- */
 .ap-barra{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:110;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;
   max-width:calc(100vw - 24px);width:max-content;background:var(--verde-osc);color:#fff;border-radius:14px;padding:8px 10px;
