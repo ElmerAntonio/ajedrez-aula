@@ -358,6 +358,23 @@ select{background:var(--tinta);color:var(--marfil);border:1px solid #33473C;bord
 .d3toggle{margin-left:auto}
 @media(prefers-reduced-motion:reduce){ .cb.d3 .pc{transition:none} }
 
+/* --- Variante NOGAL a la luz de lámpara (como el Opening Atlas) ---
+   Mismo tablero de sobremesa, sin inclinar, con la paleta cálida del atlas:
+   marfil + nogal sobre un fondo con foco de lámpara. */
+.cb.d3.walnut{
+  background:linear-gradient(158deg,#4a3120,#2a1c12);
+  box-shadow:
+    inset 0 0 0 2px rgba(233,201,143,.22),
+    inset 0 2px 1px rgba(244,236,220,.28),
+    0 1px 0 2px #1c120a,
+    0 26px 48px -14px rgba(0,0,0,.72),
+    0 8px 16px rgba(0,0,0,.45);
+}
+.cb.d3.walnut .sq.lt{background:#efe3c9}   /* marfil (Atlas #f4ecdc) */
+.cb.d3.walnut .sq.dk{background:#a9774a}   /* nogal cálido, legible con piezas b/n */
+.cb.d3.walnut .coord{color:#f4ecdc;opacity:.85}
+.cb.d3.walnut .grid8{box-shadow:inset 0 2px 12px rgba(0,0,0,.5)}
+
 /* ============================================================
    AYUDANTE FLOTANTE  (botón de ayuda contextual en cada página)
    ============================================================ */

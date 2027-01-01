@@ -289,6 +289,8 @@ var LOGO_SVG='<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="t
   '<circle cx="34.2" cy="24.4" r="1.5" fill="#2F4A37"/>'+
   '<path d="M19 53.5h26c.8 0 1.2-.9 .7-1.5-.8-1-2-1.6-3.4-1.6H21.7c-1.4 0-2.6 .6-3.4 1.6-.5 .6-.1 1.5 .7 1.5z" fill="#EDE0BF" stroke="#2F4A37" stroke-width="1" stroke-linejoin="round"/>'+
   '</svg>';
+/* el trazado del caballo, disponible para otras páginas (p. ej. membrete de imprimibles) */
+if(global.AA) global.AA.knightPath=KNIGHT_PATH;
 function injectBranding(){
   // favicon
   if(!document.querySelector('link[rel="icon"]')){
