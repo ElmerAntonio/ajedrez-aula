@@ -1,21 +1,31 @@
 # ♞ Ajedrez en el Aula
 
+[![Ajedrez en el Aula: enseñar y aprender ajedrez en la escuela](assets/img/compartir.jpg)](https://elmerantonio.github.io/ajedrez-aula/)
+
 **Plataforma educativa libre para enseñar y aprender ajedrez en la escuela.**
+
+### [Abrir el sitio](https://elmerantonio.github.io/ajedrez-aula/)
+
 Pensada para maestros que nunca han dado una clase de ajedrez y para alumnos que
-mueven su primera pieza — desde CEFACEI hasta 9.° grado.
+mueven su primera pieza, desde CEFACEI hasta 9.° grado. Funciona en el navegador
+de la computadora o del celular, **sin cuenta, sin costo y, una vez abierta, sin
+internet**.
 
-Todo funciona en el navegador: **sin cuenta, sin costo y, una vez cargada la
-página, sin necesidad de internet.** Funciona igual en la computadora y en el
-celular. Los tableros se ven con un **estilo de sobremesa en 3D** (solo CSS, sin
-librerías), cada página trae un **ayudante** con consejos rápidos, y hay un
-**explorador de aperturas** que nombra la apertura que juegas.
+*In English: a free, open platform to teach and learn chess at school, with a
+teacher's guide, 36 exercises, an opening explorer, a chess engine to play
+against and printables. No account needed, works offline after the first visit.
+Use the language button on the site to switch to English.*
 
-En **Jugar** y en el explorador, si el equipo lo aguanta, el tablero se puede ver en **3D real
+En todas las páginas con tablero, si el equipo lo aguanta, se ve en **3D real
 con WebGL** (piezas estilo Staunton creadas por código, luz y sombras; botón «Ver en 3D»). La detección
 es automática: en equipos viejos, celulares con poca memoria o sin WebGL se usa
 el tablero plano, que funciona en todas partes. Los dos se pueden poner a
 **pantalla completa**. La librería 3D (Three.js) se
 guarda local y solo se descarga en los equipos que de verdad la usan.
+
+En todas las páginas hay **lectura en voz alta** («Escuchar»), para quien todavía no lee bien: lee la página,
+el texto que se toca y los avisos del tablero, con las voces instaladas en el equipo. El **modo proyector** agranda letras, tableros
+y piezas para verlos desde el fondo del aula. Los dos están en `assets/apoyos.js` y `assets/apoyos.css`.
 
 > [!IMPORTANT]
 > ### 📌 Este material es solo para enseñar y educar
@@ -34,42 +44,35 @@ guarda local y solo se descarga en los equipos que de verdad la usan.
 |---|---|---|
 | **`index.html`** | Portal de inicio que reúne todo. | Todos |
 | **`aprende.html`** | Para los más pequeños que aún no saben jugar: conocer las piezas, ver cómo se mueven, juegos de adivinar la ficha, de memoria (cartas) y **El caballo glotón** (capturar todos los peones). Colorido y con celebraciones. | Niños pequeños |
-| **`guia.html`** | Guía docente: presentación de 40 láminas con el tablero, las piezas, las reglas, las Leyes FIDE y cómo explicarlo. Incluye tableros animados, plan de 12 clases y evaluación sin exámenes. | Maestros |
-| **`pedagogia.html`** | **Once** maneras de enseñar (pasos, cuento, mini-juegos, ajedrez humano, descubrimiento, entre pares, gamificación, inteligencias múltiples, dificultad deseable, análisis de la partida, metacognición) con guion paso a paso, estilos de aprendizaje, **adaptaciones por contexto**, formación del maestro y un **planificador de clase** con plan imprimible. | Maestros |
+| **`guia.html`** | Guía docente: 40 láminas para proyectar o leer en el teléfono, con el tablero, las piezas, las reglas, las Leyes FIDE y cómo explicarlo. Tiene **índice con filtro por grado**, enlaces directos (`guia.html#13`), tableros animados y el plan de 12 clases. | Maestros |
+| **`pedagogia.html`** | **Planificador**: se elige la clase (12) y el grupo (CEFACEI a 1.°, 2.° a 4.°, 5.° a 9.° o multigrado) y sale un plan de una hoja para imprimir. Además, 12 métodos con guion, organización de 30 minutos en **multigrado**, inclusión, formación del maestro y qué dice la evidencia, con fuentes. | Maestros |
 | **`reglas.html`** | Referencia **completa y explicada** de todas las reglas, con diagramas: el objetivo del juego, el tablero, cómo se mueve cada pieza, **el valor de las piezas**, enroque, al paso, coronación, jaque, mate, tablas, **cómo termina una partida**, reglas de competencia, notación y una sección de **dudas frecuentes**. | Todos |
 | **`practicas.html`** | **36 ejercicios** en 3 niveles reales (fácil, medio, difícil) tomados de un banco verificado y **barajados** para que no se repitan, **más un modo de notación**. Con pistas, solución y verificación automática, y un **Modo Foco Socrático**. | Alumnos |
 | **`estrategias.html`** | **Ocho tácticas** (con **clips animados** del movimiento), **nociones de final** (oposición, peón pasado), **escuelas históricas** (romántica, clásica, hipermoderna, moderna) y planes de medio juego, más una **prueba interactiva con selector de dificultad**, clips y **Modo Foco Socrático**. | Alumnos y maestros |
 | **`aperturas.html`** | **Explorador de aperturas:** mueve en un **tablero de sobremesa 3D** y el mapa nombra la apertura que juegas (con su **código ECO**), sugiere la continuación más trillada, muestra los **caminos con nombre** que salen de cada posición y deja **recorrer aperturas famosas con un toque**. Más de **50 aperturas** en español. | Alumnos y maestros |
 | **`jugar.html`** | **Juega contra Stockfish 10**, un motor de ajedrez real que trabaja sin internet, en diez niveles que suben cuando ganas, **o en modo 2 jugadores**. Con tablero 3D, pantalla completa, pistas en dos pasos, avisos de piezas en peligro, repaso de errores, deshacer, lista de jugadas, capturas, **reloj** y un **reconocedor de aperturas** que nombra la apertura que estás jugando mientras mueves (p. ej. «Defensa Siciliana»). | Todos |
+| **`partidas.html`** | **Mis partidas:** repasa tus partidas jugada por jugada, busca los momentos clave, sigue jugando desde cualquier posición y abre o descarga en PGN. Se guardan solo en ese equipo, sin nombres. | Todos |
 | **`ruta.html`** | **Mi ruta:** un **árbol de habilidades tipo videojuego** que avanza de la iniciación a la competencia; cada nodo se ilumina al ganar su medalla, con **rango** y barra de progreso. | Alumnos |
 | **`arbitraje.html`** | Prácticas de **árbitro**: banco de **17 casos** de torneo (8 al azar por sesión) con la regla FIDE que los respalda y la adaptación para primaria. | Estudiantes de 7.º–9.º |
-| **`imprimibles.html`** | Materiales para **imprimir gratis**: tablero, fichas/cartas, planilla, hoja de actividad, **ficha del docente** (rúbrica + cotejo), **hoja de mini-juegos** y **diploma de participación**. | Maestros |
+| **`torneos.html`** | **Organiza el torneo de la clase:** escribes los nombres y arma las rondas (todos contra todos o sistema suizo), lleva la tabla con desempates e imprime ambas. Los nombres se guardan solo en ese equipo. | Maestros |
+| **`imprimibles.html`** | 15 materiales tamaño carta y con poca tinta. **Para jugar**: tableros, piezas, cartas y mini-juegos. **Para practicar**: seis hojas por grado. **Para el docente**: respuestas, rúbrica, registro de clase (asistencia y avances) y diploma. | Maestros |
 | **`nivel.html`** | Test **riguroso por áreas** (reglas, piezas, especiales, táctica, estrategia, finales, notación, competencia) con preguntas de dificultad creciente y retos en el tablero. Puntuación **ponderada** que ubica en **cinco niveles** (Principiante → Experto) con **desglose por área** y recomendaciones. | Alumnos |
 
 ---
 
 ## 🤖 ¿Cómo funciona la IA?
 
-No usa internet ni un modelo de lenguaje. Es un **motor de ajedrez clásico**
-escrito desde cero en JavaScript (`assets/chess.js`) que:
+No usa internet ni un modelo de lenguaje. En **Jugar**, el rival es
+**Stockfish 10**, que trabaja dentro del navegador (`assets/motor.js`), con
+**diez niveles**. Los primeros mezclan jugadas de principiante, para que quien
+empieza pueda ganar sus primeras partidas; los últimos juegan en serio.
 
-1. Genera **todos los movimientos legales** (incluye enroque, captura al paso,
-   coronación, detección de jaque, jaque mate y ahogado).
-2. Busca con el algoritmo **minimax con poda alfa-beta**, mirando hasta 3
-   jugadas de anticipación, y evalúa las posiciones por material y posición de
-   las piezas.
+El sitio tiene además un **motor propio** en JavaScript (`assets/chess.js`), que
+genera todas las jugadas legales, comprueba los ejercicios y reemplaza a
+Stockfish en los equipos que no pueden con él. Busca con **minimax y poda
+alfa-beta**.
 
-Los tres niveles son **reales** y distintos:
-
-- **Fácil** — juega rápido y a veces deja piezas a propósito, para que un
-  principiante gane sus primeras partidas y no se desanime.
-- **Medio** — mira unas 3 jugadas hacia adelante con algo de variedad.
-- **Difícil** — usa **profundización iterativa con límite de tiempo** (~1,8 s),
-  **búsqueda de reposo (quiescence)** para no regalar piezas en los cambios y
-  **extensión por jaque** para encontrar mates. Da pelea de verdad tanto a
-  maestros como a alumnos.
-
-El motor está verificado con pruebas **perft** estándar
+El motor propio está verificado con pruebas **perft** estándar
 (`perft(4) = 197 281` desde la posición inicial y la posición *Kiwipete*), que
 es la forma habitual de comprobar que la generación de movimientos es correcta.
 
@@ -100,40 +103,51 @@ ajedrez-aula/
 ├── index.html          Portal de inicio
 ├── aprende.html        Aprende jugando (niños pequeños)
 ├── guia.html           Guía docente (presentación de 40 láminas)
-├── pedagogia.html      Métodos de enseñanza, contexto y planificador
+├── pedagogia.html      Planificador de clases, métodos y contexto
 ├── reglas.html         Reglamento completo (referencia)
 ├── practicas.html      Ejercicios interactivos + notación
 ├── estrategias.html    Estrategias + prueba interactiva
 ├── aperturas.html      Explorador de aperturas (tablero 3D + mapa)
 ├── jugar.html          Jugar contra la IA (con reloj)
+├── partidas.html       Mis partidas: repaso jugada por jugada, momentos clave y PGN
 ├── ruta.html           Mi ruta (árbol de habilidades tipo videojuego)
 ├── arbitraje.html      Prácticas de árbitro
 ├── imprimibles.html    Materiales para imprimir
+├── torneos.html        Organizador de torneos
 ├── nivel.html          Test de nivel
 ├── aviso-legal.html    Aviso legal · términos · licencia · privacidad
 ├── assets/
 │   ├── base.css        Letras, colores, iconos y ayudante (cambia aquí los colores)
 │   ├── theme.css       Tema visual compartido: menú, tarjetas, botones, tableros
+│   ├── tablero.css     Aspecto del tablero plano y del 3D
 │   ├── fonts/          Letras del sitio y letra de las piezas (sin internet)
-│   ├── img/            Portada y piezas, hechas con los modelos 3D del sitio
+│   ├── img/            Portada, piezas e imagen para compartir el enlace
 │   ├── chess.js        Motor de ajedrez + IA (sin dependencias)
 │   ├── puzzles.js      Banco de 36 ejercicios verificados con el motor
 │   ├── board.js        Tablero interactivo 3D de sobremesa (CSS) + confeti
 │   ├── board3d.js      Tablero 3D real (WebGL/Three.js), opcional y detectado
 │   ├── pieces3d.js     Modelos 3D propios de las seis piezas (sin archivos externos)
 │   ├── vista.js        Elige tablero 3D o plano y pone la pantalla completa
+│   ├── torneo.js       Rondas, emparejamientos y tabla de los torneos
 │   ├── motor.js        Niveles de la IA y comunicación con Stockfish
+│   ├── personajes.js   Frases de la maestra y del rival bromista
+│   ├── musica.js       Diez piezas tocadas por el navegador (dominio público y propias)
+│   ├── partidas.js     Partidas guardadas en el equipo y lectura de PGN
+│   ├── repaso.js       Los ejercicios fallados vuelven otros días
 │   ├── vendor/stockfish/    Motor Stockfish 10 (GPL 3.0, licencia aparte)
 │   ├── vendor/three.min.js  Three.js local (solo se carga con el tablero 3D)
 │   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos
 │   ├── socratic.js     Tutor Socrático reutilizable (Prácticas y Estrategias)
 │   ├── i18n-puzzles.js Traducción EN del banco de ejercicios (compartida)
+│   ├── ensenar.js      Las 12 clases, los mini-juegos y los ejercicios de papel (ES y EN)
 │   ├── guia-i18n.js    Traducción EN de las 40 láminas de la guía
 │   └── app.js          Rol, medallas, navegación, idioma y accesibilidad
 ├── sw.js               Service Worker (funcionamiento sin conexión)
 ├── manifest.webmanifest  App instalable (PWA)
 ├── icon.svg            Logo e icono de la app (caballo sobre un libro abierto)
 ├── icon-maskable.svg, icon-180/192/512.png  Variantes del icono para instalar en celular
+├── sitemap.xml         Lista de páginas para los buscadores
+├── CONTRIBUTING.md     Cómo colaborar
 ├── LICENSE             Licencia CC BY-NC-SA 4.0 + avisos legales
 └── README.md
 ```
@@ -251,7 +265,12 @@ Aplicando las pautas **WCAG 2.2**:
   comunidad.
 - **Videos:** por ahora no se incluyen (requerirían alojamiento externo). Las
   explicaciones son con texto, diagramas y tableros animados.
-- Prácticas de mate en dos jugadas y guardado de partidas.
+- Prácticas de mate en dos jugadas.
+
+## 🤝 Colaborar
+
+Puedes avisar de un error, proponer una idea o enviar un cambio, aunque no sepas
+programar. Lee [cómo colaborar](CONTRIBUTING.md).
 
 ## 🧑‍🏫 Créditos y licencia
 

@@ -1,9 +1,12 @@
 /* ============================================================
    Ajedrez en el Aula · Vista del tablero (vista.js)
-   Lo comparten Jugar y Aperturas:
+   Lo usan todas las páginas con tablero:
    - decide si el equipo aguanta el tablero 3D o conviene el plano,
      y permite cambiarlo con un botón sin perder la partida;
    - pone el tablero en pantalla completa.
+   Vista(...) avisa a la página cada vez que cambia el tablero.
+   Tablero(caja, opciones, mesa) da un tablero que no cambia de nombre:
+   la página lo usa como siempre y él pasa de plano a 3D por dentro.
    El plano siempre se monta primero; el 3D (Three.js) se descarga
    solo en los equipos que pueden con él.
    ============================================================ */
@@ -42,25 +45,17 @@ function carga3D(cb){
     document.head.appendChild(s);
   })();
 }
-/* ¿cuánto tarda en dibujar? Se mide de verdad, no por la marca del equipo */
-function vaLento(b){
-  var gl=b.renderer.getContext(), px=new Uint8Array(4), t=0, i;
-  for(i=0;i<4;i++){
-    if(i===1) t=performance.now();         // el primero prepara los materiales: no cuenta
-    b.renderer.render(b.scene,b.cam); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
-  }
-  return (performance.now()-t)/3 > 90;
-}
+var todas=[];                // las vistas de esta página cambian juntas
 
-/* o: {caja, mesa, boton, completa, nota, opciones, alMontar(tablero,es3D)} */
+/* o: {caja, mesa, boton, completa, nota, opciones, perezoso, alMontar(tablero,es3D)} */
 global.Vista=function(o){
   var tab=null, es3D=false, v={};
   function monta(en3D){
     var antes=tab;
     if(antes && antes._animating){ setTimeout(function(){ monta(en3D); },120); return; }
-    if(antes && antes.pendingPromo) antes.pendingPromo=null;
+    if(antes && antes.pendingPromo){ antes.pendingPromo=null; antes.sel=null; antes.legal=[]; }
     function crea(tresD){
-      o.caja.className = tresD ? 'cb' : 'cb d3 walnut';
+      o.caja.className = tresD ? 'cb' : 'cb d3 walnut'+(o.opciones.interactive===false?' muestra':'');
       o.caja.innerHTML='';
       return tresD ? new global.Board3D(o.caja,o.opciones) : new ChessBoard(o.caja,o.opciones);
     }
@@ -70,6 +65,7 @@ global.Vista=function(o){
     if(antes){                                // la partida sigue donde estaba
       tab.state=antes.state; tab.lastMove=antes.lastMove;
       tab.allowedSide=antes.allowedSide; tab.interactive=antes.interactive;
+      tab.sel=antes.sel; tab.legal=antes.legal; tab.marcas=antes.marcas;
       tab.setFlip(antes.flip);
     }
     v.tablero=tab; v.es3D=es3D;
@@ -88,15 +84,15 @@ global.Vista=function(o){
     if(o.boton) o.boton.disabled=true;
     carga3D(function(ok){
       if(o.boton) o.boton.disabled=false;
-      if(!ok || (auto && lee(PREF)==='0')){ rotula(); return; }
+      if(!ok || es3D || lee(PREF)==='0'){ rotula(); return; }
       monta(true);
-      if(auto && es3D && lee(PREF)!=='1' && vaLento(tab)){ pon(LENTO,'1'); monta(false); }
+      if(auto && es3D && lee(PREF)!=='1' && tab.tarda()>90){ pon(LENTO,'1'); todas.forEach(function(x){ x.cambia(false); }); }
     });
   }
   if(o.boton){
     o.boton.hidden=!webgl();
     o.boton.addEventListener('click',function(){
-      if(es3D){ pon(PREF,'0'); monta(false); } else { pon(PREF,'1'); sube(false); }
+      var a=!es3D; pon(PREF,a?'1':'0'); todas.forEach(function(x){ x.cambia(a); });
     });
   }
 
@@ -123,7 +119,56 @@ global.Vista=function(o){
   }
 
   monta(false);
-  if(aguanta3D()) sube(true);
+  /* los tableros de muestra suben a 3D cuando están por verse */
+  var visto=!o.perezoso || !global.IntersectionObserver;
+  v.cambia=function(a){ if(!a){ if(es3D) monta(false); } else if(visto && !es3D) sube(false); };
+  todas.push(v);
+  if(visto){ if(aguanta3D()) sube(true); }
+  else {
+    var ojo=new IntersectionObserver(function(e){
+      if(!e[e.length-1].isIntersecting) return;
+      ojo.disconnect(); visto=true; if(aguanta3D()) sube(true);
+    },{rootMargin:'250px'});
+    ojo.observe(o.caja);
+  }
+  v.quita=function(){ if(ojo) ojo.disconnect(); todas.splice(todas.indexOf(v),1); if(tab.destroy) tab.destroy(); };
   return v;
+};
+
+/* Un tablero con nombre fijo para la página.
+   mesa (opcional): {mesa, boton, completa} activa esos botones. */
+global.Tablero=function(caja,opciones,mesa){
+  var t=null, h={caja:caja}, o=mesa||{};
+  o.caja=caja; o.opciones=opciones||{}; o.perezoso=true;
+  o.alMontar=function(b){ t=b; };
+  var v=global.Vista(o);
+  ['state','sel','legal','allowedSide','interactive','lastMove','flip','marcas'].forEach(function(k){
+    Object.defineProperty(h,k,{get:function(){ return t[k]; },set:function(x){ t[k]=x; }});
+  });
+  ['render','setState','applyMove','setFlip','lock','senala','marca','_click','_apply'].forEach(function(k){
+    h[k]=function(a,b){ return t[k](a,b); };
+  });
+  h.quita=v.quita; h.es3D=function(){ return v.es3D; };
+  return h;
+};
+
+/* Muestra una jugada una y otra vez mientras el tablero está a la vista.
+   Al tocarlo se detiene o sigue. */
+global.Demostracion=function(tab,de,a){
+  var p0=tab.state, f=Chess.sqToRC(de), d=Chess.sqToRC(a), quieto=false, aLaVista=false, reloj=0;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var mv=Chess.findMove(p0,f,d)[0]||{from:f,to:d,piece:p0.board[f[0]][f[1]],capture:p0.board[d[0]][d[1]]};
+  function pon(){ tab.state=p0; tab.lastMove=null; tab.marca({sel:[f]}); }
+  function paso(ida){
+    clearTimeout(reloj); if(quieto||!aLaVista) return;
+    reloj=setTimeout(function(){
+      if(ida) tab.applyMove(mv,function(){ tab.marca(null); paso(false); }); else { pon(); paso(true); }
+    },ida?1100:1700);
+  }
+  function rotula(){ tab.caja.title=T(quieto?'Toca para ver la jugada':'Toca para detener la jugada'); }
+  pon(); rotula();
+  tab.caja.addEventListener('click',function(){ quieto=!quieto; rotula(); pon(); paso(true); });
+  if(!global.IntersectionObserver){ aLaVista=true; paso(true); return; }
+  new IntersectionObserver(function(e){ var x=e[e.length-1].isIntersecting; if(x===aLaVista) return; aLaVista=x; if(x){ pon(); paso(true); } }).observe(tab.caja);
 };
 })(typeof window!=='undefined'?window:this);

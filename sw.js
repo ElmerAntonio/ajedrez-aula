@@ -16,22 +16,26 @@
    Al cambiar el sitio, sube el número de VERSION para renovar el caché.
    ============================================================ */
 'use strict';
-var VERSION = 'aa-cache-v10';
+var VERSION = 'aa-cache-v15';
 
 // rutas relativas (funciona tanto en la raíz como en un subdirectorio de GitHub Pages)
 var PRECACHE = [
   './',
   'index.html','aprende.html','guia.html','pedagogia.html','reglas.html',
   'practicas.html','estrategias.html','aperturas.html','jugar.html','ruta.html','arbitraje.html',
-  'imprimibles.html','nivel.html','aviso-legal.html',
-  'assets/base.css','assets/theme.css','assets/app.js','assets/chess.js','assets/board.js',
-  'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/openings.js',
+  'imprimibles.html','nivel.html','partidas.html','aviso-legal.html',
+  'torneos.html','assets/torneo.js',
+  'assets/base.css','assets/theme.css','assets/tablero.css','assets/app.js','assets/chess.js','assets/board.js',
+  'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/ensenar.js','assets/openings.js',
   // tablero 3D (ligeros). three.min.js pesa más: se guarda solo en los equipos que abren el 3D
-  'assets/pieces3d.js','assets/board3d.js','assets/vista.js',
+  'assets/pieces3d.js','assets/board3d.js','assets/vista.js','assets/personajes.js','assets/musica.js','assets/partidas.js','assets/repaso.js',
+  // lectura en voz alta y modo proyector
+  'assets/apoyos.js','assets/apoyos.css',
   // motor de ajedrez (Stockfish, unos 430 KB)
   'assets/motor.js','assets/vendor/stockfish/stockfish.js','assets/vendor/stockfish/stockfish.wasm',
   'assets/fonts/bitter.woff2','assets/fonts/atkinson.woff2','assets/fonts/aula-piezas.woff2',
   'assets/img/portada.webp','assets/img/portada-movil.webp','assets/img/peon.webp','assets/img/caballo.webp','assets/img/rey.webp',
+  'assets/img/piezas/wk.webp','assets/img/piezas/wq.webp','assets/img/piezas/wr.webp','assets/img/piezas/wb.webp','assets/img/piezas/wn.webp','assets/img/piezas/wp.webp','assets/img/piezas/bk.webp','assets/img/piezas/bq.webp','assets/img/piezas/br.webp','assets/img/piezas/bb.webp','assets/img/piezas/bn.webp','assets/img/piezas/bp.webp',
   'manifest.webmanifest','icon.svg','icon-maskable.svg','icon-180.png','icon-192.png','icon-512.png'
 ];
 

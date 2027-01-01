@@ -3,99 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imprimibles · Ajedrez en el Aula</title>
-<meta name="description" content="Materiales para imprimir gratis: tablero de ajedrez, fichas para recortar (cartas), planilla en blanco y hojas de actividad para niños pequeños. Listos para el aula sin presupuesto.">
+<title>Ajedrez para imprimir: tablero, fichas y planilla · Ajedrez en el Aula</title>
+<meta name="description" content="Ajedrez para imprimir gratis en tamaño carta: tablero, piezas para recortar, cartas, mini-juegos, hojas por grado con respuestas, planilla, rúbrica, registro de clase y diploma. En blanco y negro y con poca tinta.">
+<link rel="canonical" href="https://elmerantonio.github.io/ajedrez-aula/imprimibles.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ajedrez en el Aula">
+<meta property="og:locale" content="es_PA">
+<meta property="og:title" content="Ajedrez para imprimir: tablero, fichas y planilla · Ajedrez en el Aula">
+<meta property="og:description" content="Ajedrez para imprimir gratis en tamaño carta: tablero, piezas para recortar, cartas, mini-juegos, hojas por grado con respuestas, planilla, rúbrica, registro de clase y diploma. En blanco y negro y con poca tinta.">
+<meta property="og:url" content="https://elmerantonio.github.io/ajedrez-aula/imprimibles.html">
+<meta property="og:image" content="https://elmerantonio.github.io/ajedrez-aula/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ajedrez en el Aula: piezas de ajedrez sobre un tablero verde">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
-/* ===== tarjeta contenedora (pantalla) ===== */
-.sheet-card{margin-bottom:34px}
-.sheet-card .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.sheet-card .head h2{font-size:24px;margin:0}
-.sheet-card .head .note{margin:.25em 0 0}
+/* ===== LISTA DE MATERIALES (pantalla) ===== */
+.indice{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.indice a{font-weight:600;font-size:16px;background:var(--hoja2);color:var(--texto);padding:9px 15px;border-radius:999px;text-decoration:none}
+.indice a:hover{background:var(--verde);color:#fff}
+.grupo{margin-top:44px;scroll-margin-top:80px}
+.grupo>h2{margin-bottom:.15em}
+.mat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(20px,3vw,40px);margin-top:20px}
+@media(max-width:900px){.mat{grid-template-columns:minmax(0,1fr)}}
+.sheet-card{--an:190px;display:grid;grid-template-columns:var(--an) minmax(0,1fr);gap:0 20px;align-items:start}
+.sheet-card .head h3{margin:0 0 .25em}
+.sheet-card .head p{font-size:16.5px;line-height:1.5}
+.sheet-card .dato{color:var(--texto2);margin:.3em 0 .8em}
+.sheet-card .bot{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:480px){.sheet-card{--an:118px;gap:0 14px}}
+.hojas{display:grid;gap:22px;position:relative}
+.marco{position:relative;overflow:hidden;width:var(--an);height:calc(var(--an)*1.2917);background:#fff;border:1px solid #b9c4b6;
+  box-shadow:var(--sombra)}
+.hojas.tumbada .marco{height:calc(var(--an)*.7742);margin-top:20px}
+.sheet-card:not(.grande) .marco~.marco{display:none}
+.sheet-card.varias:not(.grande) .hojas::before{content:'';position:absolute;left:6px;top:6px;width:100%;height:100%;border:1px solid #b9c4b6;background:#fff}
+.sheet-card.grande{grid-column:1/-1;display:block}
+.sheet-card.grande .head{margin-bottom:16px}
+.hojas{--esc:calc(var(--n)/816)}
 
-/* ===== HOJA IMPRIMIBLE (documento con membrete) =====
-   Papel blanco y tinta mínima para que rinda en cualquier impresora. */
-.printable{background:#fff;color:#1c1512;border:1.5px solid #1c1512;border-radius:10px;overflow:hidden;
-  box-shadow:7px 9px 0 -3px rgba(28,21,18,.13);      /* sombra de "hoja", solo en pantalla */
-  -webkit-print-color-adjust:exact;print-color-adjust:exact}
-.printable *{color:#1c1512}
-/* membrete */
-.printable .doc-hd{display:flex;align-items:center;gap:13px;padding:15px 24px 13px;
-  border-bottom:2.5px solid #1c1512;background:#faf7ef}
-.printable .doc-hd .mk{width:38px;height:38px;flex:none}
-.printable .doc-hd .mk svg{display:block;width:100%;height:100%}
-.printable .doc-hd .ttls{flex:1;min-width:0}
-.printable .doc-hd .kick{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#9a8c77;margin:0}
-.printable .doc-hd h3{font-family:var(--disp);font-weight:900;font-size:clamp(19px,2.6vw,24px);line-height:1.04;margin:2px 0 0;text-align:left}
-.printable .doc-hd .brandline{font-family:var(--mono);font-size:9px;line-height:1.5;color:#b3a690;text-align:right;white-space:nowrap}
-.printable .doc-bd{padding:20px 24px 22px}
-.printable .doc-bd>p{font-size:12.5px}
-.printable .doc-ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:8px 24px;border-top:1px solid #e7e0d2;background:#faf7ef;
-  font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:#a99c88}
-.cutline{display:flex;align-items:center;gap:10px;margin:2px 0 16px;color:#b0a691;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
-.cutline::before,.cutline::after{content:'';flex:0 0 auto;color:#c7bca4}
-.cutline::before,.cutline::after{content:'';flex:1;border-top:1.6px dashed #c7bca4}
-
-/* --- tablero --- */
-.pboard{width:min(100%,430px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
-  margin:6px auto 2px;border:2.5px solid #1c1512;border-radius:2px;box-shadow:0 0 0 6px #fff,0 0 0 7.5px #1c1512}
-.pboard .sq{position:relative}
-.pboard .d{background:#d4cbb6}                 /* casilla oscura en tono marfil, poca tinta */
-.pboard .co{position:absolute;font-family:var(--mono);font-size:8.5px;font-weight:700;color:#6b5a4c;line-height:1}
-.pboard .co.f{right:3px;bottom:2px}
-.pboard .co.r{left:3px;top:2px}
-
-/* --- fichas / cartas para recortar --- */
-.cards{display:grid;grid-template-columns:repeat(6,1fr);max-width:720px;margin:0 auto;
-  border-top:1.4px dashed #b7ad97;border-left:1.4px dashed #b7ad97}
-@media(max-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
-.pcard{border-right:1.4px dashed #b7ad97;border-bottom:1.4px dashed #b7ad97;padding:11px 5px 10px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff}
-.pcard .g{font-size:36px;line-height:1;font-family:var(--piezas)}
-.pcard .g.w{-webkit-text-stroke:1.2px #1c1512;color:#fff}
-.pcard .n{font-family:var(--disp);font-weight:900;font-size:14px;line-height:1}
-.pcard .v{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;background:#1c1512;color:#fff !important;border-radius:999px;padding:2px 9px}
-.pcard .mv{font-size:9px;color:#6b5a4c;line-height:1.3;min-height:2.6em}
-
-/* --- planilla y tablas --- */
-.psheet{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
-.psheet th,.psheet td{border:1px solid #c9bfa9;padding:5px 8px;text-align:left;height:24px}
-.psheet th{background:#ece5d6;font-weight:700;letter-spacing:.03em;border-bottom:2px solid #1c1512}
-.psheet tr:nth-child(even) td{background:#f7f3ea}
-.psheet .meta td{height:32px;background:#fff !important;font-size:13px;letter-spacing:.02em}
-.psheet .meta td,.psheet tr.meta:nth-child(even) td{background:#fff !important}
-
-/* --- actividad niños --- */
-.act-row{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;padding:12px 0;border-bottom:1.4px dashed #c7bca4}
-.act-row .g{font-size:34px;font-family:var(--piezas);text-align:center;-webkit-text-stroke:1.1px #1c1512;color:#fff}
-.act-row .line{border-bottom:1.6px solid #1c1512;height:20px}
-.act-row .dots{display:flex;gap:7px;align-items:center}
-.act-row .dots i{width:15px;height:15px;border:1.5px solid #1c1512;border-radius:50%;display:block}
-
-/* --- diploma --- */
-.diploma{position:relative;border:3px double #1c1512;border-radius:10px;padding:34px 30px 26px;text-align:center;background:#fffdf6}
-.diploma::before{content:'';position:absolute;inset:8px;border:1px solid #c9bfa9;border-radius:6px;pointer-events:none}
-.diploma .seal{width:68px;height:68px;margin:0 auto 2px}
-.diploma .seal svg{display:block;width:100%;height:100%}
-.diploma h3{font-family:var(--disp);font-weight:900;font-size:clamp(26px,4vw,34px);margin:8px 0 2px}
-.diploma .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a7d6a;margin:0}
-.diploma .who{border-bottom:1.6px solid #1c1512;max-width:360px;margin:22px auto 16px;height:30px}
+/* ===== HOJA CARTA: 216 × 279 mm, blanco y negro, poca tinta ===== */
+.printable{position:absolute;left:0;top:0;width:816px;height:1054px;padding:38px;transform-origin:0 0;background:#fff;color:#111;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+.printable *{color:#111}
+.printable.tumbada{width:1054px;height:816px}
+.doc-hd{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:2px solid #111}
+.doc-hd .mk{width:36px;height:36px;flex:none}
+.doc-hd .ttls{flex:1;min-width:0}
+.doc-hd .kick{font-size:13px;line-height:1.3;margin:0}
+.doc-hd h3{font-size:25px;line-height:1.1;margin:0}
+.doc-hd .brandline{font-size:12px;text-align:right;line-height:1.35}
+.doc-bd{padding-top:12px}
+.doc-bd p,.doc-bd li{font-size:15.5px;line-height:1.42}
+.doc-bd h4{font-size:18px;margin:14px 0 6px}
+.doc-ft{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;position:absolute;left:38px;right:38px;bottom:30px}
+.dia{display:block;width:100%;height:auto;font-family:var(--piezas)}
+.dia .dco{font-family:var(--body);font-weight:600}
+.nom{display:flex;gap:18px;font-size:15.5px;margin-bottom:12px}
+.nom span{display:flex;gap:6px;align-items:flex-end;flex:3}.nom span+span{flex:1}
+.nom span::after{content:'';flex:1;border-bottom:1px solid #111}
+.renglon{border-bottom:1px solid #111;height:30px}
+/* piezas para recortar */
+.fichas{display:grid;justify-content:center}
+.fichas.g{grid-template-columns:repeat(7,27mm);grid-auto-rows:27mm}
+.fichas.c{grid-template-columns:repeat(9,21mm);grid-auto-rows:20.5mm}
+.ficha{display:grid;place-items:center;border:1px solid #111;border-radius:50%;margin:.7mm;position:relative}
+.ficha.n{border-width:2.6px}
+.glifo{display:block;font-family:var(--piezas);line-height:1}
+/* cartas */
+.cartas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px dashed #555;border-left:1px dashed #555}
+.carta{border-right:1px dashed #555;border-bottom:1px dashed #555;height:55mm;padding:9px 11px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start}
+.carta b{font-family:var(--disp);font-size:21px;line-height:1.1}
+.carta .mv{font-size:14px;line-height:1.3;grid-column:1/-1}
+.carta .dia{width:112px;justify-self:end}
+.carta small{font-size:13.5px;display:block}
+/* mini-juegos y mates */
+.seis{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 26px}
+.mj{display:grid;grid-template-columns:139px minmax(0,1fr);gap:0 14px;align-items:start}
+.mj h4{margin:0 0 3px;font-size:18px}
+.mj p{font-size:14px;line-height:1.36;margin-bottom:4px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 24px}
+.dos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 34px}
+.dos .dia{width:290px;margin:0 auto}
+.tres p,.dos p{margin:6px 0 2px}
+/* unir parejas */
+.unir{display:grid;grid-template-columns:110px 1fr 110px;row-gap:3px}
+.unir>div{display:flex;align-items:center;gap:14px;height:78px}
+.unir>div:nth-child(3n){justify-content:flex-end}
+.unir i{width:11px;height:11px;border:2px solid #111;border-radius:50%}
+/* nombrar */
+.act-row{display:grid;grid-template-columns:88px 1fr 1fr;align-items:end;gap:20px;height:112px;border-bottom:1px dashed #777;padding-bottom:16px}
+.banco{display:flex;gap:10px 26px;flex-wrap:wrap;border:1.5px solid #111;padding:9px 14px;font-size:18px;font-weight:600;margin:12px 0 4px}
+/* tablas */
+.psheet{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.3}
+.psheet th,.psheet td{border:1px solid #777;padding:5px 7px;text-align:left;vertical-align:top}
+.psheet th{border-color:#111}
+.psheet .r{height:30px}
+.psheet.corta .r{height:28px}
+.psheet .c{text-align:center}
+/* --- registro de clase (dos caras tamaño carta, solo líneas: sin rellenos de tinta) --- */
+.reg-datos{display:grid;grid-template-columns:repeat(6,1fr);gap:7px 16px;margin-bottom:9px;font-size:13px}
+.reg-datos span{grid-column:span 2;display:flex;gap:6px;align-items:flex-end;white-space:nowrap}
+.reg-datos span.w{grid-column:span 3}
+.reg-datos span::after{content:'';flex:1;border-bottom:1px solid #1c1512}
+.reg-rueda{overflow-x:auto}
+.reg{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.25}
+.reg th,.reg td{border:1px solid #8a8178;padding:2px 4px;text-align:left;vertical-align:middle}
+.reg th{font-weight:700;border-color:#1c1512}
+.reg .c{text-align:center;padding:2px 0}
+.reg-lista{min-width:680px}
+.reg-lista td{height:5.8mm}
+.reg-lista .tema{height:30mm;padding:5px 0;font-size:11px;vertical-align:bottom;text-align:center;font-weight:400}
+.reg-lista .tema span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.reg-lista .fecha>*{height:7mm}
+.reg-lista .fecha th{text-align:right}
+.reg-lista .gr td{border-bottom:2px solid #1c1512}
+.reg-plan{min-width:640px}
+.reg-plan td{height:16mm}
+.reg-plan small{display:block;font-size:11px}
+.printable .reg-clave{font-size:12px;line-height:1.4;margin:6px 0 0}
+/* diploma */
+.dip{position:absolute;inset:38px}
+.dip svg.borde{position:absolute;inset:0;width:100%;height:100%}
+.dip-in{position:absolute;inset:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dip-in .sello{width:92px;height:92px}
+.dip-in h3{font-size:54px;line-height:1;margin:12px 0 20px}
+.dip-in p{font-size:20px;line-height:1.5;max-width:34em}
+.dip-in .who{width:70%;border-bottom:1.5px solid #111;height:54px;margin-bottom:22px}
+.dip-in .fir{display:flex;gap:60px;width:80%;margin-top:60px}
+.dip-in .fir span{flex:1;border-top:1px solid #111;font-size:16px;padding-top:5px}
 
 @media print{
   body{background:#fff}
-  .wrap>h1,.nav,.foot,.no-print,.eyebrow,.disclaimer,.intro,.aa-help-btn,.aa-help-panel{display:none !important}
-  .sheet-card{border:none;padding:0;margin:0;background:#fff}
-  .sheet-card .head{display:none}
-  .printable{page-break-after:always;border:1.2px solid #1c1512;box-shadow:none;border-radius:0}
-  .printable .doc-hd,.printable .doc-ft{background:#fff}
+  .nav,.foot,.no-print,.disclaimer,.skip-link,.aa-help-btn,.aa-help-panel,.offline-toast,.badge-toast{display:none!important}
   .wrap{padding:0;max-width:none}
-  /* imprime solo el material marcado */
-  body.only .printable{display:none}
-  body.only-tablero #m-tablero,body.only-cartas #m-cartas,
-  body.only-planilla #m-planilla,body.only-actividad #m-actividad,
-  body.only-docente #m-docente,body.only-juegos #m-juegos,body.only-diploma #m-diploma{display:block}
+  .grupo,.mat,.sheet-card,.sheet-card.grande,.hojas{display:block;margin:0;padding:0}
+  .sheet-card.varias .hojas::before{display:none!important}
+  .marco,.hojas.tumbada .marco,.sheet-card:not(.grande) .marco~.marco{display:block;width:auto;height:auto;border:0;box-shadow:none;overflow:visible;margin:0}
+  .printable,.printable.tumbada{position:relative;transform:none!important;width:auto;height:258mm;padding:0;page-break-after:always;break-inside:avoid}
+  .printable.tumbada{height:195mm}
+  .doc-ft{left:0;right:0;bottom:0}
+  .dip{inset:0}
+  .reg-rueda{overflow:visible}.reg-lista,.reg-plan{min-width:0}
+  /* solo el material elegido, sin hoja en blanco al final */
+  body.only .printable:not(.va){display:none!important}
+  body.only .printable.fin{page-break-after:auto}
 }
 </style>
 </head>
@@ -111,6 +165,7 @@
     </div></details>
     <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
       <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="partidas.html"><i class="i i-history" aria-hidden="true"></i><span><b>Mis partidas</b><small>Repasa jugada por jugada</small></span></a>
       <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
       <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
       <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
@@ -119,146 +174,132 @@
     <details class="nav-g on"><summary>Enseñar</summary><div class="nav-m">
       <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
       <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="torneos.html"><i class="i i-trophy" aria-hidden="true"></i><span><b>Torneos</b><small>Rondas y tabla de tu clase</small></span></a>
       <a class="lnk on" href="imprimibles.html" aria-current="page"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
     </div></details>
   </div>
 </div></nav>
 
 <div class="wrap">
-  <div class="eyebrow">Imprimibles · para el aula sin presupuesto</div>
-  <h1>Materiales para imprimir</h1>
-  <p class="lead intro" style="margin:.6em 0 1.6em">Todo lo que necesitas en papel: un tablero, fichas para recortar (que sirven de cartas para reconocer las piezas), una planilla en blanco y hojas de actividad para los más pequeños. Usa el botón <strong>Imprimir</strong> de cada material. Consejo: plastifícalos con cinta y duran todo el año.</p>
-
-  <!-- TABLERO -->
-  <div class="sheet-card">
-    <div class="head no-print">
-      <div><h2 style="font-size:26px">Tablero de ajedrez</h2><p class="note">8 × 8 con coordenadas. Recórtalo y pégalo en cartulina.</p></div>
-      <button class="btn" onclick="printOnly('tablero')">Imprimir tablero</button>
-    </div>
-    <div class="printable" id="m-tablero">
-      <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:12px">Tablero de ajedrez · Ajedrez en el Aula</h3>
-      <div class="pboard" id="pboard"></div>
-      <p style="text-align:center;font-size:12px;margin-top:10px">Recuerda: la casilla clara siempre queda a tu derecha.</p>
-    </div>
+  <div class="no-print">
+  <div class="eyebrow" data-en="Printables · for the classroom on no budget">Imprimibles · para el aula sin presupuesto</div>
+  <h1 data-en="Materials to print">Materiales para imprimir</h1>
+  <p class="lead" style="margin:.6em 0 0" data-en="Letter-size sheets in black and white, easy on ink. With the board, the pieces and scissors you can already teach the first lesson.">Hojas tamaño carta, en blanco y negro y con poca tinta. Con el tablero, las piezas y una tijera ya puedes dar la primera clase.</p>
+  <nav class="indice" aria-label="Materiales"><a href="#jugar" data-en="To play">Para jugar</a><a href="#practicar" data-en="To practice">Para practicar</a><a href="#docentes" data-en="For the teacher">Para el docente</a><a href="pedagogia.html#planificador" data-en="Lesson plans">Planes de clase</a></nav>
+  <p class="note" data-en="When printing, choose letter paper and 100% scale so the squares come out the right size.">Al imprimir, elige papel carta y escala 100 %, para que las casillas salgan de su tamaño.</p>
   </div>
 
-  <!-- FICHAS / CARTAS -->
-  <div class="sheet-card">
-    <div class="head no-print">
-      <div><h2 style="font-size:26px">Fichas para recortar (cartas)</h2><p class="note">Sirven como piezas de repuesto y como cartas para el juego de «reconocer la ficha».</p></div>
-      <button class="btn" onclick="printOnly('cartas')">Imprimir fichas</button>
+  <section class="grupo" id="jugar">
+    <div class="no-print"><h2 data-en="To play">Para jugar</h2><p class="lead" data-en="What goes on the table.">Lo que va sobre la mesa.</p></div>
+    <div class="mat">
+      <article class="sheet-card" id="tablero">
+        <div class="hojas" data-hojas="tablero"></div>
+        <div class="head no-print"><h3 data-en="Table board">Tablero para la mesa</h3><p data-en="2.4 cm squares with letters and numbers. Glue it on cardboard.">Casillas de 2.4 cm con letras y números. Pégalo en cartón.</p><p class="dato" data-en="1 sheet">1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="tablero"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="tablero" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card varias" id="tablerog">
+        <div class="hojas" data-hojas="tablerog"></div>
+        <div class="head no-print"><h3 data-en="Large board">Tablero grande</h3><p data-en="Four sheets that join: 36 cm per side, with 4.5 cm squares for bottle caps.">Cuatro hojas que se unen: 36 cm de lado, con casillas de 4.5 cm para usar tapitas.</p><p class="dato" data-en="4 sheets">4 hojas</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="tablerog"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="tablerog" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="piezas">
+        <div class="hojas" data-hojas="piezas"></div>
+        <div class="head no-print"><h3 data-en="Cut-out pieces">Piezas para recortar</h3><p data-en="A medium set to glue on bottle caps and a small one for the table board. Each has a spare queen for promotion.">Un juego mediano para pegar en tapitas y otro pequeño para el tablero de la mesa. Cada uno trae una dama extra para coronar.</p><p class="dato" data-en="1 sheet">1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="piezas"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="piezas" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="cartas">
+        <div class="hojas" data-hojas="cartas"></div>
+        <div class="head no-print"><h3 data-en="Piece cards">Cartas de las piezas</h3><p data-en="With a drawing of how each one moves. For recognizing, matching or guessing games.">Con el dibujo de cómo se mueve cada una. Para jugar a reconocer, emparejar o adivinar.</p><p class="dato" data-en="1 sheet">1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="cartas"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="cartas" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="juegos">
+        <div class="hojas" data-hojas="juegos"></div>
+        <div class="head no-print"><h3 data-en="The six mini-games">Los seis mini-juegos</h3><p data-en="How to set up, who wins and what is learned. Good for the wall.">Cómo se colocan las piezas, quién gana y qué se aprende. Buena para pegar en la pared.</p><p class="dato" data-en="1 sheet">1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="juegos"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="juegos" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
     </div>
-    <div class="printable" id="m-cartas">
-      <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:6px">Fichas de ajedrez para recortar</h3>
-      <p style="text-align:center;font-size:12px;margin-bottom:14px">Recorta por la línea punteada. Juego de cartas: reparte, y cada quien dice el nombre y cómo se mueve la pieza que le tocó.</p>
-      <div class="cards" id="pcards"></div>
-    </div>
-  </div>
+  </section>
 
-  <!-- PLANILLA -->
-  <div class="sheet-card">
-    <div class="head no-print">
-      <div><h2 style="font-size:26px">Planilla en blanco</h2><p class="note">Para anotar la partida jugada por jugada. Practica la notación en papel.</p></div>
-      <button class="btn" onclick="printOnly('planilla')">Imprimir planilla</button>
+  <section class="grupo" id="practicar">
+    <div class="no-print"><h2 data-en="To practice">Para practicar</h2><p class="lead" data-en="Student worksheets, from youngest to oldest.">Hojas para estudiantes, de menor a mayor.</p></div>
+    <div class="mat">
+      <article class="sheet-card" id="parejas">
+        <div class="hojas" data-hojas="parejas"></div>
+        <div class="head no-print"><h3 data-en="Match and color">Une y colorea</h3><p data-en="Match each white piece with the same black one and color the knight. No reading needed.">Une cada pieza blanca con la negra que es igual y colorea el caballo. No hace falta leer.</p><p class="dato" data-en="Pre-K to 1st · 1 sheet">CEFACEI a 1.° · 1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="parejas"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="parejas" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="nombres">
+        <div class="hojas" data-hojas="nombres"></div>
+        <div class="head no-print"><h3 data-en="Name the pieces">Nombra las piezas</h3><p data-en="Write the name of each piece and draw it beside it.">Escribe el nombre de cada pieza y dibújala al lado.</p><p class="dato" data-en="1st to 3rd · 1 sheet">1.° a 3.° · 1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="nombres"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="nombres" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="destinos">
+        <div class="hojas" data-hojas="destinos"></div>
+        <div class="head no-print"><h3 data-en="Where can it go?">¿A dónde puede ir?</h3><p data-en="Four boards to mark the moves and captures of a piece.">Cuatro tableros para marcar los movimientos y las capturas de una pieza.</p><p class="dato" data-en="2nd to 4th · 1 sheet">2.° a 4.° · 1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="destinos"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="destinos" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="secreto">
+        <div class="hojas" data-hojas="secreto"></div>
+        <div class="head no-print"><h3 data-en="Secret drawing">Dibujo secreto</h3><p data-en="Color the squares on the list and discover the figure. Then write where each piece is.">Pinta las casillas de la lista y descubre la figura. Después, escribe dónde está cada pieza.</p><p class="dato" data-en="3rd to 6th · 1 sheet">3.° a 6.° · 1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="secreto"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="secreto" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="mates">
+        <div class="hojas" data-hojas="mates"></div>
+        <div class="head no-print"><h3 data-en="Mate in one">Mate en una jugada</h3><p data-en="Six positions with a single solution each.">Seis posiciones con una sola solución cada una.</p><p class="dato" data-en="5th to 9th · 1 sheet">5.° a 9.° · 1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="mates"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="mates" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="planilla">
+        <div class="hojas" data-hojas="planilla"></div>
+        <div class="head no-print"><h3 data-en="Scoresheet">Planilla de partida</h3><p data-en="To record up to 40 moves.">Para anotar hasta 40 jugadas.</p><p class="dato" data-en="4th to 9th · 1 sheet">4.° a 9.° · 1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="planilla"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="planilla" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
     </div>
-    <div class="printable" id="m-planilla">
-      <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:12px">Planilla de partida</h3>
-      <table class="psheet" style="margin-bottom:12px">
-        <tr class="meta"><td data-en="White: _______________">Blancas: _______________</td><td data-en="Black: _______________">Negras: _______________</td></tr>
-        <tr class="meta"><td data-en="Tournament: _______________">Torneo: _______________</td><td data-en="Date: ______  Table: ____">Fecha: ______  Mesa: ____</td></tr>
-      </table>
-      <table class="psheet" id="planilla"></table>
-      <p style="margin-top:10px;font-size:13px;font-family:var(--mono)" data-en="Result: 1–0 &nbsp; ½–½ &nbsp; 0–1 &nbsp;&nbsp;&nbsp; White signature: ________ &nbsp; Black signature: ________">Resultado: 1–0 &nbsp; ½–½ &nbsp; 0–1 &nbsp;&nbsp;&nbsp; Firma blancas: ________ &nbsp; Firma negras: ________</p>
-    </div>
-  </div>
+  </section>
 
-  <!-- ACTIVIDAD NIÑOS -->
-  <div class="sheet-card">
-    <div class="head no-print">
-      <div><h2 style="font-size:26px">Hoja de actividad (niños pequeños)</h2><p class="note">Escribe el nombre de cada pieza. Colorea y aprende.</p></div>
-      <button class="btn" onclick="printOnly('actividad')">Imprimir actividad</button>
-    </div>
-    <div class="printable" id="m-actividad">
-      <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:6px">¿Cómo se llama cada pieza?</h3>
-      <p style="text-align:center;font-size:12px;margin-bottom:14px" data-en="Name: ________________________  Grade: ______">Nombre: ________________________  Grado: ______</p>
-      <div id="activity"></div>
-      <p style="margin-top:14px;font-size:12px">Pinta las piezas de tu color favorito. ¡Buen trabajo!</p>
-    </div>
-  </div>
-
-  <!-- FICHA DEL DOCENTE -->
-  <div class="sheet-card">
-    <div class="head no-print">
-      <div><h2 style="font-size:26px">Ficha del docente</h2><p class="note">Rúbrica de evaluación y lista de cotejo para observar en clase, sin exámenes escritos.</p></div>
-      <button class="btn" onclick="printOnly('docente')">Imprimir ficha</button>
-    </div>
-    <div class="printable" id="m-docente">
-      <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:6px">Evaluación de ajedrez · sin examen escrito</h3>
-      <p style="text-align:center;font-size:12px;margin-bottom:14px" data-en="Group: __________  Teacher: __________  Date: ______">Grupo: __________  Docente: __________  Fecha: ______</p>
-      <h4 style="font-family:var(--disp);margin:6px 0">Rúbrica (marca el nivel de cada estudiante)</h4>
-      <table class="psheet" style="margin-bottom:14px">
-        <tr><th style="width:34%">Estudiante</th><th>Inicial</th><th>En proceso</th><th>Logrado</th></tr>
-        <tr><td></td><td>☐</td><td>☐</td><td>☐</td></tr>
-        <tr><td></td><td>☐</td><td>☐</td><td>☐</td></tr>
-        <tr><td></td><td>☐</td><td>☐</td><td>☐</td></tr>
-        <tr><td></td><td>☐</td><td>☐</td><td>☐</td></tr>
-        <tr><td></td><td>☐</td><td>☐</td><td>☐</td></tr>
-        <tr><td></td><td>☐</td><td>☐</td><td>☐</td></tr>
-      </table>
-      <p style="font-size:11px;margin-bottom:14px"><b>Inicial:</b> reconoce las piezas y mueve al menos tres. &nbsp; <b>En proceso:</b> mueve todo bien pero olvida reglas especiales o el jaque. &nbsp; <b>Logrado:</b> juega una partida completa sin jugadas ilegales y reconoce el jaque mate.</p>
-      <h4 style="font-family:var(--disp);margin:6px 0">Lista de cotejo de actitud</h4>
-      <table class="psheet">
-        <tr><th>Observo que el estudiante…</th><th style="width:14%">Sí</th><th style="width:14%">Aún no</th></tr>
-        <tr><td>Da la mano al empezar y al terminar</td><td>☐</td><td>☐</td></tr>
-        <tr><td>Juega en silencio y respeta el turno</td><td>☐</td><td>☐</td></tr>
-        <tr><td>Acepta perder sin desarmar el tablero</td><td>☐</td><td>☐</td></tr>
-        <tr><td>Ayuda a un compañero que va empezando</td><td>☐</td><td>☐</td></tr>
-        <tr><td>Piensa antes de tocar la pieza</td><td>☐</td><td>☐</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <!-- HOJA DE MINI-JUEGOS -->
-  <div class="sheet-card">
-    <div class="head no-print">
-      <div><h2 style="font-size:26px">Hoja de mini-juegos</h2><p class="note">Seis juegos cortos para la clase, listos para pegar en la pared.</p></div>
-      <button class="btn" onclick="printOnly('juegos')">Imprimir mini-juegos</button>
-    </div>
-    <div class="printable" id="m-juegos">
-      <h3 style="text-align:center;font-family:var(--disp);font-size:22px;margin-bottom:12px">Mini-juegos de ajedrez para el aula</h3>
-      <table class="psheet">
-        <tr><th style="width:32%">Juego</th><th>Cómo se juega y qué enseña</th></tr>
-        <tr><td>Carrera de peones</td><td>Solo los 8 peones por bando. Gana quien cruce primero o deje al rival sin jugadas. Enseña avance, captura y bloqueo.</td></tr>
-        <tr><td>Duelo de torres</td><td>Una torre por bando en esquinas opuestas. Gana quien capture primero. Enseña el movimiento recto y anticipar el peligro.</td></tr>
-        <tr><td>El caballo glotón</td><td>Un caballo contra varios peones quietos. ¿Cuántos captura sin pisar casilla defendida? Enseña la L y a planificar.</td></tr>
-        <tr><td>Alfiles contra peones</td><td>Dos alfiles contra cuatro peones. Los peones ganan si uno corona. Enseña diagonales largas y control de casillas.</td></tr>
-        <tr><td>Mate de la escalera</td><td>Dos torres contra un rey solo. Empújalo al borde escalón por escalón. Enseña el primer mate que se domina.</td></tr>
-        <tr><td>Rey y dama contra rey</td><td>Dar mate sin ahogar (si ahogas, pierdes). Enseña el mate básico y a cuidar el ahogado.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <!-- DIPLOMA -->
-  <div class="sheet-card">
-    <div class="head no-print">
-      <div><h2 style="font-size:26px">Diploma de participación</h2><p class="note">Un recuerdo para cerrar el torneo interno. No es un título oficial.</p></div>
-      <button class="btn" onclick="printOnly('diploma')">Imprimir diploma</button>
-    </div>
-    <div class="printable" id="m-diploma">
-      <div class="diploma">
-        <div class="seal" id="diplomaSeal"></div>
-        <p class="sub">Ajedrez en el Aula · Torneo interno</p>
-        <h3>Diploma de participación</h3>
-        <p style="margin:18px 0 4px;font-size:14px">Se entrega a:</p>
-        <div class="who"></div>
-        <p style="font-size:14px">por jugar con esfuerzo, respetar el turno y dar la mano al terminar.</p>
-        <p style="margin-top:24px;font-size:12px" data-en="Date: ____________   ·   Teacher's signature: ____________________">Fecha: ____________   ·   Firma del docente: ____________________</p>
-        <p style="margin-top:12px;font-size:10px;color:#9a8c77">Recuerdo educativo, sin carácter oficial ni acreditación.</p>
+  <section class="grupo" id="docentes">
+    <div class="no-print"><h2 data-en="For the teacher">Para el docente</h2><p class="lead" data-en="Assess, keep records and close the term.">Evaluar, registrar y cerrar el trimestre.</p></div>
+    <div class="mat">
+      <article class="sheet-card" id="respuestas">
+        <div class="hojas" data-hojas="respuestas"></div>
+        <div class="head no-print"><h3 data-en="Answer key">Respuestas</h3><p data-en="Solutions for the practice sheets.">Soluciones de las hojas de práctica.</p><p class="dato" data-en="1 sheet">1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="respuestas"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="respuestas" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="docente">
+        <div class="hojas" data-hojas="docente"></div>
+        <div class="head no-print"><h3 data-en="Rubric and five-minute test">Rúbrica y prueba de cinco minutos</h3><p data-en="Five criteria, three levels and a table for twelve students. No written exam.">Cinco criterios, tres niveles y una tabla para doce estudiantes. Sin examen escrito.</p><p class="dato" data-en="1 sheet">1 hoja</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="docente"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="docente" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card varias" id="registro">
+        <div class="hojas" data-hojas="registro">
+    <div class="marco"><div class="printable" id="m-registro">
+      <h3>Asistencia y avances</h3>
+      <div class="reg-datos">
+        <span class="w" data-en="School:">Escuela:</span><span class="w" data-en="Teacher:">Docente:</span>
+        <span data-en="Group:">Grupo:</span><span data-en="Term:">Trimestre:</span><span data-en="Day and time:">Día y hora:</span>
       </div>
+      <div class="reg-rueda"><table class="reg reg-lista" id="regLista"></table></div>
+      <p class="reg-clave" data-en="&lt;b&gt;At roll call&lt;/b&gt;, write &lt;b&gt;X&lt;/b&gt; if absent or &lt;b&gt;T&lt;/b&gt; if late. &lt;b&gt;At the end&lt;/b&gt;, give everyone who came one letter: &lt;b&gt;I&lt;/b&gt; initial (needs help), &lt;b&gt;P&lt;/b&gt; in progress (almost there) or &lt;b&gt;A&lt;/b&gt; achieved (does it alone). The other side says what to look for in each lesson. The letters are a guide, not a grade.">
+        <b>Al pasar lista</b>, escribe <b>X</b> si faltó o <b>T</b> si llegó tarde. <b>Al terminar</b>, pon una letra a quienes vinieron: <b>I</b> inicial (necesita ayuda), <b>E</b> en proceso (casi le sale) o <b>L</b> logrado (lo hace sin ayuda). Al reverso dice qué observar en cada clase. Las letras orientan; no son una nota.</p>
+      <p class="reg-clave" data-en="This sheet holds students' names: keep it in a safe place. The website does not ask for or store them.">Esta hoja lleva nombres de estudiantes: guárdala en un lugar seguro. El sitio no los pide ni los guarda.</p>
+    </div></div>
+    <div class="marco"><div class="printable" id="m-registro2">
+      <h3>Avance del plan de 12 clases</h3>
+      <div class="reg-rueda"><table class="reg reg-plan" id="regPlan"></table></div>
+      <p class="reg-clave" data-en="If a week is missed, pick up at the lesson you were on. If fewer than half the group reached “achieved”, repeat the game before moving on.">Si una semana no hay clase, sigue en la que te quedaste. Si menos de la mitad del grupo llegó a «logrado», repite el juego antes de avanzar.</p>
+    </div></div>
+        </div>
+        <div class="head no-print"><h3 data-en="Class register">Registro de clase</h3><p data-en="Attendance and progress for the 12 lessons, for 25 students. Print it double-sided.">Asistencia y avances de las 12 clases, para 25 estudiantes. Imprímelo por ambos lados.</p><p class="dato" data-en="2 sides">2 caras</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="registro"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="registro" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
+      <article class="sheet-card" id="diploma">
+        <div class="hojas tumbada" data-hojas="diploma"></div>
+        <div class="head no-print"><h3 data-en="Participation diploma">Diploma de participación</h3><p data-en="For everyone, when the tournament ends. A keepsake, not an official title.">Para todos, al cerrar el torneo. Es un recuerdo, no un título oficial.</p><p class="dato" data-en="1 landscape sheet">1 hoja horizontal</p>
+          <div class="bot"><button class="btn sm" type="button" data-imprimir="diploma"><i class="i i-printer" aria-hidden="true"></i><span data-en="Print">Imprimir</span></button><button class="btn ghost sm" type="button" data-ver="diploma" aria-expanded="false"><span data-en="View">Ver</span></button></div></div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <div class="disclaimer" style="margin-top:10px">
+  <div class="disclaimer" style="margin-top:44px" data-en="&lt;strong&gt;For teaching and learning only.&lt;/strong&gt; Open and free educational material. It grants no certificates or accreditation. Published with GitHub Pages.">
     <strong>Solo para enseñar y aprender.</strong> Material educativo abierto y gratuito. No otorga certificados ni acreditación. Publicado con GitHub Pages.
   </div>
 </div>
@@ -268,149 +309,233 @@
 <script>
 window.PAGE_I18N={
   __title:'Printables · Chess in the Classroom',
-  'Imprimibles · para el aula sin presupuesto':'Printables · for the classroom on no budget',
-  'Materiales para imprimir':'Materials to print',
-  'Todo lo que necesitas en papel: un tablero, fichas para recortar (que sirven de cartas para reconocer las piezas), una planilla en blanco y hojas de actividad para los más pequeños. Usa el botón Imprimir de cada material. Consejo: plastifícalos con cinta y duran todo el año.':
-    'Everything you need on paper: a board, cut-out pieces (that double as cards to recognize the pieces), a blank scoresheet and activity sheets for the youngest. Use each material\'s <strong>Print</strong> button. Tip: laminate them with tape and they last all year.',
-  'Tablero de ajedrez':'Chess board','8 × 8 con coordenadas. Recórtalo y pégalo en cartulina.':'8 × 8 with coordinates. Cut it out and glue it on cardstock.',
-  'Imprimir tablero':'Print board','Tablero de ajedrez · Ajedrez en el Aula':'Chess board · Chess in the Classroom',
-  'Recuerda: la casilla clara siempre queda a tu derecha.':'Remember: the light square always goes on your right.',
-  'Fichas para recortar (cartas)':'Cut-out pieces (cards)','Sirven como piezas de repuesto y como cartas para el juego de «reconocer la ficha».':'They serve as spare pieces and as cards for the «recognize the piece» game.',
-  'Imprimir fichas':'Print pieces','Fichas de ajedrez para recortar':'Chess pieces to cut out',
-  'Recorta por la línea punteada. Juego de cartas: reparte, y cada quien dice el nombre y cómo se mueve la pieza que le tocó.':'Cut along the dotted line. Card game: deal them out, and each person says the name and how their piece moves.',
-  'Planilla en blanco':'Blank scoresheet','Para anotar la partida jugada por jugada. Practica la notación en papel.':'To record the game move by move. Practice notation on paper.',
-  'Imprimir planilla':'Print scoresheet','Planilla de partida':'Game scoresheet',
-  'Blancas':'White','Negras':'Black',
-  'Resultado: 1–0 ½–½ 0–1 Firma blancas: ________ Firma negras: ________':'Result: 1–0 ½–½ 0–1     White signature: ________  Black signature: ________',
-  'Hoja de actividad (niños pequeños)':'Activity sheet (young children)','Escribe el nombre de cada pieza. Colorea y aprende.':'Write the name of each piece. Color and learn.',
-  'Imprimir actividad':'Print activity','¿Cómo se llama cada pieza?':'What is each piece called?',
-  'Pinta las piezas de tu color favorito. ¡Buen trabajo!':'Color the pieces in your favorite color. Good job!',
-  'Ficha del docente':'Teacher sheet','Rúbrica de evaluación y lista de cotejo para observar en clase, sin exámenes escritos.':'Assessment rubric and checklist to observe in class, with no written exams.',
-  'Imprimir ficha':'Print sheet','Evaluación de ajedrez · sin examen escrito':'Chess assessment · no written exam',
-  'Rúbrica (marca el nivel de cada estudiante)':'Rubric (mark each student\'s level)',
-  'Estudiante':'Student','Inicial':'Initial','En proceso':'In progress','Logrado':'Achieved',
-  'Inicial: reconoce las piezas y mueve al menos tres. En proceso: mueve todo bien pero olvida reglas especiales o el jaque. Logrado: juega una partida completa sin jugadas ilegales y reconoce el jaque mate.':
-    '<b>Initial:</b> recognizes the pieces and moves at least three. &nbsp; <b>In progress:</b> moves everything well but forgets special rules or check. &nbsp; <b>Achieved:</b> plays a full game with no illegal moves and recognizes checkmate.',
-  'Lista de cotejo de actitud':'Attitude checklist','Observo que el estudiante…':'I observe that the student…','Sí':'Yes','Aún no':'Not yet',
-  'Da la mano al empezar y al terminar':'Shakes hands at the start and end','Juega en silencio y respeta el turno':'Plays quietly and respects turns',
-  'Acepta perder sin desarmar el tablero':'Accepts losing without knocking over the board','Ayuda a un compañero que va empezando':'Helps a classmate who is starting out',
-  'Piensa antes de tocar la pieza':'Thinks before touching the piece',
-  'Hoja de mini-juegos':'Mini-games sheet','Seis juegos cortos para la clase, listos para pegar en la pared.':'Six short games for class, ready to stick on the wall.',
-  'Imprimir mini-juegos':'Print mini-games','Mini-juegos de ajedrez para el aula':'Chess mini-games for the classroom',
-  'Juego':'Game','Cómo se juega y qué enseña':'How to play and what it teaches',
-  'Carrera de peones':'Pawn race','Solo los 8 peones por bando. Gana quien cruce primero o deje al rival sin jugadas. Enseña avance, captura y bloqueo.':'Only the 8 pawns per side. Whoever crosses first or leaves the opponent with no moves wins. Teaches advancing, capturing and blocking.',
-  'Duelo de torres':'Rook duel','Una torre por bando en esquinas opuestas. Gana quien capture primero. Enseña el movimiento recto y anticipar el peligro.':'One rook per side in opposite corners. Whoever captures first wins. Teaches straight movement and anticipating danger.',
-  'El caballo glotón':'The greedy knight','Un caballo contra varios peones quietos. ¿Cuántos captura sin pisar casilla defendida? Enseña la L y a planificar.':'One knight against several still pawns. How many can it capture without stepping on a defended square? Teaches the L and planning.',
-  'Alfiles contra peones':'Bishops vs pawns','Dos alfiles contra cuatro peones. Los peones ganan si uno corona. Enseña diagonales largas y control de casillas.':'Two bishops against four pawns. The pawns win if one promotes. Teaches long diagonals and square control.',
-  'Mate de la escalera':'Ladder mate','Dos torres contra un rey solo. Empújalo al borde escalón por escalón. Enseña el primer mate que se domina.':'Two rooks against a lone king. Push it to the edge step by step. Teaches the first mate you master.',
-  'Rey y dama contra rey':'King and queen vs king','Dar mate sin ahogar (si ahogas, pierdes). Enseña el mate básico y a cuidar el ahogado.':'Give mate without stalemate (if you stalemate, you draw). Teaches the basic mate and to watch for stalemate.',
-  'Diploma de participación':'Participation diploma','Un recuerdo para cerrar el torneo interno. No es un título oficial.':'A keepsake to close the internal tournament. It is not an official title.',
-  'Imprimir diploma':'Print diploma','Diploma de participación':'Participation diploma','Ajedrez en el Aula · Torneo interno':'Chess in the Classroom · Internal tournament',
-  'Se entrega a:':'Awarded to:','por jugar con esfuerzo, respetar el turno y dar la mano al terminar.':'for playing with effort, respecting turns and shaking hands at the end.',
-  'Recuerdo educativo, sin carácter oficial ni acreditación.':'Educational keepsake, with no official standing or accreditation.',
-  'Solo para enseñar y aprender. Material educativo abierto y gratuito. No otorga certificados ni acreditación. Publicado con GitHub Pages.':
-    '<strong>For teaching and learning only.</strong> Open and free educational material. It grants no certificates or accreditation. Published with GitHub Pages.',
-  // fichas (JS)
-  'Rey':'King','Dama':'Queen','Torre':'Rook','Alfil':'Bishop','Caballo':'Knight','Peón':'Pawn','Vale:':'Value:',
-  // membretes (kicker de cada hoja)
-  'Material para recortar':'Material to cut out','Fichas · juego de cartas':'Pieces · card game',
-  'Para anotar la partida':'To record the game','Para los más pequeños':'For the youngest',
-  'Evaluación sin examen':'Assessment, no exam','Seis juegos de clase':'Six class games',
-  'Material educativo libre · no otorga acreditación':'Free educational material · grants no accreditation',
-  // cómo se mueve cada pieza (tarjetas)
-  'Una casilla en cualquier dirección':'One square in any direction',
-  'Recto y en diagonal, sin límite':'Straight and diagonal, no limit',
-  'En línea recta (filas y columnas)':'In a straight line (ranks and files)',
-  'Solo en diagonal':'Diagonally only',
-  'En forma de L; salta piezas':'In an L shape; jumps over pieces',
-  'Avanza una; captura en diagonal':'Moves one; captures diagonally'
+  // registro de clase
+  'Registro de clase':'Class register',
+  'Asistencia y avances del plan de 12 clases, para 25 estudiantes. Son dos páginas tamaño carta: imprímelas por ambos lados y usas una sola hoja.':'Attendance and progress for the 12-lesson plan, for 25 students. It is two letter-size pages: print on both sides and you use a single sheet.',
+  'Imprimir registro':'Print register',
+  'Asistencia y avances':'Attendance and progress',
+  'Avance del plan de 12 clases':'Progress through the 12-lesson plan',
+  'Registro de clase · reverso':'Class register · back',
+  'Grado':'Grade',
+  'Clases a las que vino':'Lessons attended',
+  'Nivel al final':'Final level',
+  'Fecha':'Date',
+  'Clase':'Lesson',
+  'Tema y práctica':'Topic and practice',
+  'Logrado si el estudiante…':'Achieved if the student…',
+  'Notas y quién necesita repaso':'Notes and who needs review',
+  'Estudiante':'Student',
+  'Ajedrez en el Aula · material educativo libre · alojado en GitHub':'Chess in the Classroom · free educational material · hosted on <a href="https://github.com/elmerantonio/ajedrez-aula">GitHub</a>'
 };
 </script>
+<script src="assets/ensenar.js"></script>
 <script src="assets/app.js"></script>
 <script>
 'use strict';
-var T=(window.AA&&AA.t)?AA.t:function(s){return s;};
-/* logo reutilizable: membrete (sólido) y sello del diploma (con aro) */
-function knightSVG(ring){
-  var mk=(window.AA&&AA.logoMark)?AA.logoMark('#1c1512','#fffdf6'):'';
+var T=AA.t, L=ENSENAR.L, dia=ENSENAR.diagrama;
+function $(id){ return document.getElementById(id); }
+function muchas(n,f){ var h=''; for(var i=0;i<n;i++) h+=f(i); return h; }
+
+/* logo: membrete y sello del diploma */
+function logo(aro){
+  var mk=AA.logoMark('#111','#fff');
   return '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">'+
-    (ring ? '<circle cx="32" cy="32" r="30.5" fill="#fffdf6" stroke="#1c1512" stroke-width="1.6"/><circle cx="32" cy="32" r="27.5" fill="none" stroke="#c9bfa9" stroke-width="1"/><g transform="translate(10.2 9.4) scale(.68)">'+mk+'</g>' : mk)+'</svg>';
+    (aro?'<circle cx="32" cy="32" r="30.5" fill="#fff" stroke="#111" stroke-width="1.6"/><g transform="translate(10.2 9.4) scale(.68)">'+mk+'</g>':mk)+'</svg>';
 }
-function printOnly(name){
-  document.body.className='only only-'+name;
-  window.print();
-  setTimeout(function(){document.body.className='';},300);
+function cabeza(kick,titulo){
+  return '<div class="doc-hd"><span class="mk">'+logo()+'</span><div class="ttls"><p class="kick">'+kick+'</p><h3>'+titulo+'</h3></div><span class="brandline">'+L(['Ajedrez en el Aula','Chess in the Classroom'])+'</span></div>';
 }
+function pie(){ return '<div class="doc-ft"><span>'+L(['Material educativo libre · no otorga acreditación','Free educational material · grants no accreditation'])+'</span><span>CC BY-NC-SA 4.0</span></div>'; }
+/* agrega una hoja carta a un material */
+function hoja(id,kick,titulo,cuerpo){
+  document.querySelector('[data-hojas='+id+']').insertAdjacentHTML('beforeend',
+    '<div class="marco"><div class="printable">'+cabeza(L(kick),L(titulo))+'<div class="doc-bd">'+cuerpo+'</div>'+pie()+'</div></div>');
+}
+var NOMBRE='<div class="nom"><span>'+L(['Nombre:','Name:'])+'</span><span>'+L(['Grado:','Grade:'])+'</span></div>';
 
-/* ---- membrete (cabecera + pie) en cada hoja, sin repetir el HTML ---- */
-var KICK={ 'm-tablero':'Material para recortar', 'm-cartas':'Fichas · juego de cartas',
-  'm-planilla':'Para anotar la partida', 'm-actividad':'Para los más pequeños',
-  'm-docente':'Evaluación sin examen', 'm-juegos':'Seis juegos de clase' };
-Object.keys(KICK).forEach(function(id){
-  var doc=document.getElementById(id); if(!doc) return;
-  var h3=doc.querySelector('h3'), title=h3?h3.innerHTML:'';
-  if(h3 && h3.parentNode) h3.parentNode.removeChild(h3);
-  var bd=document.createElement('div'); bd.className='doc-bd';
-  while(doc.firstChild) bd.appendChild(doc.firstChild);
-  var hd=document.createElement('div'); hd.className='doc-hd';
-  hd.innerHTML='<span class="mk">'+knightSVG(false)+'</span>'+
-    '<div class="ttls"><p class="kick">'+T(KICK[id])+'</p><h3>'+title+'</h3></div>'+
-    '<span class="brandline">Ajedrez en el Aula<br>ajedrez-aula</span>';
-  var ft=document.createElement('div'); ft.className='doc-ft';
-  ft.innerHTML='<span>'+T('Material educativo libre · no otorga acreditación')+'</span><span>ajedrez-aula · GitHub Pages</span>';
-  doc.appendChild(hd); doc.appendChild(bd); doc.appendChild(ft);
+/* pieza suelta: blanca = contorno, negra = llena */
+var GL={k:['\u2654','\u265a'],q:['\u2655','\u265b'],r:['\u2656','\u265c'],b:['\u2657','\u265d'],n:['\u2658','\u265e'],p:['\u2659','\u265f']};
+function glifo(c,px){ var t=c.toLowerCase(); return '<span class="glifo" style="font-size:'+px+'px">'+GL[t][c===t?1:0]+'</span>'; }
+var PIEZAS=[
+  ['k',['Rey','King'],['No tiene precio','Priceless'],['Una casilla en cualquier dirección.','One square in any direction.'],'c3 c4 c5 d3 d5 e3 e4 e5'],
+  ['q',['Dama','Queen'],['Vale 9','Worth 9'],['Recto o en diagonal, todo lo que quiera.','Straight or diagonal, as far as she likes.'],'a4 b4 c4 e4 f4 g4 h4 d1 d2 d3 d5 d6 d7 d8 a1 b2 c3 e5 f6 g7 h8 a7 b6 c5 e3 f2 g1'],
+  ['r',['Torre','Rook'],['Vale 5','Worth 5'],['Recto, todo lo que quiera.','Straight, as far as it likes.'],'a4 b4 c4 e4 f4 g4 h4 d1 d2 d3 d5 d6 d7 d8'],
+  ['b',['Alfil','Bishop'],['Vale 3','Worth 3'],['En diagonal, todo lo que quiera.','Diagonally, as far as it likes.'],'a1 b2 c3 e5 f6 g7 h8 a7 b6 c5 e3 f2 g1'],
+  ['n',['Caballo','Knight'],['Vale 3','Worth 3'],['En L. Es el único que salta.','In an L. The only one that jumps.'],'b5 c6 e6 f5 f3 e2 c2 b3'],
+  ['p',['Peón','Pawn'],['Vale 1','Worth 1'],['Avanza recto: una casilla, o dos la primera vez. Captura en diagonal.','Moves straight: one square, or two the first time. Captures diagonally.'],'']];
+
+/* ---------- PARA JUGAR ---------- */
+hoja('tablero',['Material para recortar','Material to cut out'],['Tablero de ajedrez','Chess board'],
+  '<div style="width:199mm;margin:4px 0 0 -3.5mm">'+dia('8/8/8/8/8/8/8/8',{linea:1})+'</div>'+
+  '<p style="text-align:center;margin-top:4px">'+L(['La casilla clara siempre queda a tu derecha.','The light square always goes on your right.'])+'</p>');
+
+/* tablero grande: cuatro hojas de 4 × 4 casillas de 45 mm */
+[['a',8],['e',8],['a',4],['e',4]].forEach(function(q,i){
+  var c0=q[0]==='a'?0:4, r0=8-q[1], x0=c0?0:6, h='';
+  for(var r=0;r<4;r++) for(var c=0;c<4;c++) h+='<rect x="'+(x0+c*45)+'" y="'+r*45+'" width="45" height="45" fill="'+((r+r0+c+c0)%2?'#d9d9d9':'#fff')+'" stroke="#777" stroke-width=".25"/>';
+  for(var k=0;k<4;k++){
+    if(!c0) h+='<text x="2.6" y="'+(k*45+24)+'" text-anchor="middle" font-size="5">'+(8-r0-k)+'</text>';
+    if(r0) h+='<text x="'+(x0+k*45+22.5)+'" y="186" text-anchor="middle" font-size="5">'+'abcdefgh'[c0+k]+'</text>';
+  }
+  var lugar=[['arriba a la izquierda','top left'],['arriba a la derecha','top right'],['abajo a la izquierda','bottom left'],['abajo a la derecha','bottom right']][i];
+  hoja('tablerog',['Hoja '+(i+1)+' de 4 · '+lugar[0],'Sheet '+(i+1)+' of 4 · '+lugar[1]],['Tablero grande','Large board'],
+    '<svg viewBox="0 0 186 188" style="display:block;width:186mm;height:188mm;margin:6px auto 0;font-weight:600" role="img" aria-label="'+L(lugar)+'">'+h+'</svg>'+
+    '<p style="margin-top:8px">'+L(['Recorta por el borde de las casillas, sin cortar los números ni las letras. Une las cuatro partes sobre un cartón y cúbrelo con cinta transparente.','Cut along the edge of the squares, keeping the numbers and letters. Join the four parts on cardboard and cover it with clear tape.'])+'</p>');
 });
-/* sello del diploma */
-var ds=document.getElementById('diplomaSeal'); if(ds) ds.innerHTML=knightSVG(true);
 
-/* ---- tablero con coordenadas en el borde ---- */
-var pb=document.getElementById('pboard');
-for(var r=0;r<8;r++)for(var c=0;c<8;c++){
-  var d=document.createElement('div'); d.className='sq'+((r+c)%2===1?' d':'');
-  if(c===0){ var rk=document.createElement('span'); rk.className='co r'; rk.textContent=(8-r); d.appendChild(rk); }
-  if(r===7){ var fl=document.createElement('span'); fl.className='co f'; fl.textContent='abcdefgh'[c]; d.appendChild(fl); }
-  pb.appendChild(d);
-}
+/* piezas: 32 + una dama extra por bando */
+var JUEGO='KQQRRBBNNPPPPPPPP'.split(''), TODAS=JUEGO.concat(JUEGO.map(function(c){return c.toLowerCase();}));
+function fichas(cl,px){ return '<div class="fichas '+cl+'">'+TODAS.map(function(c){ return '<div class="ficha'+(c===c.toLowerCase()?' n':'')+'">'+glifo(c,px)+'</div>'; }).join('')+'</div>'; }
+hoja('piezas',['Material para recortar','Material to cut out'],['Piezas de ajedrez','Chess pieces'],
+  '<p style="margin-bottom:5px">'+L(['<b>Medianas</b>, para pegar en tapitas y usar en el tablero grande. Usa tapitas de dos colores.','<b>Medium</b>, to glue on bottle caps and use on the large board. Use caps in two colors.'])+'</p>'+fichas('g',66)+
+  '<p style="margin:9px 0 5px">'+L(['<b>Pequeñas</b>, para el tablero de la mesa. Pégalas en cartón antes de recortar.','<b>Small</b>, for the table board. Glue them on cardboard before cutting.'])+'</p>'+fichas('c',50));
 
-/* ---- fichas / cartas: glifo + nombre + valor + cómo se mueve ---- */
-var PIECES=[
- ['♔','♚','Rey','—','Una casilla en cualquier dirección'],
- ['♕','♛','Dama','9','Recto y en diagonal, sin límite'],
- ['♖','♜','Torre','5','En línea recta (filas y columnas)'],
- ['♗','♝','Alfil','3','Solo en diagonal'],
- ['♘','♞','Caballo','3','En forma de L; salta piezas'],
- ['♙','♟','Peón','1','Avanza una; captura en diagonal']
-];
-var pc=document.getElementById('pcards');
-[['w',0],['b',1]].forEach(function(side){
-  PIECES.forEach(function(p){
-    var card=document.createElement('div'); card.className='pcard';
-    card.innerHTML='<div class="g '+(side[0]==='w'?'w':'')+'">'+p[side[1]]+'</div>'+
-      '<div class="n">'+T(p[2])+'</div>'+
-      '<div class="v">'+T('Vale:')+' '+p[3]+'</div>'+
-      '<div class="mv">'+T(p[4])+'</div>';
-    pc.appendChild(card);
+hoja('cartas',['Juego de cartas','Card game'],['Cartas de las piezas','Piece cards'],
+  '<p style="margin-bottom:8px">'+L(['<b>Parejas:</b> boca abajo, busca la blanca y la negra iguales. <b>Adivina:</b> uno describe el movimiento y los demás dicen la pieza.','<b>Pairs:</b> face down, find the matching white and black. <b>Guess:</b> one describes the move and the others name the piece.'])+'</p><div class="cartas">'+
+  ['w','b'].map(function(b){ return PIEZAS.map(function(p){
+    var c=b==='w'?p[0].toUpperCase():p[0], peon=p[0]==='p';
+    var fen=peon?(b==='w'?'8/8/8/8/8/3p1p2/4P3/8':'8/4p3/3P1P2/8/8/8/8/8'):'8/8/8/8/3'+c+'4/8/8/8';
+    var m=peon?(b==='w'?'e3 e4 d3 f3':'e6 e5 d6 f6'):p[4];
+    return '<div class="carta"><div>'+glifo(c,56)+'<b>'+L(p[1])+'</b><small>'+L(p[2])+'</small></div>'+dia(fen,{marca:m,coord:false})+'<p class="mv">'+L(p[3])+'</p></div>';
+  }).join(''); }).join('')+'</div>');
+
+hoja('juegos',['Para la pared del salón','For the classroom wall'],['Seis mini-juegos','Six mini-games'],
+  '<div class="seis" style="grid-template-columns:1fr;gap:9px">'+ENSENAR.juegos.map(function(j,i){
+    return '<div class="mj">'+dia(j.fen,{coord:false})+'<div><h4>'+(i+1)+'. '+L(j.n)+'</h4><p>'+L(j.c)+'</p><p><b>'+L(['Quién gana.','Who wins.'])+'</b> '+L(j.g)+'</p><p><b>'+L(['Qué enseña.','What it teaches.'])+'</b> '+L(j.e)+'</p></div></div>';
+  }).join('')+'</div>');
+
+/* ---------- PARA PRACTICAR ---------- */
+var IZQ='RNPKBQ'.split(''), DER='bqnprk'.split('');
+hoja('parejas',['CEFACEI a 1.°','Pre-K to 1st'],['Une y colorea','Match and color'],NOMBRE+
+  '<p>'+L(['Une con una línea las piezas que son iguales.','Draw a line between the pieces that are the same.'])+'</p><div class="unir">'+
+  IZQ.map(function(c,i){ return '<div>'+glifo(c,68)+'<i></i></div><div></div><div><i></i>'+glifo(DER[i],68)+'</div>'; }).join('')+'</div>'+
+  '<p style="margin-top:10px">'+L(['Colorea el caballo como más te guste.','Color the knight any way you like.'])+'</p><div style="display:grid;place-items:center">'+glifo('N',300)+'</div>');
+
+hoja('nombres',['1.° a 3.°','1st to 3rd'],['¿Cómo se llama cada pieza?','What is each piece called?'],NOMBRE+
+  '<p>'+L(['Busca el nombre en el recuadro y escríbelo en la línea. Después, dibuja la pieza.','Find the name in the box and write it on the line. Then draw the piece.'])+'</p>'+
+  '<div class="banco">'+[2,5,0,4,1,3].map(function(i){return '<span>'+L(PIEZAS[i][1]).toLowerCase()+'</span>';}).join('')+'</div>'+
+  PIEZAS.map(function(p){ return '<div class="act-row">'+glifo(p[0].toUpperCase(),84)+'<div class="renglon"></div><div style="border:1.5px solid #111;height:92px"></div></div>'; }).join(''));
+
+hoja('destinos',['2.° a 4.°','2nd to 4th'],['¿A dónde puede ir?','Where can it go?'],NOMBRE+
+  '<p style="margin-bottom:12px">'+L(['Haz un punto en cada casilla a la que puede ir la pieza que se nombra. Si puede capturar, encierra la pieza en un círculo. Recuerda: las blancas no capturan blancas.','Put a dot on every square the named piece can go to. If it can capture, circle that piece. Remember: white does not capture white.'])+'</p><div class="dos">'+
+  ENSENAR.destinos.map(function(d,i){ return '<div>'+dia(d.fen)+'<p><b>'+(i+1)+'.</b> '+L(['Mueve ','Move '])+L(d.p)+' ('+d.de+'). '+L(['Casillas: ','Squares: '])+'______</p></div>'; }).join('')+'</div>');
+
+/* la lista va por columnas para que lean letra y número */
+function porColumna(){ return 'abcdefgh'.split('').map(function(c){ return '<b>'+c+'</b>: '+ENSENAR.secreto.split(' ').filter(function(s){return s[0]===c;}).map(function(s){return s[1];}).sort().join(', '); }); }
+hoja('secreto',['3.° a 6.°','3rd to 6th'],['Dibujo secreto','Secret drawing'],NOMBRE+
+  '<h4 style="margin-top:0">'+L(['1. Pinta y descubre','1. Color and discover'])+'</h4><div style="display:grid;grid-template-columns:330px 1fr;gap:26px"><div>'+dia('8/8/8/8/8/8/8/8',{linea:1,blanco:1})+'</div><div><p>'+
+  L(['Pinta estas casillas. La letra es la columna y los números son las filas. Por ejemplo, «c: 1, 2» quiere decir c1 y c2.','Color these squares. The letter is the file and the numbers are the ranks. For example, “c: 1, 2” means c1 and c2.'])+'</p><p style="line-height:1.75;margin-top:6px;font-size:17px">'+porColumna().join('<br>')+'</p><p style="margin-top:6px">'+L(['La figura es: ','The figure is: '])+'______________</p></div></div>'+
+  '<h4 style="margin-top:22px">'+L(['2. ¿Dónde está cada pieza?','2. Where is each piece?'])+'</h4><div style="display:grid;grid-template-columns:330px 1fr;gap:26px"><div>'+dia(ENSENAR.ubica.fen)+'</div><div><p>'+
+  L(['Escribe la inicial y la casilla. El peón no lleva inicial. Ejemplo: el rey negro está en Re8.','Write the initial and the square. The pawn has no initial. Example: the black king is on Ke8.'])+'</p>'+
+  [['Dama blanca','White queen'],['Torre blanca','White rook'],['Caballo blanco','White knight'],['Caballo negro','Black knight'],['Alfil negro','Black bishop'],['Peón blanco','White pawn']].map(function(x){return '<p style="display:flex;gap:8px;align-items:flex-end;height:36px">'+L(x)+'<span style="flex:1;border-bottom:1px solid #111"></span></p>';}).join('')+'</div></div>');
+
+hoja('mates',['5.° a 9.°','5th to 9th'],['Mate en una jugada','Mate in one'],NOMBRE+
+  '<p style="margin-bottom:12px">'+L(['Encuentra la jugada que da jaque mate. Antes de escribirla, revisa: ¿el rey puede moverse?, ¿alguien puede tapar?, ¿alguien puede capturar?','Find the move that gives checkmate. Before writing it, check: can the king move, can anyone block, can anyone capture?'])+'</p><div class="dos" style="gap:12px 34px">'+
+  ENSENAR.mates.map(function(m,i){ return '<div>'+dia(m.fen).replace('class="dia"','class="dia" style="width:225px"')+'<p style="text-align:center"><b>'+(i+1)+'.</b> '+(m.fen.split(' ')[1]==='w'?L(['Juegan blancas: ','White to move: ']):L(['Juegan negras: ','Black to move: ']))+'__________</p></div>'; }).join('')+'</div>');
+
+hoja('planilla',['Para anotar la partida','To record the game'],['Planilla de partida','Scoresheet'],
+  '<div class="reg-datos" style="font-size:15px;gap:12px 18px">'+[['w','Blancas:','White:'],['w','Negras:','Black:'],['','Torneo:','Tournament:'],['','Ronda y mesa:','Round and table:'],['','Fecha:','Date:']].map(function(x){return '<span class="'+x[0]+'">'+L([x[1],x[2]])+'</span>';}).join('')+'</div>'+
+  '<table class="psheet"><tr>'+muchas(2,function(){return '<th class="c" style="width:7%">#</th><th>'+L(['Blancas','White'])+'</th><th>'+L(['Negras','Black'])+'</th>';})+'</tr>'+
+  muchas(20,function(i){return '<tr class="r"><td class="c">'+(i+1)+'</td><td></td><td></td><td class="c">'+(i+21)+'</td><td></td><td></td></tr>';})+'</table>'+
+  '<p style="margin-top:14px">'+L(['Encierra el resultado: &nbsp; <b>1 – 0</b> ganan blancas &nbsp; · &nbsp; <b>½ – ½</b> tablas &nbsp; · &nbsp; <b>0 – 1</b> ganan negras','Circle the result: &nbsp; <b>1 – 0</b> White wins &nbsp; · &nbsp; <b>½ – ½</b> draw &nbsp; · &nbsp; <b>0 – 1</b> Black wins'])+'</p>'+
+  '<div class="reg-datos" style="font-size:15px;margin-top:20px"><span class="w">'+L(['Firma de blancas:','White signature:'])+'</span><span class="w">'+L(['Firma de negras:','Black signature:'])+'</span></div>'+
+  '<p style="margin-top:8px;font-size:14px">'+L(['R rey · D dama · T torre · A alfil · C caballo · peón sin inicial · x captura · + jaque · # mate · 0-0 enroque corto · 0-0-0 enroque largo','K king · Q queen · R rook · B bishop · N knight · pawn no initial · x capture · + check · # mate · 0-0 kingside castling · 0-0-0 queenside castling'])+'</p>');
+
+/* ---------- PARA EL DOCENTE ---------- */
+hoja('respuestas',['Solo para el docente','Teacher only'],['Respuestas','Answer key'],
+  '<h4 style="margin-top:0">'+L(['¿A dónde puede ir?','Where can it go?'])+'</h4><div class="tres" style="grid-template-columns:repeat(4,1fr);gap:16px">'+
+  ENSENAR.destinos.map(function(d,i){return '<div>'+dia(d.fen,{marca:d.a})+'<p><b>'+(i+1)+'.</b> '+d.a.split(' ').length+' '+L(['casillas','squares'])+'</p></div>';}).join('')+'</div>'+
+  '<h4>'+L(['Dibujo secreto','Secret drawing'])+'</h4><div style="display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start">'+dia('8/8/8/8/8/8/8/8',{pinta:ENSENAR.secreto})+'<div><p>'+L(['La figura es una torre.','The figure is a rook.'])+'</p><p style="margin-top:8px">'+L(['Dama blanca <b>Db4</b> · Torre blanca <b>Th1</b> · Caballo blanco <b>Cf3</b> · Caballo negro <b>Cg5</b> · Alfil negro <b>Ac6</b> · Peón blanco <b>a2</b>','White queen <b>Qb4</b> · White rook <b>Rh1</b> · White knight <b>Nf3</b> · Black knight <b>Ng5</b> · Black bishop <b>Bc6</b> · White pawn <b>a2</b>'])+'</p></div></div>'+
+  '<h4>'+L(['Mate en una jugada','Mate in one'])+'</h4><div class="tres" style="grid-template-columns:repeat(6,1fr);gap:12px">'+
+  ENSENAR.mates.map(function(m,i){return '<div>'+dia(m.fen,{marca:m.a,coord:false})+'<p><b>'+(i+1)+'.</b> '+L(m.s)+'</p></div>';}).join('')+'</div>'+
+  '<h4>'+L(['Nombra las piezas','Name the pieces'])+'</h4><p>'+PIEZAS.map(function(p){return L(p[1]);}).join(' · ')+'</p>'+
+  '<h4>'+L(['El caballo glotón','The greedy knight'])+'</h4><p>'+L(['Una solución en ocho saltos, desde b1: ','One solution in eight jumps, from b1: '])+'<b>'+L(ENSENAR.juego('caballo').r)+'</b>.</p>'+
+  '<h4>'+L(['Si alguien falla','If someone gets it wrong'])+'</h4><p>'+L(['Pídele que arme la posición en un tablero real y pruebe su respuesta. Casi siempre encuentra el error sin ayuda.','Ask them to set up the position on a real board and try their answer. They usually find the mistake on their own.'])+'</p>');
+
+var CRIT=[
+ [['Tablero','Board'],['Lo arma con ayuda.','Sets it up with help.'],['Lo arma y corrige un error.','Sets it up and fixes a mistake.'],['Lo arma bien y sin ayuda.','Sets it up correctly on their own.']],
+ [['Piezas','Pieces'],['Mueve bien al menos tres.','Moves at least three correctly.'],['Mueve todas; a veces duda con el caballo o el peón.','Moves all; sometimes hesitates with the knight or pawn.'],['Mueve y captura bien con todas.','Moves and captures correctly with all.']],
+ [['Jaque y mate','Check and mate'],['Nota el jaque si se le avisa.','Notices check when told.'],['Sale del jaque, pero confunde mate y ahogado.','Gets out of check but confuses mate and stalemate.'],['Distingue jaque, mate y ahogado.','Tells check, mate and stalemate apart.']],
+ [['Reglas especiales','Special rules'],['Sabe que existe el enroque.','Knows castling exists.'],['Enroca con ayuda y corona un peón.','Castles with help and promotes a pawn.'],['Enroca, corona y explica una condición.','Castles, promotes and explains one condition.']],
+ [['Convivencia','Conduct'],['Necesita que le recuerden el turno.','Needs reminders about turns.'],['Respeta el turno y da la mano.','Respects turns and shakes hands.'],['Acepta el resultado y ayuda a otros.','Accepts the result and helps others.']]];
+
+hoja('docente',['Evaluación sin examen escrito','Assessment without a written exam'],['Rúbrica y prueba de cinco minutos','Rubric and five-minute test'],
+  '<div class="reg-datos" style="font-size:15px"><span>'+L(['Docente:','Teacher:'])+'</span><span>'+L(['Grupo:','Group:'])+'</span><span>'+L(['Fecha:','Date:'])+'</span></div>'+
+  '<table class="psheet"><tr><th style="width:17%">'+L(['Criterio','Criterion'])+'</th><th>'+L(['I · Inicial','I · Initial'])+'</th><th>'+L(['E · En proceso','P · In progress'])+'</th><th>'+L(['L · Logrado','A · Achieved'])+'</th></tr>'+
+  CRIT.map(function(c){return '<tr><th>'+L(c[0])+'</th><td>'+L(c[1])+'</td><td>'+L(c[2])+'</td><td>'+L(c[3])+'</td></tr>';}).join('')+'</table>'+
+  '<h4>'+L(['La prueba, uno por uno mientras los demás juegan','The test, one by one while the others play'])+'</h4><ol style="columns:2;column-gap:28px;padding-left:1.2em">'+
+  [['Arma el tablero.','Set up the board.'],['Muestra a dónde puede ir este caballo.','Show where this knight can go.'],['Saca a este rey del jaque de todas las formas que puedas.','Get this king out of check in every way you can.'],['Haz un enroque corto y dime una condición.','Castle kingside and tell me one condition.'],['Señala e4, a1 y g7.','Point to e4, a1 and g7.']].map(function(x){return '<li>'+L(x)+'</li>';}).join('')+'</ol>'+
+  '<h4>'+L(['Anota una letra por criterio: I, E o L','Write one letter per criterion: I, P or A'])+'</h4>'+
+  '<table class="psheet corta"><tr><th style="width:36%">'+L(['Estudiante','Student'])+'</th>'+CRIT.map(function(c){return '<th class="c" style="width:12.8%">'+L(c[0])+'</th>';}).join('')+'</tr>'+muchas(12,function(){return '<tr class="r"><td></td><td></td><td></td><td></td><td></td><td></td></tr>';})+'</table>'+
+  '<p style="margin-top:8px;font-size:14px">'+L(['Desde 4.° grado puedes pedirles que primero se evalúen a sí mismos con la misma tabla. Las letras orientan; no son una nota.','From 4th grade on you can ask them to assess themselves first with the same table. The letters are a guide, not a grade.'])+'</p>');
+
+/* registro de clase: las 12 clases vienen de assets/ensenar.js */
+(function(){
+  var temas='', fechas='', celdas='', filas='', plan='';
+  ENSENAR.clases.forEach(function(cl,i){
+    temas+='<th class="tema" scope="col"><span><b>'+(i+1)+'</b> · '+L(cl.t)+'</span></th>';
+    fechas+='<td></td>'; celdas+='<td></td>';
+    plan+='<tr><td class="c"><b>'+(i+1)+'</b></td><td></td><td><b>'+L(cl.t)+'</b><small>'+L(cl.prac)+'</small></td><td>'+L(cl.ind)+'</td><td></td></tr>';
   });
+  for(var n=1;n<=25;n++) filas+='<tr'+(n%5===0&&n<25?' class="gr"':'')+'><td class="c">'+n+'</td><td></td><td></td>'+celdas+'<td></td><td></td></tr>';
+  document.getElementById('regLista').innerHTML=
+    '<colgroup><col style="width:3.6%"><col style="width:27%"><col style="width:5.4%"><col span="12" style="width:4.5%"><col span="2" style="width:5%"></colgroup>'+
+    '<thead><tr><th class="c">#</th><th>'+T('Estudiante')+'</th><th class="tema"><span>'+T('Grado')+'</span></th>'+temas+
+    '<th class="tema" rowspan="2"><span>'+T('Clases a las que vino')+'</span></th><th class="tema" rowspan="2"><span>'+T('Nivel al final')+'</span></th></tr>'+
+    '<tr class="fecha"><th colspan="3">'+T('Fecha')+'</th>'+fechas+'</tr></thead><tbody>'+filas+'</tbody>';
+  document.getElementById('regPlan').innerHTML=
+    '<colgroup><col style="width:6.5%"><col style="width:10%"><col style="width:25%"><col style="width:28.5%"><col style="width:30%"></colgroup>'+
+    '<thead><tr><th class="c">'+T('Clase')+'</th><th>'+T('Fecha')+'</th><th>'+T('Tema y práctica')+'</th><th>'+T('Logrado si el estudiante…')+'</th><th>'+T('Notas y quién necesita repaso')+'</th></tr></thead><tbody>'+plan+'</tbody>';
+})();
+[['m-registro','Registro de clase'],['m-registro2','Registro de clase · reverso']].forEach(function(x){
+  var d=$(x[0]), h=d.querySelector('h3'), titulo=T(h.textContent), cuerpo=document.createElement('div');
+  h.remove(); cuerpo.className='doc-bd';
+  while(d.firstChild) cuerpo.appendChild(d.firstChild);
+  d.innerHTML=cabeza(T(x[1]),titulo); d.appendChild(cuerpo); d.insertAdjacentHTML('beforeend',pie());
 });
 
-/* ---- planilla ---- */
-var pl=document.getElementById('planilla');
-pl.innerHTML='<tr><th>#</th><th>'+T('Blancas')+'</th><th>'+T('Negras')+'</th><th>#</th><th>'+T('Blancas')+'</th><th>'+T('Negras')+'</th></tr>';
-for(var k=1;k<=20;k++){
-  var tr=document.createElement('tr');
-  tr.innerHTML='<td>'+k+'</td><td></td><td></td><td>'+(k+20)+'</td><td></td><td></td>';
-  pl.appendChild(tr);
+/* diploma horizontal con borde de tablero */
+(function(){
+  var W=978,H=740,t=20,b='',x,y;
+  for(y=0;y<H/t;y++) for(x=0;x<Math.floor(W/t);x++) if((x<1||y<1||x>=Math.floor(W/t)-1||y>=H/t-1)&&(x+y)%2===0) b+='<rect x="'+x*t+'" y="'+y*t+'" width="'+t+'" height="'+t+'"/>';
+  document.querySelector('[data-hojas=diploma]').innerHTML='<div class="marco"><div class="printable tumbada"><div class="dip"><svg class="borde" viewBox="0 0 980 740" preserveAspectRatio="none" aria-hidden="true"><g fill="#777">'+b+'</g><rect x="27" y="27" width="926" height="686" fill="none" stroke="#111" stroke-width="1.5"/></svg>'+
+    '<div class="dip-in"><div class="sello">'+logo(true)+'</div><h3>'+L(['Diploma de participación','Participation diploma'])+'</h3><p>'+L(['Se entrega a','Awarded to'])+'</p><div class="who"></div><p>'+
+    L(['por jugar con esfuerzo, respetar el turno, dar la mano al terminar y animarse a pensar antes de mover.','for playing with effort, respecting turns, shaking hands at the end and daring to think before moving.'])+'</p>'+
+    '<div class="fir"><span>'+L(['Lugar y fecha','Place and date'])+'</span><span>'+L(['Docente','Teacher'])+'</span></div><p style="font-size:13px;margin-top:26px">'+L(['Ajedrez en el Aula · Recuerdo educativo, sin carácter oficial.','Chess in the Classroom · Educational keepsake, not official.'])+'</p></div></div></div></div>';
+})();
+
+/* ---------- MINIATURAS, VER Y IMPRIMIR ---------- */
+function ajustar(){
+  [].forEach.call(document.querySelectorAll('.sheet-card'),function(c){
+    var gr=c.classList.contains('grande'), w=0;
+    if(gr){ w=Math.min(c.clientWidth,c.querySelector('.tumbada')?1054:816); c.style.setProperty('--an',w+'px'); } else c.style.removeProperty('--an');
+    [].forEach.call(c.querySelectorAll('.marco'),function(m){
+      var h=m.querySelector('.printable'), an=gr?w:parseFloat(getComputedStyle(c).getPropertyValue('--an'));
+      h.style.transform='scale('+an/(h.classList.contains('tumbada')?1054:816)+')';
+    });
+  });
 }
-
-/* ---- actividad: glifo para colorear, línea para escribir y puntos de color ---- */
-var act=document.getElementById('activity');
-PIECES.forEach(function(p){
-  var row=document.createElement('div'); row.className='act-row';
-  row.innerHTML='<div class="g">'+p[1]+'</div><div class="line"></div><div class="dots"><i></i><i></i><i></i></div>';
-  act.appendChild(row);
+function imprimir(id){
+  var hs=document.querySelectorAll('[data-hojas='+id+'] .printable'), pag=document.createElement('style');
+  [].forEach.call(hs,function(h,i){ h.classList.add('va'); if(i===hs.length-1) h.classList.add('fin'); });
+  pag.textContent='@page{size:letter '+(id==='diploma'?'landscape':'portrait')+';margin:10mm}';
+  document.head.appendChild(pag); document.body.classList.add('only');
+  function fin(){ setTimeout(function(){
+    document.body.classList.remove('only'); pag.remove();
+    [].forEach.call(hs,function(h){ h.classList.remove('va','fin'); });
+  },400); window.removeEventListener('afterprint',fin); }
+  if('onafterprint' in window) window.addEventListener('afterprint',fin);
+  window.print();
+  if(!('onafterprint' in window)) fin();
+}
+document.querySelector('.wrap').addEventListener('click',function(e){
+  var b=e.target.closest('[data-imprimir]'), v=e.target.closest('[data-ver]')||(e.target.closest('.sheet-card:not(.grande) .marco')&&e.target.closest('.sheet-card').querySelector('[data-ver]'));
+  if(b){ imprimir(b.dataset.imprimir); return; }
+  if(v){ var c=v.closest('.sheet-card'), g=c.classList.toggle('grande');
+    v.setAttribute('aria-expanded',g?'true':'false'); v.textContent=g?L(['Cerrar','Close']):L(['Ver','View']);
+    ajustar(); c.scrollIntoView({block:'start'}); }
 });
-
-if(window.AA&&AA.translateEls) AA.translateEls();
+ajustar(); window.addEventListener('resize',ajustar);
 </script>
 </body>
 </html>
