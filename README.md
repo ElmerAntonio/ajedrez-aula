@@ -111,7 +111,10 @@ ajedrez-aula/
 ├── nivel.html          Test de nivel
 ├── aviso-legal.html    Aviso legal · términos · licencia · privacidad
 ├── assets/
-│   ├── theme.css       Tema visual compartido + animaciones
+│   ├── base.css        Letras, colores, iconos y ayudante (cambia aquí los colores)
+│   ├── theme.css       Tema visual compartido: menú, tarjetas, botones, tableros
+│   ├── fonts/          Letras del sitio y letra de las piezas (sin internet)
+│   ├── img/            Portada y piezas, hechas con los modelos 3D del sitio
 │   ├── chess.js        Motor de ajedrez + IA (sin dependencias)
 │   ├── puzzles.js      Banco de 36 ejercicios verificados con el motor
 │   ├── board.js        Tablero interactivo 3D de sobremesa (CSS) + confeti
@@ -253,6 +256,13 @@ Creado como recurso educativo libre para escuelas. Se publica bajo la licencia
 puedes **compartirlo y adaptarlo** dando crédito, **sin fines comerciales** y
 compartiendo tus cambios bajo la misma licencia. El texto completo está en el
 archivo [`LICENSE`](LICENSE).
+
+El sitio incluye recursos de terceros con licencia libre: las letras
+[Bitter](https://github.com/solmatas/BitterPro) y
+[Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)
+(SIL Open Font License 1.1), los iconos de [Lucide](https://lucide.dev) (ISC) y
+[Three.js](https://threejs.org) (MIT). La letra de las piezas se genera con
+`herramientas/fuente-piezas.py`.
 
 El **aviso legal, los términos de uso, la privacidad y la limitación de
 responsabilidad** están en [`aviso-legal.html`](aviso-legal.html) (enlazado

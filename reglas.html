@@ -5,39 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reglas del ajedrez · Ajedrez en el Aula</title>
 <meta name="description" content="Todas las reglas del ajedrez en un solo lugar: el tablero, cómo se mueve cada pieza, enroque, captura al paso, coronación, jaque, mate, tablas y reglas de competencia FIDE. Con diagramas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
-.toc{position:sticky;top:56px;display:flex;gap:8px;flex-wrap:wrap;background:rgba(19,28,24,.9);
-  padding:10px 0;z-index:40;margin-bottom:10px;backdrop-filter:blur(8px)}
-.toc a{font-family:var(--mono);font-size:12px;background:var(--tinta3);color:#CFEBD8;padding:6px 12px;border-radius:999px}
-.toc a:hover{background:var(--selva);color:#fff;text-decoration:none}
+.toc{position:sticky;top:64px;display:flex;gap:8px;flex-wrap:wrap;background:var(--fondo);
+  padding:10px 0;z-index:40;margin-bottom:10px;}
+@media(max-width:820px){.toc{position:static}}
+.toc a{font-family:var(--mono);font-size:14.5px;background:var(--hoja2);color:var(--texto);padding:6px 12px;border-radius:999px}
+.toc a:hover{background:var(--verde);color:#fff;text-decoration:none}
 .rule{scroll-margin-top:110px;margin-bottom:34px}
-.rule h2{border-bottom:2px solid #2E3F36;padding-bottom:.2em}
+.rule h2{border-bottom:2px solid var(--linea);padding-bottom:.2em}
 .move-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:14px}
 @media(max-width:560px){.move-mini{grid-template-columns:1fr}}
-.mv{background:var(--tinta2);border:1px solid #2E3F36;border-radius:16px;padding:16px;text-align:center}
+.mv{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:16px;text-align:center}
 .mv .cb{max-width:300px;margin:0 auto 10px}
 .mv h3{margin:0;font-size:19px}
 .mv p{font-size:14.5px;margin-top:.25em}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk on" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g on"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk on" href="reglas.html" aria-current="page"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -46,7 +54,7 @@
   <p class="lead" style="margin:.6em 0 0">Una referencia rápida para consultar cualquier regla en clase o en un torneo. Está basada en las Leyes del Ajedrez de la FIDE, explicada en lenguaje sencillo.</p>
 
   <div class="card warm" style="margin-top:16px">
-    <h3>🎯 El objetivo del juego</h3>
+    <h3>El objetivo del juego</h3>
     <p>El ajedrez lo juegan dos personas, una con las piezas <strong>blancas</strong> y otra con las <strong>negras</strong>. Mueven por turnos, siempre una jugada cada una, empezando las blancas. La meta <strong>no</strong> es comer muchas piezas: es <strong>dar jaque mate</strong>, es decir, atrapar al rey rival de modo que no pueda escapar. Quien lo consigue, gana en ese instante.</p>
   </div>
 
@@ -96,7 +104,7 @@
   </div>
 
   <div class="rule" id="alpaso">
-    <h2>5 · Captura al paso <span class="mono" style="font-size:.6em;color:#9DAFA2">(en passant)</span></h2>
+    <h2>5 · Captura al paso <span class="mono" style="font-size:.6em;color:var(--texto2)">(en passant)</span></h2>
     <p>Si un peón enemigo avanza <strong>dos casillas de golpe</strong> y queda al lado del tuyo, tu peón puede capturarlo <strong>como si solo hubiera avanzado una</strong>. Solo un peón captura a otro peón, y debe hacerse <strong>de inmediato</strong>, en la jugada siguiente, o se pierde el derecho.</p>
   </div>
 
@@ -126,18 +134,18 @@
   </div>
 
   <div class="rule" id="final">
-    <h2>8 · Cómo termina una partida</h2>
+    <h2>9 · Cómo termina una partida</h2>
     <p>Una partida puede terminar de varias maneras. Vale la pena tenerlas claras:</p>
     <div class="grid g2" style="margin-top:.5em">
       <div class="card cool"><h3>Gana un jugador</h3>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:.4em;margin-top:.3em">
           <li>♟ <strong>Jaque mate:</strong> atrapa al rey rival. Es la forma normal de ganar.</li>
-          <li>🏳 <strong>Rendición:</strong> un jugador abandona (suele tumbar su rey o dar la mano) cuando ve que va a perder.</li>
-          <li>⏱ <strong>Tiempo:</strong> al rival se le acaba el reloj (si tú tienes material para dar mate).</li>
+          <li> <strong>Rendición:</strong> un jugador abandona (suele tumbar su rey o dar la mano) cuando ve que va a perder.</li>
+          <li> <strong>Tiempo:</strong> al rival se le acaba el reloj (si tú tienes material para dar mate).</li>
         </ul></div>
       <div class="card warm"><h3>Terminan en tablas (empate)</h3>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:.4em;margin-top:.3em">
-          <li>🤝 <strong>Rey ahogado</strong>, acuerdo mutuo, triple repetición, 50 jugadas o material insuficiente (ver arriba).</li>
+          <li> <strong>Rey ahogado</strong>, acuerdo mutuo, triple repetición, 50 jugadas o material insuficiente (ver arriba).</li>
           <li>Cada jugador se lleva <strong>medio punto</strong>.</li>
         </ul></div>
     </div>
@@ -157,7 +165,7 @@
       <div class="card"><h3>Conducta</h3>
         <p>Prohibido recibir ayuda, usar apuntes o dispositivos y molestar al rival. Los teléfonos que suenan pueden costar la partida. El árbitro vela por el reglamento y resuelve los reclamos.</p></div>
     </div>
-    <div class="card warm" style="margin-top:14px"><p><em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">Adaptación escolar:</em> en primaria puedes suavizar «pieza tocada» y no exigir planilla — pero anúncialo <strong>antes</strong> del torneo. Desde 5.° grado, aplica el reglamento completo.</p></div>
+    <div class="card warm" style="margin-top:14px"><p><em class="k" style="font-style:normal;color:var(--acento);font-weight:800">Adaptación escolar:</em> en primaria puedes suavizar «pieza tocada» y no exigir planilla — pero anúncialo <strong>antes</strong> del torneo. Desde 5.° grado, aplica el reglamento completo.</p></div>
   </div>
 
   <div class="rule" id="notacion">
@@ -167,7 +175,7 @@
       <div class="card"><h3>Símbolos</h3>
         <p class="mono" style="line-height:2">x captura · + jaque · # mate<br>0-0 enroque corto · 0-0-0 largo<br>= coronación · ½–½ tablas</p></div>
       <div class="card warm"><h3>Ejemplos</h3>
-        <p class="mono" style="color:var(--ambar);line-height:2">e4 · Cf3 · Axc6 · Dh5+<br>Te8# · b8=D · 0-0</p>
+        <p class="mono" style="color:var(--acento);line-height:2">e4 · Cf3 · Axc6 · Dh5+<br>Te8# · b8=D · 0-0</p>
         <p class="note">Practícala en la sección de <a href="practicas.html">Prácticas</a> → modo Notación.</p></div>
     </div>
   </div>
@@ -251,7 +259,7 @@ window.PAGE_I18N={
   'El rey no pasa por ni llega a una casilla atacada.':'The king does not pass through or land on an attacked square.',
   'Se permite enrocar aunque la torre esté atacada. Se anota 0-0 (corto) o 0-0-0 (largo).':
     'Castling is allowed even if the rook is attacked. It is written <span class="mono">0-0</span> (kingside) or <span class="mono">0-0-0</span> (queenside).',
-  '5 · Captura al paso (en passant)':'5 · En passant capture <span class="mono" style="font-size:.6em;color:#9DAFA2">(en passant)</span>',
+  '5 · Captura al paso (en passant)':'5 · En passant capture <span class="mono" style="font-size:.6em;color:var(--texto2)">(en passant)</span>',
   'Si un peón enemigo avanza dos casillas de golpe y queda al lado del tuyo, tu peón puede capturarlo como si solo hubiera avanzado una. Solo un peón captura a otro peón, y debe hacerse de inmediato, en la jugada siguiente, o se pierde el derecho.':
     'If an enemy pawn advances <strong>two squares at once</strong> and lands beside yours, your pawn may capture it <strong>as if it had moved only one</strong>. Only a pawn captures another pawn this way, and it must be done <strong>immediately</strong>, on the very next move, or the right is lost.',
   '6 · Coronación':'6 · Promotion',
@@ -286,7 +294,7 @@ window.PAGE_I18N={
   'Prohibido recibir ayuda, usar apuntes o dispositivos y molestar al rival. Los teléfonos que suenan pueden costar la partida. El árbitro vela por el reglamento y resuelve los reclamos.':
     'No help, notes or devices are allowed, and no disturbing the opponent. Phones that ring can cost the game. The referee upholds the rules and settles disputes.',
   'Adaptación escolar: en primaria puedes suavizar «pieza tocada» y no exigir planilla — pero anúncialo antes del torneo. Desde 5.° grado, aplica el reglamento completo.':
-    '<em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">School adaptation:</em> in lower grades you may soften «touch-move» and not require scoresheets — but announce it <strong>before</strong> the tournament. From 5th grade on, apply the full rulebook.',
+    '<em class="k" style="font-style:normal;color:var(--acento);font-weight:800">School adaptation:</em> in lower grades you may soften «touch-move» and not require scoresheets — but announce it <strong>before</strong> the tournament. From 5th grade on, apply the full rulebook.',
   '11 · Notación algebraica':'11 · Algebraic notation',
   'Se escribe la inicial de la pieza (en español: R rey, D dama, T torre, A alfil, C caballo; el peón no lleva inicial) seguida de la casilla de destino.':
     'You write the <strong>piece initial</strong> (in English: K king, Q queen, R rook, B bishop, N knight; the pawn has no initial) followed by the <strong>destination square</strong>.',
@@ -309,7 +317,7 @@ window.PAGE_I18N={
   // toc nuevos
   'Valor':'Value','Fin de partida':'End of game','Dudas frecuentes':'FAQ',
   // objetivo
-  '🎯 El objetivo del juego':'🎯 The goal of the game',
+  'El objetivo del juego':'The goal of the game',
   'El ajedrez lo juegan dos personas, una con las piezas blancas y otra con las negras. Mueven por turnos, siempre una jugada cada una, empezando las blancas. La meta no es comer muchas piezas: es dar jaque mate, es decir, atrapar al rey rival de modo que no pueda escapar. Quien lo consigue, gana en ese instante.':
     'Chess is played by two people, one with the <strong>white</strong> pieces and one with the <strong>black</strong>. They move in turns, one move each, White first. The goal is <strong>not</strong> to capture many pieces: it is to <strong>give checkmate</strong>, that is, to trap the enemy king so it cannot escape. Whoever does it wins that instant.',
   // valor de las piezas
@@ -325,14 +333,14 @@ window.PAGE_I18N={
   'Regla práctica: conviene cambiar una pieza tuya por otra rival de igual o mayor valor. Ganar «calidad» es cambiar un alfil o caballo (3) por una torre (5).':
     '<strong>Practical rule:</strong> it\'s good to trade one of your pieces for an enemy one of equal or greater value. Winning «the exchange» is trading a bishop or knight (3) for a rook (5).',
   // fin de partida
-  '8 · Cómo termina una partida':'9 · How a game ends',
+  '9 · Cómo termina una partida':'9 · How a game ends',
   'Una partida puede terminar de varias maneras. Vale la pena tenerlas claras:':'A game can end in several ways. It\'s worth being clear about them:',
   'Gana un jugador':'A player wins',
   '♟ Jaque mate: atrapa al rey rival. Es la forma normal de ganar.':'♟ <strong>Checkmate:</strong> you trap the enemy king. The normal way to win.',
-  '🏳 Rendición: un jugador abandona (suele tumbar su rey o dar la mano) cuando ve que va a perder.':'🏳 <strong>Resignation:</strong> a player gives up (usually tipping their king or shaking hands) when they see they\'re losing.',
-  '⏱ Tiempo: al rival se le acaba el reloj (si tú tienes material para dar mate).':'⏱ <strong>Time:</strong> the opponent runs out of clock (if you have material to give mate).',
+  'Rendición: un jugador abandona (suele tumbar su rey o dar la mano) cuando ve que va a perder.':' <strong>Resignation:</strong> a player gives up (usually tipping their king or shaking hands) when they see they\'re losing.',
+  'Tiempo: al rival se le acaba el reloj (si tú tienes material para dar mate).':' <strong>Time:</strong> the opponent runs out of clock (if you have material to give mate).',
   'Terminan en tablas (empate)':'They end in a draw',
-  '🤝 Rey ahogado, acuerdo mutuo, triple repetición, 50 jugadas o material insuficiente (ver arriba).':'🤝 <strong>Stalemate</strong>, mutual agreement, threefold repetition, 50 moves or insufficient material (see above).',
+  'Rey ahogado, acuerdo mutuo, triple repetición, 50 jugadas o material insuficiente (ver arriba).':' <strong>Stalemate</strong>, mutual agreement, threefold repetition, 50 moves or insufficient material (see above).',
   'Cada jugador se lleva medio punto.':'Each player gets <strong>half a point</strong>.',
   'Cómo se ofrece rendición o tablas':'How to resign or offer a draw',
   'Rendirse: puedes abandonar en cualquier momento. Ofrecer tablas: haz tu jugada, propón el empate y luego aprieta el reloj; el rival acepta o sigue jugando. No se debe ofrecer tablas una y otra vez para molestar.':

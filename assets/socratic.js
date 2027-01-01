@@ -87,14 +87,11 @@ function injectCSS(){
   if(styled) return; styled=true;
   var s=document.createElement('style');
   s.textContent=
-    '.socratic{margin-top:14px;border:1px solid #33473C;border-radius:16px;'+
-    'background:linear-gradient(180deg,#22312a,#1b2721);padding:16px 18px}'+
-    '.socratic .who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;'+
-    'color:var(--selva-cl);display:flex;align-items:center;gap:8px;margin-bottom:8px}'+
-    '.socratic .who b{font-size:20px;line-height:1}'+
-    '.soc-q{font-size:clamp(15.5px,1.5vw,18.5px);line-height:1.5;color:var(--marfil);min-height:2.4em}'+
+    '.socratic{margin-top:16px;border-left:4px solid var(--ambar);background:var(--calido);border-radius:0 10px 10px 0;padding:16px 18px}'+
+    '.socratic .who{font-weight:600;font-size:16px;color:var(--acento);margin-bottom:6px}'+
+    '.soc-q{font-size:clamp(17px,1.5vw,19.5px);line-height:1.5;min-height:2.4em}'+
     '.soc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}'+
-    '.soc-step{font-family:var(--mono);font-size:11px;color:#7E9086;margin-top:8px}';
+    '.soc-step{font-size:14.5px;color:var(--texto2);margin-top:8px}';
   document.head.appendChild(s);
 }
 
@@ -104,7 +101,7 @@ global.Socratic={
     var host=opts.host, board=opts.board, getCur=opts.current, Chess=global.Chess;
     host.classList.add('socratic');
     host.innerHTML=
-      '<div class="who"><b>🦉</b> <span class="soc-who"></span></div>'+
+      '<div class="who"><span class="soc-who"></span></div>'+
       '<div class="soc-q"></div>'+
       '<div class="soc-actions">'+
         '<button class="btn sm soc-next" type="button"></button>'+
@@ -126,7 +123,7 @@ global.Socratic={
       var pieza=code?t(PNAME[code.toLowerCase()]||'pieza'):t('pieza');
       ladder.push(t(WANT_Q[cur.want]||WANT_Q.move));
       if(TEMA_Q[cur.tema]) ladder.push(t(TEMA_Q[cur.tema]));
-      if(cur.h) ladder.push('💡 '+t(cur.h));
+      if(cur.h) ladder.push(' '+t(cur.h));
       ladder.push(t('Concéntrate en tu')+' '+pieza+' '+t('de')+' '+fromSq+'. '+t('¿A qué casilla debe ir?'));
       ladder.push({reveal:true, from:fromSq, to:toSq});
     }

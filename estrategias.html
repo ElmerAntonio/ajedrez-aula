@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estrategias · Ajedrez en el Aula</title>
 <meta name="description" content="Las estrategias y tácticas más útiles del ajedrez explicadas con palabras sencillas: control del centro, desarrollo, tenedor, clavada, brocheta y mate del pasillo. Con una prueba para practicarlas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
 .mini{width:100%;max-width:230px;margin:0 auto}
@@ -19,7 +17,7 @@
 /* pantalla de foco: solo el bloque de la prueba, sin el artículo ni la barra */
 body.foco .nav,body.foco .foot,body.foco .disclaimer,
 body.foco .wrap>*:not(#quizZone):not(#focoExit){display:none !important}
-body.foco{background:radial-gradient(1200px 700px at 50% -10%,rgba(76,122,88,.28),transparent 60%),var(--tinta)}
+body.foco{background:var(--fondo)}
 body.foco .wrap{max-width:1080px;padding-top:24px}
 body.foco #quizZone>h2{margin-top:0}
 .foco-exit{position:fixed;top:14px;right:16px;z-index:60}
@@ -28,19 +26,28 @@ body.foco .game{gap:26px}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk on" href="estrategias.html">Estrategias</a>
-  <a class="lnk" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g on"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk on" href="estrategias.html" aria-current="page"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -58,7 +65,7 @@ body.foco .game{gap:26px}
     <div class="card"><span class="tag b">Rey seguro</span><h3 style="margin-top:.5em">Enroca temprano</h3>
       <p>Pon a tu rey a salvo con el enroque y conecta tus torres. Un rey en el centro es un rey en peligro.</p></div>
   </div>
-  <div class="card warm" style="margin-bottom:38px"><p><em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">Regla de oro para principiantes:</em> no saques la dama en las primeras jugadas. Parece fuerte, pero el rival la persigue con piezas pequeñas y pierdes tiempo mientras él desarrolla su ejército.</p></div>
+  <div class="card warm" style="margin-bottom:38px"><p><em class="k" style="font-style:normal;color:var(--acento);font-weight:800">Regla de oro para principiantes:</em> no saques la dama en las primeras jugadas. Parece fuerte, pero el rival la persigue con piezas pequeñas y pierdes tiempo mientras él desarrolla su ejército.</p></div>
 
   <!-- TÁCTICAS -->
   <h2>2 · Las ocho tácticas esenciales</h2>
@@ -68,7 +75,7 @@ body.foco .game{gap:26px}
     <div class="card concept">
       <div class="mini cb" data-fen="4k3/8/8/5r2/4N3/8/8/7K" data-mark="d6" data-move="e4-d6"></div>
       <div><span class="tag u">Tenedor</span><h3 style="margin:.4em 0">El tenedor (o horquilla)</h3>
-        <p>Una sola pieza ataca dos objetivos a la vez. El rival solo puede salvar uno. El caballo es el rey del tenedor porque salta y ataca desde ángulos inesperados. Aquí <span class="mono" style="color:var(--ambar)">Cd6+</span> ataca al rey y a la torre al mismo tiempo.</p></div>
+        <p>Una sola pieza ataca dos objetivos a la vez. El rival solo puede salvar uno. El caballo es el rey del tenedor porque salta y ataca desde ángulos inesperados. Aquí <span class="mono" style="color:var(--acento)">Cd6+</span> ataca al rey y a la torre al mismo tiempo.</p></div>
     </div>
     <div class="card concept">
       <div class="mini cb" data-fen="3qk3/8/8/6B1/8/8/8/7K" data-mark="g5"></div>
@@ -78,7 +85,7 @@ body.foco .game{gap:26px}
     <div class="card concept">
       <div class="mini cb" data-fen="q7/8/8/8/k7/6K1/8/7R" data-mark="a1" data-move="h1-a1"></div>
       <div><span class="tag u">Brocheta</span><h3 style="margin:.4em 0">La brocheta</h3>
-        <p>Como la clavada, pero al revés: adelante está la pieza valiosa y detrás la menos valiosa. Das jaque, el rey se aparta y capturas lo que estaba detrás. Aquí <span class="mono" style="color:var(--ambar)">Ta1+</span> pincha al rey y detrás cae la dama.</p></div>
+        <p>Como la clavada, pero al revés: adelante está la pieza valiosa y detrás la menos valiosa. Das jaque, el rey se aparta y capturas lo que estaba detrás. Aquí <span class="mono" style="color:var(--acento)">Ta1+</span> pincha al rey y detrás cae la dama.</p></div>
     </div>
     <div class="card concept">
       <div class="mini cb" data-fen="6k1/5ppp/8/8/8/8/8/R6K" data-mark="a8" data-move="a1-a8"></div>
@@ -88,7 +95,7 @@ body.foco .game{gap:26px}
     <div class="card concept">
       <div class="mini cb" data-fen="8/6k1/8/8/8/8/1r6/K3Q3" data-mark="e5" data-move="e1-e5"></div>
       <div><span class="tag u">Ataque doble</span><h3 style="margin:.4em 0">El ataque doble</h3>
-        <p>Una pieza (a menudo la dama) amenaza dos cosas por líneas distintas. Aquí <span class="mono" style="color:var(--ambar)">De5+</span> da jaque al rey y a la vez ataca la torre: el rival salva al rey y pierde la torre.</p></div>
+        <p>Una pieza (a menudo la dama) amenaza dos cosas por líneas distintas. Aquí <span class="mono" style="color:var(--acento)">De5+</span> da jaque al rey y a la vez ataca la torre: el rival salva al rey y pierde la torre.</p></div>
     </div>
     <div class="card concept">
       <div class="mini cb" data-fen="4k3/8/8/8/4N3/8/8/4R2K" data-mark="c5" data-move="e4-c5"></div>
@@ -98,7 +105,7 @@ body.foco .game{gap:26px}
     <div class="card concept">
       <div class="mini cb" data-fen="3qk3/8/5n2/6B1/4P3/8/8/6K1" data-mark="f6" data-move="e4-e5"></div>
       <div><span class="tag u">Clavada ganadora</span><h3 style="margin:.4em 0">Explotar la clavada</h3>
-        <p>Una pieza clavada no puede moverse sin perder algo mayor. Entonces la atacas otra vez con algo de menos valor (a menudo un peón) y la ganas. Aquí el caballo está clavado contra la dama: <span class="mono" style="color:var(--ambar)">e5</span> lo ataca y no puede huir.</p></div>
+        <p>Una pieza clavada no puede moverse sin perder algo mayor. Entonces la atacas otra vez con algo de menos valor (a menudo un peón) y la ganas. Aquí el caballo está clavado contra la dama: <span class="mono" style="color:var(--acento)">e5</span> lo ataca y no puede huir.</p></div>
     </div>
     <div class="card concept">
       <div class="mini cb" data-fen="4k3/8/8/4N3/8/8/8/4R1K1" data-mark="e5"></div>
@@ -122,7 +129,7 @@ body.foco .game{gap:26px}
         <p>Un peón sin peones enemigos que lo detengan en su columna ni en las de al lado. Su misión es coronar. «Un peón pasado debe ser empujado»: apóyalo con tu rey y conviértelo en dama.</p></div>
     </div>
   </div>
-  <div class="card warm" style="margin-bottom:40px"><p><em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">Mates elementales:</em> para ganar cuando te sobra material, aprende los mates básicos — rey+dama, rey+dos torres y rey+torre contra rey solo. Practícalos en la sección de <a href="practicas.html">Prácticas</a> (nivel Normal) y contra la IA en <a href="jugar.html">Jugar</a>.</p></div>
+  <div class="card warm" style="margin-bottom:40px"><p><em class="k" style="font-style:normal;color:var(--acento);font-weight:800">Mates elementales:</em> para ganar cuando te sobra material, aprende los mates básicos — rey+dama, rey+dos torres y rey+torre contra rey solo. Practícalos en la sección de <a href="practicas.html">Prácticas</a> (nivel Normal) y contra la IA en <a href="jugar.html">Jugar</a>.</p></div>
 
   <!-- ESCUELAS Y PLANES -->
   <h2>4 · Escuelas y planes de medio juego</h2>
@@ -142,16 +149,16 @@ body.foco .game{gap:26px}
       <ul style="list-style:none;display:flex;flex-direction:column;gap:.4em;margin-top:.4em">
         <li>♜ Coloca las torres en <strong>columnas abiertas</strong> o semiabiertas.</li>
         <li>♝ Cuida tu <strong>pareja de alfiles</strong>: valen más con el tablero abierto.</li>
-        <li>🎯 Ataca los <strong>peones débiles</strong> del rival (aislados, doblados, retrasados).</li>
-        <li>👑 Si los reyes enrocaron en lados distintos, <strong>ataca con los peones</strong>.</li>
-        <li>🐴 Busca <strong>casillas fuertes</strong> (que ningún peón rival puede atacar) para tu caballo.</li>
+        <li>Ataca los <strong>peones débiles</strong> del rival (aislados, doblados, retrasados).</li>
+        <li>Si los reyes enrocaron en lados distintos, <strong>ataca con los peones</strong>.</li>
+        <li>Busca <strong>casillas fuertes</strong> (que ningún peón rival puede atacar) para tu caballo.</li>
       </ul></div>
     <div class="card warm"><h3>Cómo mejorar de verdad</h3>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:.4em;margin-top:.4em">
-        <li>🧩 Resuelve <a href="practicas.html">problemas</a> despacio: reconoce el patrón, no corras.</li>
-        <li>⏱ Entrena con ritmo pausado, no solo partidas rápidas.</li>
-        <li>🔍 Analiza tus propias partidas: ¿dónde cambió la evaluación y por qué?</li>
-        <li>📈 Una partida bien estudiada enseña más que diez jugadas sin pensar.</li>
+        <li>Resuelve <a href="practicas.html">problemas</a> despacio: reconoce el patrón, no corras.</li>
+        <li>Entrena con ritmo pausado, no solo partidas rápidas.</li>
+        <li>Analiza tus propias partidas: ¿dónde cambió la evaluación y por qué?</li>
+        <li>Una partida bien estudiada enseña más que diez jugadas sin pensar.</li>
       </ul></div>
   </div>
 
@@ -160,13 +167,13 @@ body.foco .game{gap:26px}
   <h2 style="margin-top:.4em">5 · Prueba: juega la estrategia</h2>
   <p class="lead" style="margin:.4em 0 14px">Ahora te toca a ti. En cada posición hay una jugada que aplica una idea táctica. Elige la dificultad; las posiciones se barajan para que nunca te toque la misma tanda.</p>
   <div class="foco-bar">
-    <button class="btn ghost sm" id="focoBtn" type="button">🧘 Modo foco socrático</button>
+    <button class="btn ghost sm" id="focoBtn" type="button">Modo foco socrático</button>
     <span class="note" id="focoHint">Un tutor que te hace preguntas —no te da la respuesta— y quita las distracciones para que pienses.</span>
   </div>
   <div class="seg" id="diff" style="margin-bottom:16px">
     <button data-d="todas" class="on">Todas</button>
-    <button data-d="medio">🟡 Medio</button>
-    <button data-d="dificil">🔴 Difícil</button>
+    <button data-d="medio">Medio</button>
+    <button data-d="dificil">Difícil</button>
   </div>
 
   <div class="game">
@@ -174,8 +181,8 @@ body.foco .game{gap:26px}
       <div class="status" id="status">&nbsp;</div>
       <div id="board" class="cb"></div>
       <div class="controls" style="justify-content:center;margin-top:4px">
-        <button class="btn ghost sm" id="hint">💡 Pista</button>
-        <button class="btn ghost sm" id="show">👁 Solución</button>
+        <button class="btn ghost sm" id="hint">Pista</button>
+        <button class="btn ghost sm" id="show">Solución</button>
         <button class="btn sm" id="next">⏭ Siguiente</button>
       </div>
     </div>
@@ -187,11 +194,11 @@ body.foco .game{gap:26px}
         <p class="note" id="chint" style="margin-top:.8em;display:none"></p>
       </div>
       <div id="socHost"></div>
-      <p class="note" style="margin-top:12px"><span data-en="Strategies applied:">Estrategias aplicadas:</span> <span id="cscore" class="mono" style="color:var(--ambar)">0 / 4</span></p>
+      <p class="note" style="margin-top:12px"><span data-en="Strategies applied:">Estrategias aplicadas:</span> <span id="cscore" class="mono" style="color:var(--acento)">0 / 4</span></p>
     </div>
   </div>
   </div>
-  <button class="btn foco-exit" id="focoExit" type="button">✕ Salir del foco</button>
+  <button class="btn foco-exit" id="focoExit" type="button">Salir del foco</button>
 
   <div class="disclaimer" style="margin-top:26px">
     <strong>Solo para enseñar y aprender.</strong> Material educativo abierto. No otorga certificados ni acreditación. Publicado con GitHub Pages.
@@ -222,31 +229,31 @@ window.PAGE_I18N={
   'Pon a tu rey a salvo con el enroque y conecta tus torres. Un rey en el centro es un rey en peligro.':
     'Bring your king to safety by castling and connect your rooks. A king in the center is a king in danger.',
   'Regla de oro para principiantes: no saques la dama en las primeras jugadas. Parece fuerte, pero el rival la persigue con piezas pequeñas y pierdes tiempo mientras él desarrolla su ejército.':
-    '<em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">Golden rule for beginners:</em> don\'t bring the queen out in the first moves. It looks strong, but the opponent chases it with small pieces and you lose time while they develop their army.',
+    '<em class="k" style="font-style:normal;color:var(--acento);font-weight:800">Golden rule for beginners:</em> don\'t bring the queen out in the first moves. It looks strong, but the opponent chases it with small pieces and you lose time while they develop their army.',
   '2 · Las ocho tácticas esenciales':'2 · The eight essential tactics',
   'Una táctica es una jugada (o dos) que gana material o da mate por la fuerza. Reconocerlas es lo que más rápido sube el nivel.':
     'A tactic is a move (or two) that wins material or forces mate. Recognizing them is what raises your level fastest.',
   'Tenedor':'Fork','El tenedor (o horquilla)':'The fork',
   'Una sola pieza ataca dos objetivos a la vez. El rival solo puede salvar uno. El caballo es el rey del tenedor porque salta y ataca desde ángulos inesperados. Aquí Cd6+ ataca al rey y a la torre al mismo tiempo.':
-    'A single piece attacks two targets at once. The opponent can only save one. The knight is king of the fork because it jumps and attacks from unexpected angles. Here <span class="mono" style="color:var(--ambar)">Nd6+</span> attacks the king and the rook at the same time.',
+    'A single piece attacks two targets at once. The opponent can only save one. The knight is king of the fork because it jumps and attacks from unexpected angles. Here <span class="mono" style="color:var(--acento)">Nd6+</span> attacks the king and the rook at the same time.',
   'Clavada':'Pin','La clavada':'The pin',
   'Atacas una pieza que no se puede mover porque detrás está algo más valioso —a menudo el rey—. La pieza queda «clavada» en su sitio. El alfil y la torre clavan muy bien. Una pieza clavada al rey no puede moverse: apílale ataques encima y cáela.':
     'You attack a piece that can\'t move because something more valuable is behind it —often the king—. The piece is «pinned» in place. Bishops and rooks pin very well. A piece pinned to the king <strong>cannot move</strong>: pile attacks on it and win it.',
   'Brocheta':'Skewer','La brocheta':'The skewer',
   'Como la clavada, pero al revés: adelante está la pieza valiosa y detrás la menos valiosa. Das jaque, el rey se aparta y capturas lo que estaba detrás. Aquí Ta1+ pincha al rey y detrás cae la dama.':
-    'Like the pin, but reversed: the valuable piece is in front and the lesser one behind. You give check, the king steps aside and you capture what was behind. Here <span class="mono" style="color:var(--ambar)">Ra1+</span> skewers the king and the queen falls behind.',
+    'Like the pin, but reversed: the valuable piece is in front and the lesser one behind. You give check, the king steps aside and you capture what was behind. Here <span class="mono" style="color:var(--acento)">Ra1+</span> skewers the king and the queen falls behind.',
   'Mate del pasillo':'Back-rank mate','El mate de la última fila':'The back-rank mate',
   'El rey enrocado queda encerrado por sus propios peones. Una torre o dama entra por la última fila y no hay escape. Es el mate que más partidas escolares decide. La defensa: hacerle un «respiradero» al rey adelantando un peón.':
     'The castled king is boxed in by its own pawns. A rook or queen comes in on the last rank and there\'s no escape. It\'s the mate that decides the most school games. The defense: make a «luft» for the king by advancing a pawn.',
   'Ataque doble':'Double attack','El ataque doble':'The double attack',
   'Una pieza (a menudo la dama) amenaza dos cosas por líneas distintas. Aquí De5+ da jaque al rey y a la vez ataca la torre: el rival salva al rey y pierde la torre.':
-    'One piece (often the queen) threatens two things on different lines. Here <span class="mono" style="color:var(--ambar)">Qe5+</span> checks the king and attacks the rook at once: the opponent saves the king and loses the rook.',
+    'One piece (often the queen) threatens two things on different lines. Here <span class="mono" style="color:var(--acento)">Qe5+</span> checks the king and attacks the rook at once: the opponent saves the king and loses the rook.',
   'Descubierto':'Discovery','El jaque descubierto':'The discovered check',
   'Mueves una pieza y descubres el jaque de otra que estaba detrás. Como el jaque manda, tu pieza que se movió puede capturar «gratis». Aquí el caballo captura en c5 y descubre el jaque de la torre.':
     'You move one piece and uncover the check of another behind it. Since check rules, the piece you moved can capture «for free». Here the knight captures on c5 and uncovers the rook\'s check.',
   'Clavada ganadora':'Winning pin','Explotar la clavada':'Exploiting the pin',
   'Una pieza clavada no puede moverse sin perder algo mayor. Entonces la atacas otra vez con algo de menos valor (a menudo un peón) y la ganas. Aquí el caballo está clavado contra la dama: e5 lo ataca y no puede huir.':
-    'A pinned piece can\'t move without losing something greater. So you attack it again with something of lesser value (often a pawn) and win it. Here the knight is pinned against the queen: <span class="mono" style="color:var(--ambar)">e5</span> attacks it and it can\'t flee.',
+    'A pinned piece can\'t move without losing something greater. So you attack it again with something of lesser value (often a pawn) and win it. Here the knight is pinned against the queen: <span class="mono" style="color:var(--acento)">e5</span> attacks it and it can\'t flee.',
   'Doble jaque':'Double check','El doble jaque':'The double check',
   'Dos piezas dan jaque a la vez. Es tan fuerte que el rey está obligado a moverse: no vale capturar ni tapar, porque nunca se quitan dos jaques con una sola jugada. Base de muchos mates espectaculares.':
     'Two pieces give check at once. It\'s so strong that <strong>the king is forced to move</strong>: capturing or blocking won\'t do, because two checks are never removed with one move. The basis of many spectacular mates.',
@@ -260,7 +267,7 @@ window.PAGE_I18N={
   'Un peón sin peones enemigos que lo detengan en su columna ni en las de al lado. Su misión es coronar. «Un peón pasado debe ser empujado»: apóyalo con tu rey y conviértelo en dama.':
     'A pawn with no enemy pawns to stop it on its file or the neighboring ones. Its mission is to promote. «A passed pawn must be pushed»: support it with your king and turn it into a queen.',
   'Mates elementales: para ganar cuando te sobra material, aprende los mates básicos — rey+dama, rey+dos torres y rey+torre contra rey solo. Practícalos en la sección de Prácticas (nivel Normal) y contra la IA en Jugar.':
-    '<em class="k" style="font-style:normal;color:var(--ambar);font-weight:800">Basic mates:</em> to win when you have extra material, learn the basic mates — king+queen, king+two rooks and king+rook against a lone king. Practice them in the <a href="practicas.html">Practice</a> section (Normal level) and against the AI in <a href="jugar.html">Play</a>.',
+    '<em class="k" style="font-style:normal;color:var(--acento);font-weight:800">Basic mates:</em> to win when you have extra material, learn the basic mates — king+queen, king+two rooks and king+rook against a lone king. Practice them in the <a href="practicas.html">Practice</a> section (Normal level) and against the AI in <a href="jugar.html">Play</a>.',
   '4 · Escuelas y planes de medio juego':'4 · Schools and middlegame plans',
   'La forma de entender el ajedrez fue cambiando con la historia. Conocer estas ideas te da un plan cuando ya no hay tácticas obvias.':
     'The way chess is understood changed through history. Knowing these ideas gives you a <strong>plan</strong> when there are no obvious tactics left.',
@@ -279,23 +286,23 @@ window.PAGE_I18N={
   'Planes que casi siempre sirven':'Plans that almost always work',
   '♜ Coloca las torres en columnas abiertas o semiabiertas.':'♜ Place the rooks on <strong>open</strong> or semi-open files.',
   '♝ Cuida tu pareja de alfiles: valen más con el tablero abierto.':'♝ Keep your <strong>bishop pair</strong>: they\'re worth more with an open board.',
-  '🎯 Ataca los peones débiles del rival (aislados, doblados, retrasados).':'🎯 Attack the opponent\'s <strong>weak pawns</strong> (isolated, doubled, backward).',
-  '👑 Si los reyes enrocaron en lados distintos, ataca con los peones.':'👑 If the kings castled on opposite sides, <strong>attack with the pawns</strong>.',
-  '🐴 Busca casillas fuertes (que ningún peón rival puede atacar) para tu caballo.':'🐴 Look for <strong>strong squares</strong> (that no enemy pawn can attack) for your knight.',
+  'Ataca los peones débiles del rival (aislados, doblados, retrasados).':'Attack the opponent\'s <strong>weak pawns</strong> (isolated, doubled, backward).',
+  'Si los reyes enrocaron en lados distintos, ataca con los peones.':'If the kings castled on opposite sides, <strong>attack with the pawns</strong>.',
+  'Busca casillas fuertes (que ningún peón rival puede atacar) para tu caballo.':'Look for <strong>strong squares</strong> (that no enemy pawn can attack) for your knight.',
   'Cómo mejorar de verdad':'How to really improve',
-  '🧩 Resuelve problemas despacio: reconoce el patrón, no corras.':'🧩 Solve <a href="practicas.html">puzzles</a> slowly: recognize the pattern, don\'t rush.',
-  '⏱ Entrena con ritmo pausado, no solo partidas rápidas.':'⏱ Train at a slow pace, not just fast games.',
-  '🔍 Analiza tus propias partidas: ¿dónde cambió la evaluación y por qué?':'🔍 Analyze your own games: where did the evaluation change and why?',
-  '📈 Una partida bien estudiada enseña más que diez jugadas sin pensar.':'📈 One well-studied game teaches more than ten thoughtless moves.',
+  'Resuelve problemas despacio: reconoce el patrón, no corras.':'Solve <a href="practicas.html">puzzles</a> slowly: recognize the pattern, don\'t rush.',
+  'Entrena con ritmo pausado, no solo partidas rápidas.':'Train at a slow pace, not just fast games.',
+  'Analiza tus propias partidas: ¿dónde cambió la evaluación y por qué?':'Analyze your own games: where did the evaluation change and why?',
+  'Una partida bien estudiada enseña más que diez jugadas sin pensar.':'One well-studied game teaches more than ten thoughtless moves.',
   '5 · Prueba: juega la estrategia':'5 · Quiz: play the strategy',
   'Ahora te toca a ti. En cada posición hay una jugada que aplica una idea táctica. Elige la dificultad; las posiciones se barajan para que nunca te toque la misma tanda.':
     'Now it\'s your turn. In each position there\'s a move that applies a tactical idea. Choose the difficulty; the positions shuffle so you never get the same round.',
-  'Todas':'All','🟡 Medio':'🟡 Medium','🔴 Difícil':'🔴 Hard',
-  '🧘 Modo foco socrático':'🧘 Socratic focus mode',
+  'Todas':'All','Medio':'Medium','Difícil':'Hard',
+  'Modo foco socrático':'Socratic focus mode',
   'Un tutor que te hace preguntas —no te da la respuesta— y quita las distracciones para que pienses.':
     'A tutor that asks you questions —it doesn\'t give the answer— and removes distractions so you think.',
-  '✕ Salir del foco':'✕ Exit focus',
-  '💡 Pista':'💡 Hint','👁 Solución':'👁 Solution','⏭ Siguiente':'⏭ Next',
+  'Salir del foco':'Exit focus',
+  'Pista':'Hint','Solución':'Solution','⏭ Siguiente':'⏭ Next',
   'Solo para enseñar y aprender. Material educativo abierto. No otorga certificados ni acreditación. Publicado con GitHub Pages.':
     '<strong>For teaching and learning only.</strong> Open educational material. It grants no certificates or accreditation. Published with GitHub Pages.',
   // reto EXTRA + estados del quiz
@@ -303,8 +310,8 @@ window.PAGE_I18N={
   'Primera jugada de la partida: ocupa el centro con un peón.':'First move of the game: occupy the center with a pawn.',
   'Adelanta el peón de rey o el de dama dos casillas.':'Advance the king\'s or queen\'s pawn two squares.',
   'Las blancas mueven.':'White to move.',
-  '✅ ¡Estrategia aplicada!':'✅ Strategy applied!',
-  '🔁 Esa no logra la idea. Prueba otra.':'🔁 That doesn\'t achieve the idea. Try another.',
+  '¡Estrategia aplicada!':'Strategy applied!',
+  'Esa no logra la idea. Prueba otra.':'That doesn\'t achieve the idea. Try another.',
   'La jugada correcta está marcada.':'The correct move is marked.'
 };
 </script>
@@ -377,13 +384,13 @@ function validate(mv){
   var ok=cur.sol.some(function(s){ return s[0]===from&&s[1]===to&&(!s[2]||mv.promotion===s[2]); });
   if(ok){
     correct++; cscore.textContent=correct;
-    statusEl.textContent=T('✅ ¡Estrategia aplicada!'); statusEl.className='status win';
+    statusEl.textContent=T('¡Estrategia aplicada!'); statusEl.className='status win';
     board.lock(true);
     if(window.AA) AA.award('estrategia');
     if(window.celebrate) setTimeout(function(){celebrate(document.getElementById('board'));},180);
     setTimeout(next,1300); return true;
   }
-  statusEl.textContent=T('🔁 Esa no logra la idea. Prueba otra.'); statusEl.className='status lose';
+  statusEl.textContent=T('Esa no logra la idea. Prueba otra.'); statusEl.className='status lose';
   return false;
 }
 function next(){ idx++; if(idx>=DECK.length){ DECK=buildDeck(); idx=0; } load(); }
@@ -393,7 +400,7 @@ document.getElementById('diff').addEventListener('click',function(e){
   b.classList.add('on'); diff=b.dataset.d; DECK=buildDeck(); idx=0; load();
 });
 document.getElementById('next').addEventListener('click',next);
-document.getElementById('hint').addEventListener('click',function(){ chint.style.display='block'; chint.textContent='💡 '+T(cur.h); });
+document.getElementById('hint').addEventListener('click',function(){ chint.style.display='block'; chint.textContent=' '+T(cur.h); });
 document.getElementById('show').addEventListener('click',function(){
   var s=cur.sol[0], from=C.sqToRC(s[0]);
   board.sel=from;

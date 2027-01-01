@@ -5,25 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jugar contra la IA · Ajedrez en el Aula</title>
 <meta name="description" content="Juega una partida de ajedrez contra una inteligencia artificial en tres niveles: fácil, medio y normal. Gratis, sin cuenta y sin internet una vez cargado.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
-  <a class="lnk" href="aprende.html">Aprende</a>
-  <a class="lnk" href="guia.html">Guía</a>
-  <a class="lnk" href="pedagogia.html">Pedagogía</a>
-  <a class="lnk" href="reglas.html">Reglas</a>
-  <a class="lnk" href="practicas.html">Prácticas</a>
-  <a class="lnk" href="estrategias.html">Estrategias</a>
-  <a class="lnk on" href="jugar.html">Jugar</a>
-  <a class="lnk" href="ruta.html">Ruta</a>
-  <a class="lnk" href="arbitraje.html">Árbitro</a>
-  <a class="lnk" href="imprimibles.html">Imprimibles</a>
-  <a class="lnk" href="nivel.html">Nivel</a>
+<nav class="nav" aria-label="Principal"><div class="nav-in">
+  <a class="brand" href="index.html">Ajedrez <span>en el Aula</span></a>
+  <div class="nav-groups" id="navGroups">
+    <details class="nav-g"><summary>Aprender</summary><div class="nav-m">
+      <a class="lnk" href="aprende.html"><i class="i i-blocks" aria-hidden="true"></i><span><b>Aprende jugando</b><small>Conoce las piezas con juegos</small></span></a>
+      <a class="lnk" href="reglas.html"><i class="i i-book-open" aria-hidden="true"></i><span><b>Reglas</b><small>Todas, con tableros para tocar</small></span></a>
+      <a class="lnk" href="estrategias.html"><i class="i i-swords" aria-hidden="true"></i><span><b>Estrategias</b><small>Tácticas y planes paso a paso</small></span></a>
+      <a class="lnk" href="aperturas.html"><i class="i i-compass" aria-hidden="true"></i><span><b>Aperturas</b><small>Explora más de 50 comienzos</small></span></a>
+    </div></details>
+    <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
+      <a class="lnk on" href="jugar.html" aria-current="page"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
+      <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
+      <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
+      <a class="lnk" href="arbitraje.html"><i class="i i-scale" aria-hidden="true"></i><span><b>Árbitro</b><small>Casos reales de torneo escolar</small></span></a>
+    </div></details>
+    <details class="nav-g"><summary>Enseñar</summary><div class="nav-m">
+      <a class="lnk" href="guia.html"><i class="i i-presentation" aria-hidden="true"></i><span><b>Guía docente</b><small>40 láminas para proyectar</small></span></a>
+      <a class="lnk" href="pedagogia.html"><i class="i i-graduation-cap" aria-hidden="true"></i><span><b>Pedagogía</b><small>Métodos y planificador de clase</small></span></a>
+      <a class="lnk" href="imprimibles.html"><i class="i i-printer" aria-hidden="true"></i><span><b>Imprimibles</b><small>Tableros, fichas y diplomas</small></span></a>
+    </div></details>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -38,7 +45,7 @@
       <div id="board" class="cb"></div>
       <div class="controls" style="justify-content:center;margin-top:4px">
         <button class="btn ghost sm" id="undo">↶ Deshacer</button>
-        <button class="btn ghost sm" id="hint">💡 Pista</button>
+        <button class="btn ghost sm" id="hint">Pista</button>
         <button class="btn sm" id="newgame">↻ Nueva partida</button>
       </div>
     </div>
@@ -48,8 +55,8 @@
       <div class="field">
         <label>Modo de juego</label>
         <div class="seg" id="mode">
-          <button data-v="ia" class="on">🤖 Contra la IA</button>
-          <button data-v="2p">👦👧 2 jugadores</button>
+          <button data-v="ia" class="on">Contra la IA</button>
+          <button data-v="2p">2 jugadores</button>
         </div>
       </div>
       <div class="field" id="sideField">
@@ -78,11 +85,11 @@
         <div id="clocks" style="display:none;gap:10px;margin-top:8px">
           <div class="card" style="flex:1;text-align:center;padding:10px">
             <div class="note mono" id="lblHuman">TÚ</div>
-            <div id="clkHuman" class="mono" style="font-size:26px;font-weight:700;color:var(--marfil)">5:00</div>
+            <div id="clkHuman" class="mono" style="font-size:26px;font-weight:700;color:var(--texto)">5:00</div>
           </div>
           <div class="card" style="flex:1;text-align:center;padding:10px">
             <div class="note mono" id="lblAI">IA</div>
-            <div id="clkAI" class="mono" style="font-size:26px;font-weight:700;color:var(--marfil)">5:00</div>
+            <div id="clkAI" class="mono" style="font-size:26px;font-weight:700;color:var(--texto)">5:00</div>
           </div>
         </div>
       </div>
@@ -93,11 +100,11 @@
       </div>
       <div class="field" id="openingField" style="display:none">
         <label>Apertura que estás jugando</label>
-        <div id="openingName" style="font-size:14.5px;color:var(--ambar);line-height:1.4"></div>
+        <div id="openingName" style="font-size:14.5px;color:var(--acento);line-height:1.4"></div>
       </div>
       <div class="field">
         <label>Jugadas</label>
-        <div class="moves" id="moves"><span style="color:#5E7568">Aún no hay jugadas.</span></div>
+        <div class="moves" id="moves"><span style="color:var(--texto2)">Aún no hay jugadas.</span></div>
       </div>
       <p class="note">Consejo docente: en <strong>Fácil</strong> la IA deja piezas a propósito, ideal para que un principiante gane sus primeras partidas y no se desanime.</p>
     </div>
@@ -127,7 +134,7 @@ window.PAGE_I18N={
     'An AI lives inside this page: it thinks about your moves and responds. Choose your color and difficulty. Everything happens in your browser — nothing is sent to any server.',
   'Modo de juego':'Game mode','Tu color':'Your color','Nivel de la IA':'AI level',
   'Reloj (practica con el tiempo)':'Clock (practice with time)','Piezas capturadas':'Captured pieces','Jugadas':'Moves',
-  '🤖 Contra la IA':'🤖 Against the AI','👦👧 2 jugadores':'👦👧 2 players',
+  'Contra la IA':'Against the AI','2 jugadores':'2 players',
   'Blancas ♔':'White ♔','Negras ♚':'Black ♚','Fácil':'Easy','Medio':'Medium','Difícil':'Hard',
   'Sin reloj':'No clock','5 min':'5 min','10 min':'10 min','15+5':'15+5',
   'Consejo docente: en Fácil la IA deja piezas a propósito, ideal para que un principiante gane sus primeras partidas y no se desanime.':
@@ -141,7 +148,7 @@ window.PAGE_I18N={
   'Aún no hay jugadas.':'No moves yet.',
   'Apertura que estás jugando':'Opening you\'re playing',
   'Apertura poco común — ¡tu propio camino!':'Uncommon opening — your own path!',
-  '↶ Deshacer':'↶ Undo','💡 Pista':'💡 Hint','↻ Nueva partida':'↻ New game'
+  '↶ Deshacer':'↶ Undo','Pista':'Hint','↻ Nueva partida':'↻ New game'
 };
 </script>
 <script src="assets/chess.js"></script>
@@ -171,8 +178,8 @@ function fmt(s){ s=Math.max(0,Math.ceil(s)); var m=Math.floor(s/60); var ss=s%60
 function drawClocks(){
   clkHuman.textContent=fmt(clocks.human); clkAI.textContent=fmt(clocks.ai);
   var active = board.state.turn===humanSide ? 'human':'ai';
-  clkHuman.style.color = (!gameOver && clockBase>0 && active==='human') ? 'var(--ambar)' : 'var(--marfil)';
-  clkAI.style.color = (!gameOver && clockBase>0 && active==='ai') ? 'var(--ambar)' : 'var(--marfil)';
+  clkHuman.style.color = (!gameOver && clockBase>0 && active==='human') ? 'var(--acento)' : 'var(--texto)';
+  clkAI.style.color = (!gameOver && clockBase>0 && active==='ai') ? 'var(--acento)' : 'var(--texto)';
 }
 function stopClocks(){ if(clockTimer){ clearInterval(clockTimer); clockTimer=null; } }
 function startClocks(){
@@ -195,13 +202,13 @@ function flagFall(who){
   stopClocks(); gameOver=true; board.lock(true);
   if(mode==='2p'){
     var winW = who!=='human'; // el del reloj caído pierde; human=blancas
-    statusEl.textContent = EN() ? ('⏱ Time\'s up. '+(winW?'White':'Black')+' wins.')
-                                : ('⏱ Se acabó el tiempo. Ganan '+(winW?'las blancas':'las negras')+'.');
+    statusEl.textContent = EN() ? ('Time\'s up. '+(winW?'White':'Black')+' wins.')
+                                : ('Se acabó el tiempo. Ganan '+(winW?'las blancas':'las negras')+'.');
     statusEl.className='status win';
     if(window.celebrate) celebrate(document.getElementById('board')); return;
   }
-  if(who==='human'){ statusEl.textContent=EN()?'⏱ You ran out of time. The AI won.':'⏱ Se te acabó el tiempo. Ganó la IA.'; statusEl.className='status lose'; }
-  else { statusEl.textContent=EN()?'⏱ The AI ran out of time! You won 🏆':'⏱ ¡A la IA se le acabó el tiempo! Ganaste 🏆'; statusEl.className='status win';
+  if(who==='human'){ statusEl.textContent=EN()?'You ran out of time. The AI won.':'Se te acabó el tiempo. Ganó la IA.'; statusEl.className='status lose'; }
+  else { statusEl.textContent=EN()?'The AI ran out of time! You won':'¡A la IA se le acabó el tiempo! Ganaste'; statusEl.className='status win';
     if(window.AA) AA.award('gana'); if(window.celebrate) celebrate(document.getElementById('board')); }
 }
 
@@ -311,12 +318,12 @@ function checkEnd(cont){
   if(st.result==='checkmate'){
     if(mode==='2p'){
       var gW = st.winner==='w';
-      statusEl.textContent=EN()?('Checkmate! '+(gW?'White':'Black')+' wins 🏆'):('¡Jaque mate! Ganan '+(gW?'las blancas':'las negras')+' 🏆'); statusEl.className='status win';
+      statusEl.textContent=EN()?('Checkmate! '+(gW?'White':'Black')+' wins'):('¡Jaque mate! Ganan '+(gW?'las blancas':'las negras')+''); statusEl.className='status win';
       if(window.celebrate) celebrate(document.getElementById('board'));
     } else {
       var humanWon = st.winner===humanSide;
-      statusEl.textContent = EN() ? (humanWon?'Checkmate! You won 🏆':'Checkmate. The AI won.')
-                                  : (humanWon?'¡Jaque mate! Ganaste 🏆':'Jaque mate. Ganó la IA.');
+      statusEl.textContent = EN() ? (humanWon?'Checkmate! You won':'Checkmate. The AI won.')
+                                  : (humanWon?'¡Jaque mate! Ganaste':'Jaque mate. Ganó la IA.');
       statusEl.className = 'status '+(humanWon?'win':'lose');
       if(humanWon){ if(window.AA) AA.award('gana'); if(window.celebrate) celebrate(document.getElementById('board')); }
     }
@@ -336,7 +343,7 @@ function renderSide(){
     var n=(i/2)+1;
     html+='<div><b>'+n+'.</b> '+sanList[i]+(sanList[i+1]?' &nbsp; '+sanList[i+1]:'')+'</div>';
   }
-  movesEl.innerHTML = html || '<span style="color:#5E7568">'+T('Aún no hay jugadas.')+'</span>';
+  movesEl.innerHTML = html || '<span style="color:var(--texto2)">'+T('Aún no hay jugadas.')+'</span>';
   movesEl.scrollTop=movesEl.scrollHeight;
   // capturas (las que TÚ capturaste = piezas del rival)
   capWEl.textContent = captured[humanSide].map(function(p){return GLYPH[p];}).join(' ');
@@ -354,9 +361,9 @@ function renderOpening(){
   fld.style.display='flex';
   if(op){
     nm.innerHTML='<strong>'+(EN()?op.en:op.es)+'</strong> '+
-      '<span class="mono" style="color:#8FB49B;font-size:12px">'+op.eco+'</span>';
+      '<span class="mono" style="color:var(--texto2);font-size:14.5px">'+op.eco+'</span>';
   } else {
-    nm.innerHTML='<span style="color:#9DAFA2">'+
+    nm.innerHTML='<span style="color:var(--texto2)">'+
       T('Apertura poco común — ¡tu propio camino!')+'</span>';
   }
 }
