@@ -161,6 +161,11 @@ for (const pagina of readdirSync(raiz).filter((f) => f.endsWith('.html'))) {
   }
 }
 
+// En el teléfono las fichas de Pedagogía cambian de cara sin girar: si la ficha
+// virada conserva el giro, el guion del reverso queda invisible.
+comprobar(/@media\(max-width:700px\)\{[^}]*\.gira\.vuelta \.gira-in[^}]*\{transform:none\}/.test(leer('pedagogia.html')),
+  'pedagogia.html: en el teléfono, la ficha virada no debe quedar girada');
+
 if (fallos.length) {
   console.error(fallos.map((f) => `✗ ${f}`).join('\n'));
   process.exit(1);
