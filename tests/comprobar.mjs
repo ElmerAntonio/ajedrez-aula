@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import probarTorneos from './torneo.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const leer = (ruta) => readFileSync(join(raiz, ruta), 'utf8');
@@ -66,6 +67,10 @@ for (const { t, fen, sol, want } of CHESS_PUZZLES.all) {
     comprobar(cumple, `Ejercicio «${t}»: ${desde}-${hasta} no consigue «${want}»`);
   }
 }
+
+// 6. Los torneos arman bien las rondas y la tabla.
+vm.runInContext(leer('assets/torneo.js'), contexto, { filename: 'assets/torneo.js' });
+fallos.push(...probarTorneos(contexto.Torneo));
 
 if (fallos.length) {
   console.error(fallos.map((f) => `✗ ${f}`).join('\n'));

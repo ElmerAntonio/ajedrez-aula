@@ -43,6 +43,7 @@ guarda local y solo se descarga en los equipos que de verdad la usan.
 | **`jugar.html`** | **Juega contra Stockfish 10**, un motor de ajedrez real que trabaja sin internet, en diez niveles que suben cuando ganas, **o en modo 2 jugadores**. Con tablero 3D, pantalla completa, pistas en dos pasos, avisos de piezas en peligro, repaso de errores, deshacer, lista de jugadas, capturas, **reloj** y un **reconocedor de aperturas** que nombra la apertura que estás jugando mientras mueves (p. ej. «Defensa Siciliana»). | Todos |
 | **`ruta.html`** | **Mi ruta:** un **árbol de habilidades tipo videojuego** que avanza de la iniciación a la competencia; cada nodo se ilumina al ganar su medalla, con **rango** y barra de progreso. | Alumnos |
 | **`arbitraje.html`** | Prácticas de **árbitro**: banco de **17 casos** de torneo (8 al azar por sesión) con la regla FIDE que los respalda y la adaptación para primaria. | Estudiantes de 7.º–9.º |
+| **`torneos.html`** | **Organiza el torneo de la clase:** escribes los nombres y arma las rondas (todos contra todos o sistema suizo), lleva la tabla con desempates e imprime ambas. Los nombres se guardan solo en ese equipo. | Maestros |
 | **`imprimibles.html`** | Materiales para **imprimir gratis**: tablero, fichas/cartas, planilla, hoja de actividad, **ficha del docente** (rúbrica + cotejo), **hoja de mini-juegos** y **diploma de participación**. | Maestros |
 | **`nivel.html`** | Test **riguroso por áreas** (reglas, piezas, especiales, táctica, estrategia, finales, notación, competencia) con preguntas de dificultad creciente y retos en el tablero. Puntuación **ponderada** que ubica en **cinco niveles** (Principiante → Experto) con **desglose por área** y recomendaciones. | Alumnos |
 
@@ -109,6 +110,7 @@ ajedrez-aula/
 ├── ruta.html           Mi ruta (árbol de habilidades tipo videojuego)
 ├── arbitraje.html      Prácticas de árbitro
 ├── imprimibles.html    Materiales para imprimir
+├── torneos.html        Organizador de torneos
 ├── nivel.html          Test de nivel
 ├── aviso-legal.html    Aviso legal · términos · licencia · privacidad
 ├── assets/
@@ -122,6 +124,7 @@ ajedrez-aula/
 │   ├── board3d.js      Tablero 3D real (WebGL/Three.js), opcional y detectado
 │   ├── pieces3d.js     Modelos 3D propios de las seis piezas (sin archivos externos)
 │   ├── vista.js        Elige tablero 3D o plano y pone la pantalla completa
+│   ├── torneo.js       Rondas, emparejamientos y tabla de los torneos
 │   ├── motor.js        Niveles de la IA y comunicación con Stockfish
 │   ├── vendor/stockfish/    Motor Stockfish 10 (GPL 3.0, licencia aparte)
 │   ├── vendor/three.min.js  Three.js local (solo se carga con el tablero 3D)

@@ -366,6 +366,12 @@ var HELP={
         en:['Guide for the teacher who never played: read it in order, top to bottom.']},
   pedagogia:{es:['Ideas para enseñar ajedrez en el aula, paso a paso y por edades.'],
              en:['Ideas to teach chess in the classroom, step by step and by age.']},
+  torneos:{es:['Toca el nombre de quien ganó, o «Tablas». Si te equivocas, toca otra vez para borrar el resultado.',
+               'Si alguien falta, da la partida a quien sí vino. Si alguien se va, usa «Retirar» en la lista de participantes.',
+               'Los nombres se quedan en este equipo. Con «Guardar copia» puedes pasar el torneo a otro.'],
+           en:['Tap the name of the winner, or “Draw”. If you make a mistake, tap again to clear the result.',
+               'If someone is absent, give the game to the player who came. If someone leaves, use “Withdraw” in the list of players.',
+               'The names stay on this device. Use “Save a copy” to move the tournament to another one.']},
   imprimibles:{es:['Descarga e imprime tableros, fichas y diplomas. Todo en blanco y negro para ahorrar tinta.'],
                en:['Download and print boards, pieces and diplomas. All in black and white to save ink.']}
 };
@@ -495,6 +501,7 @@ var DICT={
   'Casos reales de torneo escolar':'Real school-tournament cases',
   'Guía docente':'Teacher guide','40 láminas para proyectar':'40 slides to project',
   'Métodos y planificador de clase':'Methods and lesson planner',
+  'Torneos':'Tournaments','Rondas y tabla de tu clase':'Rounds and standings for your class',
   'Tableros, fichas y diplomas':'Boards, pieces and diplomas',
   'Abrir el menú':'Open the menu','Cerrar el menú':'Close the menu','Rol':'Role','Cambiar':'Change','Ayuda':'Help',
   '¡Medalla nueva!':'New badge!','por ganar':'not earned yet',
