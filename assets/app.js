@@ -25,11 +25,11 @@ var ROLES={
     hero:'Aquí tienes la guía, la pedagogía, los imprimibles y las prácticas para llevar el ajedrez a tu aula, aunque nunca hayas jugado.'},
   estudiante:{icono:'backpack', label:'Estudiante',
     // el estudiante no ve material docente (guía, pedagogía, imprimibles)
-    allow:['aprende','practicas','jugar','ruta','estrategias','aperturas','nivel','reglas','arbitraje'],
+    allow:['aprende','practicas','jugar','partidas','ruta','estrategias','aperturas','nivel','reglas','arbitraje'],
     hero:'Aprende, practica, juega contra la computadora y descubre tu nivel. Gana medallas y avanza en tu ruta.'},
   nino:{icono:'blocks', label:'Niño pequeño',
     // para los pequeños, solo lo esencial y divertido
-    allow:['aprende','jugar','practicas','ruta','reglas'],
+    allow:['aprende','jugar','partidas','practicas','ruta','reglas'],
     hero:'Conoce las piezas, mira cómo se mueven y diviértete con los juegos. No necesitas saber nada todavía.'}
 };
 function getRole(){ var r=lsGet(LS_ROLE); return ROLES[r]?r:null; }
@@ -334,12 +334,20 @@ var HELP={
               'Castling, en passant and promotion each have their own card.']},
   jugar:{es:['Elige jugar contra la computadora o entre dos personas. Si marcas «Subir el nivel cuando gano», cada victoria trae un rival un poco más fuerte.',
              'Toca «Pista» una vez para saber qué pieza mirar y otra vez para ver la jugada. «Deshacer» te devuelve a tu turno anterior.',
+             'Elige quién te acompaña: una maestra que explica, un rival que bromea o nadie. La música se enciende con su botón y empieza con tu primera jugada.',
              'El tablero 3D aparece solo si tu equipo puede con él; cámbialo con «Ver en 3D» o «Ver plano».',
              'Para estudiar aperturas con calma, visita la página «Aperturas».'],
          en:['Choose to play the computer or two players. With “Raise the level when I win” on, every win brings a slightly stronger opponent.',
              'Tap “Hint” once to learn which piece to look at, and again to see the move. “Undo” takes you back to your previous turn.',
+             'Choose your company: a teacher who explains, a rival who jokes, or nobody. Music has its own button and starts with your first move.',
              'The 3D board appears only if your device can handle it; switch with “View in 3D” or “View flat”.',
              'To study openings calmly, visit the “Openings” page.']},
+  partidas:{es:['Avanza con «Siguiente» o con las flechas del teclado. Toca una jugada de la lista para saltar a ella.',
+                '«Buscar los momentos clave» revisa la partida y te muestra dónde había una jugada mejor.',
+                '«Jugar desde aquí» abre esa posición contra la computadora para probar otra idea.'],
+            en:['Move on with “Next” or the arrow keys. Tap a move in the list to jump to it.',
+                '“Find the key moments” checks the game and shows you where there was a better move.',
+                '“Play from here” opens that position against the computer so you can try another idea.']},
   aperturas:{es:['Mueve en el tablero y el mapa te dice qué apertura estás jugando.',
                  'Toca una «apertura famosa» para recorrerla entera, o un «camino» para avanzar una jugada con nombre.',
                  '«Atrás» deshace; «Reiniciar» vuelve al principio.'],
@@ -528,6 +536,9 @@ var DICT={
 };
 /* cadenas que se repiten en todo el sitio (pie de página, avisos, botones comunes) */
 var COMMON={
+  'Mis partidas':'My games','Repasa jugada por jugada':'Review move by move',
+  'Ver en 3D':'View in 3D','Ver plano':'View flat','Pantalla completa':'Full screen','Salir':'Exit','Tablero de ajedrez en 3D':'3D chess board',
+  'Toca para ver la jugada':'Tap to see the move','Toca para detener la jugada':'Tap to stop the move',
   'Ajedrez en el Aula · material educativo libre · alojado en GitHub':
     'Chess in the Classroom · free educational material · hosted on GitHub',
   'Solo para enseñar y aprender. Material educativo abierto. No otorga certificados ni acreditación. Publicado con GitHub Pages.':

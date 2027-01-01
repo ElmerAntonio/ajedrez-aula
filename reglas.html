@@ -30,7 +30,7 @@
 .move-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:14px}
 @media(max-width:560px){.move-mini{grid-template-columns:1fr}}
 .mv{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:16px;text-align:center}
-.mv .cb{max-width:300px;margin:0 auto 10px}
+.mv .escena{margin-bottom:12px}
 .mv h3{margin:0;font-size:19px}
 .mv p{font-size:14.5px;margin-top:.25em}
 </style>
@@ -47,6 +47,7 @@
     </div></details>
     <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
       <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="partidas.html"><i class="i i-history" aria-hidden="true"></i><span><b>Mis partidas</b><small>Repasa jugada por jugada</small></span></a>
       <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
       <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
       <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
@@ -217,38 +218,6 @@
 <script src="assets/chess.js"></script>
 <script src="assets/board.js"></script>
 <script>
-(function(){
-'use strict';
-var C=window.Chess;
-var P=[
- {k:'K',nm:'Rey',sq:'d4',d:'Un paso en cualquier dirección.'},
- {k:'Q',nm:'Dama',sq:'d4',d:'Recto y diagonal, sin límite.'},
- {k:'R',nm:'Torre',sq:'d4',d:'En línea recta.'},
- {k:'B',nm:'Alfil',sq:'d4',d:'Solo en diagonal.'},
- {k:'N',nm:'Caballo',sq:'d4',d:'En forma de L; salta.'},
- {k:'P',nm:'Peón',sq:'d2',d:'Avanza recto, come en diagonal.'}
-];
-var holder=document.getElementById('moveMini');
-P.forEach(function(p){
-  var wrap=document.createElement('div'); wrap.className='mv';
-  var bd=document.createElement('div'); bd.className='cb';
-  wrap.appendChild(bd);
-  wrap.insertAdjacentHTML('beforeend','<h3>'+p.nm+'</h3><p>'+p.d+'</p>');
-  holder.appendChild(wrap);
-  var rc=C.sqToRC(p.sq);
-  var rows=Array(8).fill(null).map(function(){return Array(8).fill(null);});
-  rows[rc[0]][rc[1]]=p.k;
-  var fen=rows.map(function(row){var e=0,s='';row.forEach(function(c){if(!c){e++;}else{if(e){s+=e;e=0;}s+=c;}});if(e)s+=e;return s;}).join('/')+' w - - 0 1';
-  var b=new ChessBoard(bd,{fen:fen,interactive:false});
-  var st=C.parseFEN(fen);
-  C.legalMoves(st).filter(function(m){return m.from[0]===rc[0]&&m.from[1]===rc[1];})
-    .forEach(function(m){var cell=b.cells[m.to[0]+'-'+m.to[1]];if(cell)cell.classList.add('hint');});
-  var scell=b.cells[rc[0]+'-'+rc[1]]; if(scell) scell.classList.add('sel');
-});
-if(window.AA&&AA.translateEls) AA.translateEls();
-})();
-</script>
-<script>
 window.PAGE_I18N={
   __title:'Chess rules · Chess in the Classroom',
   'Reglamento · referencia completa':'Rulebook · complete reference',
@@ -371,5 +340,35 @@ window.PAGE_I18N={
 };
 </script>
 <script src="assets/app.js"></script>
+<script src="assets/vista.js"></script>
+<script>
+(function(){
+'use strict';
+var C=window.Chess;
+var P=[
+ {k:'K',nm:'Rey',sq:'d4',d:'Un paso en cualquier dirección.'},
+ {k:'Q',nm:'Dama',sq:'d4',d:'Recto y diagonal, sin límite.'},
+ {k:'R',nm:'Torre',sq:'d4',d:'En línea recta.'},
+ {k:'B',nm:'Alfil',sq:'d4',d:'Solo en diagonal.'},
+ {k:'N',nm:'Caballo',sq:'d4',d:'En forma de L; salta.'},
+ {k:'P',nm:'Peón',sq:'d2',d:'Avanza recto, come en diagonal.'}
+];
+var holder=document.getElementById('moveMini');
+P.forEach(function(p){
+  var wrap=document.createElement('div'); wrap.className='mv';
+  var bd=document.createElement('div'); bd.className='cb';
+  var es=document.createElement('div'); es.className='escena'; es.appendChild(bd); wrap.appendChild(es);
+  wrap.insertAdjacentHTML('beforeend','<h3>'+p.nm+'</h3><p>'+p.d+'</p>');
+  holder.appendChild(wrap);
+  var rc=C.sqToRC(p.sq);
+  var rows=Array(8).fill(null).map(function(){return Array(8).fill(null);});
+  rows[rc[0]][rc[1]]=p.k;
+  var fen=rows.map(function(row){var e=0,s='';row.forEach(function(c){if(!c){e++;}else{if(e){s+=e;e=0;}s+=c;}});if(e)s+=e;return s;}).join('/')+' w - - 0 1';
+  var b=Tablero(bd,{fen:fen,interactive:false}), va=C.legalMoves(C.parseFEN(fen)).map(function(m){ return m.to; });
+  b.marca({sel:[p.sq],hint:va});
+});
+if(window.AA&&AA.translateEls) AA.translateEls();
+})();
+</script>
 </body>
 </html>

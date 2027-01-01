@@ -32,6 +32,7 @@
     </div></details>
     <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
       <a class="lnk on" href="jugar.html" aria-current="page"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="partidas.html"><i class="i i-history" aria-hidden="true"></i><span><b>Mis partidas</b><small>Repasa jugada por jugada</small></span></a>
       <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
       <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
       <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
@@ -56,6 +57,8 @@
     <div class="mesa" id="mesa">
       <div class="mesa-info">
         <div class="status" id="status" role="status">Tú juegas con blancas. Te toca mover.</div>
+        <p class="voz" id="voz" hidden><span class="voz-f" id="vozF" aria-hidden="true"></span><span><b id="vozN"></b> <span id="vozT" aria-live="polite"></span></span></p>
+        <div class="balanza" id="balanza" role="img"><span id="balA"></span><i><b id="balB"></b></i><span id="balC"></span></div>
         <div class="relojes" id="clocks" hidden>
           <div id="boxHuman"><span id="lblHuman">Tú</span><b id="clkHuman">5:00</b></div>
           <div id="boxAI"><span id="lblAI">IA</span><b id="clkAI">5:00</b></div>
@@ -75,6 +78,7 @@
           <button class="btn ghost sm" id="undo">↶ Deshacer</button>
           <button class="btn ghost sm" id="newgame">↻ Nueva partida</button>
           <button class="btn ghost sm" id="flip">Girar tablero</button>
+          <button class="btn ghost sm" id="musica"></button>
           <button class="btn ghost sm" id="view3d" hidden>Ver en 3D</button>
           <button class="btn ghost sm" id="full">Pantalla completa</button>
         </div>
@@ -99,10 +103,19 @@
         </div>
       </div>
       <div class="field solo-ia">
+        <label>Tu rival</label>
+        <div class="seg" id="voces">
+          <button data-v="maestra">Maestra paciente</button>
+          <button data-v="bromista">Rival bromista</button>
+          <button data-v="no">En silencio</button>
+        </div>
+        <p class="note">Comenta la partida con frases ya escritas. No es una conversación.</p>
+      </div>
+      <div class="field solo-ia">
         <label for="level">Nivel de la IA</label>
         <output class="nivel-txt" id="levelTxt" for="level"></output>
         <input type="range" id="level" min="1" max="10" step="1">
-        <label class="marca"><input type="checkbox" id="auto" checked> <span>Subir el nivel cuando gano</span></label>
+        <div class="marca"><input type="checkbox" id="auto" checked><label for="auto">Subir el nivel cuando gano</label></div>
       </div>
       <div class="field solo-ia">
         <label>Ayudas para aprender</label>
@@ -122,6 +135,23 @@
         </div>
       </div>
       <div class="field">
+        <label>Marcador</label>
+        <p class="cuenta" id="cuenta"></p>
+        <div class="marca"><input type="checkbox" id="verBal"><label for="verBal">Mostrar quién lleva más puntos en piezas</label></div>
+        <p class="note">Peón 1, caballo y alfil 3, torre 5, dama 9. Tener más puntos ayuda, pero la partida se gana con jaque mate.</p>
+        <button class="btn ghost sm" id="cero" style="justify-self:start;align-self:flex-start">Poner el marcador en cero</button>
+      </div>
+      <div class="field" id="musicaCampo">
+        <label>Música para jugar</label>
+        <p class="note">Toca un título para oírlo. Marca los que quieres en tu lista; suenan uno tras otro mientras juegas.</p>
+        <ul class="discos" id="discos"></ul>
+        <div class="controls">
+          <button class="btn ghost sm" id="musTodas">Marcar todas</button>
+          <button class="btn ghost sm" id="musSig">Siguiente pieza</button>
+        </div>
+        <div class="marca"><label for="musVol">Volumen</label><input type="range" id="musVol" min="5" max="100" step="5"></div>
+      </div>
+      <div class="field">
         <label>Piezas capturadas</label>
         <div class="captured" id="capW"></div>
         <div class="captured" id="capB"></div>
@@ -133,6 +163,11 @@
       <div class="field">
         <label>Jugadas</label>
         <div class="moves" id="moves"><span style="color:var(--texto2)">Aún no hay jugadas.</span></div>
+        <div class="controls">
+          <button class="btn ghost sm" id="guardar" disabled>Guardar partida</button>
+          <a class="btn ghost sm" href="partidas.html">Mis partidas</a>
+        </div>
+        <p class="note" id="guardada" role="status">Las partidas terminadas se guardan solas en este equipo, sin nombres.</p>
       </div>
       <div class="field" id="repaso" hidden>
         <label>Para repasar</label>
@@ -172,6 +207,17 @@ window.PAGE_I18N={
   'Ayudas para aprender':'Learning aids','Con ayudas':'With aids','Sin ayudas':'No aids',
   'Te avisa si una pieza corre peligro y te deja cambiar una jugada que sale cara. La pista funciona siempre.':
     'It warns you when a piece is in danger and lets you change a costly move. The hint always works.',
+  'Tu rival':'Your opponent','Maestra paciente':'Patient teacher','Rival bromista':'Joking rival','En silencio':'Silent',
+  'Comenta la partida con frases ya escritas. No es una conversación.':'Comments on the game with pre-written lines. It is not a conversation.',
+  'Marcador':'Score','Mostrar quién lleva más puntos en piezas':'Show who has more points in pieces',
+  'Peón 1, caballo y alfil 3, torre 5, dama 9. Tener más puntos ayuda, pero la partida se gana con jaque mate.':
+    'Pawn 1, knight and bishop 3, rook 5, queen 9. Having more points helps, but the game is won by checkmate.',
+  'Poner el marcador en cero':'Reset the score',
+  'Guardar partida':'Save game','Mis partidas':'My games',
+  'Las partidas terminadas se guardan solas en este equipo, sin nombres.':'Finished games are saved on this device automatically, with no names.',
+  'Música para jugar':'Music to play by','Siguiente pieza':'Next piece','Volumen':'Volume',
+  'Toca un título para oírlo. Marca los que quieres en tu lista; suenan uno tras otro mientras juegas.':
+    'Tap a title to hear it. Tick the ones you want in your list; they play one after another while you play.',
   'Para repasar':'To review','Cambiar jugada':'Change move','Seguir así':'Keep it','Girar tablero':'Flip board',
   'Ver en 3D':'View in 3D','Ver plano':'View flat','Pantalla completa':'Full screen','Salir':'Exit',
   'Tablero 3D: tu equipo puede con él.':'3D board: your device can handle it.',
@@ -199,6 +245,9 @@ window.PAGE_I18N={
 <script src="assets/app.js"></script>
 <script src="assets/motor.js"></script>
 <script src="assets/vista.js"></script>
+<script src="assets/personajes.js"></script>
+<script src="assets/musica.js"></script>
+<script src="assets/partidas.js"></script>
 <script>
 (function(){
 'use strict';
@@ -225,12 +274,102 @@ var auto=lee('aa_ia_auto')!=='0', ayudas=lee('aa_ia_ayudas')!=='0';
 var derrotas=parseInt(lee('aa_ia_derrotas'),10)||0;
 var ronda=0;                     // cambia al deshacer o empezar: descarta respuestas viejas
 var antes=null;                  // valoración de la posición antes de tu jugada
-var errores=[], pista=null, pausa=null;
+var errores=[], pista=null, pausa=null, jugadas=[], pid='';
 
 var statusEl=$('status');
 function di(es,en,cls){ statusEl.textContent=L(es,en); statusEl.className='status'+(cls?' '+cls:''); }
 function consejo(txt,conBotones){
   $('tip').hidden=!txt; $('tipText').textContent=txt||''; $('tipBtns').hidden=!conBotones;
+}
+
+/* ---------- el rival que comenta ---------- */
+var voz=lee('aa_ia_voz')||'maestra';
+function habla(tema,pieza){
+  if(mode!=='ia' || !Personajes.hay(voz)) return;
+  $('vozF').textContent=Personajes.ficha(voz); $('vozN').textContent=Personajes.nombre(voz,EN())+':';
+  $('vozT').textContent=tema ? Personajes.frase(voz,tema,EN(),pieza) : '';
+}
+function EN(){ return L(false,true); }
+function dice(txt){ habla(''); $('vozT').textContent=txt; }
+function pintaVoz(){ $('voz').hidden = mode!=='ia' || !Personajes.hay(voz); marcaSeg('voces',voz); }
+/* de tu jugada, lo más llamativo */
+function comentaTuya(mv){
+  if(mv.promotion) habla('corona');
+  else if(Chess.status(board.state).check) habla('leJaque');
+  else if(mv.castle) habla('enroque');
+  else if(mv.capture||mv.ep) habla('pierde',ficha(mv.ep?'p':mv.capture));
+  else return false;
+  return true;
+}
+var calladas=0;                                     // jugadas tranquilas desde el último comentario
+function comentaSuya(mv,san,previo,yaHablo){
+  if(Chess.status(board.state).check) habla('jaque');
+  else if(mv.capture||mv.ep) habla('come',ficha(mv.ep?'p':mv.capture));
+  else if(yaHablo || ++calladas<3) return;
+  else {
+    var porque=voz==='maestra' && Math.random()<.5 && motivo(previo,mv);
+    if(porque && porque!==motivo.nada()) dice(L('Jugué '+san+': ','I played '+san+': ')+porque+'.');
+    else habla('sigue');
+  }
+  calladas=0;
+}
+
+/* ---------- marcador ---------- */
+var verBal=lee('aa_ia_balanza')!=='0', cuentas;
+try{ cuentas=JSON.parse(lee('aa_cuentas')); }catch(e){}
+if(!cuentas || !cuentas.ia || !cuentas.dos) cuentas={ia:[0,0,0],dos:[0,0,0]};   // [gana el primero, tablas, gana el segundo]
+function pintaCuenta(){
+  var c=mode==='2p'?cuentas.dos:cuentas.ia;
+  $('cuenta').textContent = mode==='2p'
+    ? L('Blancas ','White ')+c[0]+L(' · Empates ',' · Draws ')+c[1]+L(' · Negras ',' · Black ')+c[2]
+    : L('Ganadas ','Won ')+c[0]+L(' · Empates ',' · Draws ')+c[1]+L(' · Perdidas ',' · Lost ')+c[2];
+}
+function suma(gana){
+  if(contada) return;
+  (mode==='2p'?cuentas.dos:cuentas.ia)[!gana?1:gana===primero()?0:2]++;
+  pon('aa_cuentas',JSON.stringify(cuentas)); pintaCuenta();
+}
+function pintaBalanza(){
+  $('balanza').hidden=!verBal; if(!verBal) return;
+  var a=primero(), d=0;
+  board.state.board.forEach(function(f){ f.forEach(function(p){
+    if(p && !/k/i.test(p)) d+=VALOR[p.toLowerCase()]*(Chess.colorOf(p)===a?1:-1); }); });
+  var n1=mode==='2p'?L('Blancas','White'):L('Tú','You'), n2=mode==='2p'?L('Negras','Black'):L('IA','AI');
+  $('balA').textContent=n1+(d>0?' +'+d:''); $('balC').textContent=n2+(d<0?' +'+(-d):'');
+  $('balanza').classList.toggle('negras',a==='b'); $('balB').style.width=Math.max(6,Math.min(94,50+d*3.5))+'%';
+  $('balanza').setAttribute('aria-label',d?(d>0?n1:n2)+' +'+Math.abs(d):L('Puntos iguales','Even points'));
+}
+
+/* ---------- música ---------- */
+var musica=lee('aa_musica')==='1', lista;
+try{ lista=JSON.parse(lee('aa_musica_lista')); }catch(e){}
+if(!Array.isArray(lista)||!lista.length) lista=Musica.obras.map(function(o){ return o.id; });
+/* los diez títulos: el nombre suena, la casilla lo pone en la lista */
+Musica.obras.forEach(function(o){
+  var li=document.createElement('li'), b=document.createElement('button'), c=document.createElement('input');
+  var nom=L(o.es,o.en), de=o.propia?L('Hecha para este sitio','Made for this site'):o.de||L(o.deEs,o.deEn);
+  b.type='button'; b.dataset.id=o.id; b.innerHTML='<b>'+nom+'</b><span>'+L(o.tipoEs,o.tipoEn)+' · '+de+'</span>';
+  b.addEventListener('click',function(){
+    if(Musica.actual()===o.id){ musica=false; Musica.para(); } else { musica=true; Musica.toca(o.id); }
+    pon('aa_musica',musica?'1':'0'); pintaMusica();
+  });
+  c.type='checkbox'; c.checked=lista.indexOf(o.id)>=0; c.setAttribute('aria-label',L('En mi lista: ','In my list: ')+nom);
+  c.addEventListener('change',function(){
+    lista=lista.filter(function(x){ return x!==o.id; }); if(c.checked) lista.push(o.id); ponLista();
+  });
+  li.appendChild(c); li.appendChild(b); $('discos').appendChild(li);
+});
+function ponLista(){                               // en el orden en que se ven
+  lista=Musica.obras.map(function(o){ return o.id; }).filter(function(x){ return lista.indexOf(x)>=0; });
+  pon('aa_musica_lista',JSON.stringify(lista)); Musica.lista(lista);
+  var todas=lista.length===Musica.obras.length; $('musTodas').textContent=todas?L('Quitar todas','Clear all'):L('Marcar todas','Select all');
+  $('musSig').disabled=lista.length===1;
+}
+function pintaMusica(){
+  $('musica').innerHTML='<i class="i i-music" aria-hidden="true"></i>'+L('Música: ','Music: ')+(musica?L('sí','on'):L('no','off'));
+  $('musica').setAttribute('aria-pressed',musica?'true':'false');
+  Array.prototype.forEach.call($('discos').querySelectorAll('button'),function(b){ var s=Musica.actual()===b.dataset.id;
+    b.classList.toggle('suena',s); b.setAttribute('aria-pressed',s?'true':'false'); });
 }
 
 /* ---------- nivel ---------- */
@@ -245,8 +384,7 @@ function pintaNivel(){
 }
 /* Cada victoria sube un nivel; dos derrotas seguidas bajan uno. */
 function cuenta(gano){
-  if(contada || mode!=='ia') return '';
-  contada=true;
+  if(contada) return '';
   derrotas = gano ? 0 : derrotas+1;
   var txt='';
   if(auto && gano && nivel<10){
@@ -313,7 +451,18 @@ function termina(gana,como){
     if(como==='tiempo') di('Se te acabó el tiempo. Ganó la IA.','You ran out of time. The AI won.','lose');
     else di('Jaque mate. Ganó la IA.','Checkmate. The AI won.','lose');
   }
+  if(mode==='ia') habla(!gana?'tablas':gana===humanSide?'gana':'derrota');
+  archiva(!gana?'1/2-1/2':gana==='w'?'1-0':'0-1');
+  suma(gana); contada=true; Musica.para();
   consejo(extra); repaso();
+}
+/* guarda la partida en este equipo (ver partidas.js) */
+function archiva(r){
+  var u=jugadas.slice(0,sanList.length); if(u.length<4) return;
+  pid=pid||'p'+Date.now();
+  var ok=Partidas.guarda({id:pid,f:Date.now(),m:mode,l:humanSide,n:nivel,r:r,u:u});
+  $('guardada').innerHTML=ok ? L('Partida guardada. <a href="partidas.html#'+pid+'">Repasarla jugada por jugada</a>.','Game saved. <a href="partidas.html#'+pid+'">Review it move by move</a>.')
+    : L('Este navegador no permite guardar partidas.','This browser does not allow saving games.');
 }
 function faltaMaterial(){
   var menores=0, otras=0;
@@ -334,19 +483,23 @@ function checkEnd(sigue){
 /* ---------- jugadas ---------- */
 function anota(mv,san){
   if(mv.capture||mv.ep){ var who=Chess.colorOf(mv.piece); captured[who].push(mv.ep?(who==='w'?'p':'P'):mv.capture); }
+  jugadas=jugadas.slice(0,sanList.length); jugadas.push(sq(mv.from)+sq(mv.to)+(mv.promotion||''));
   sanList.push(san); claves.push(clave(board.state));
-  addIncrement(Chess.colorOf(mv.piece)); renderSide();
+  addIncrement(Chess.colorOf(mv.piece)); renderSide(); pintaBalanza();
 }
 function guarda(){                                  // antes de cada jugada de una persona
+  if(musica) Musica.toca();
   pila.push({fen:Motor.fen(board.state), san:sanList.slice(), w:captured.w.slice(), b:captured.b.slice(),
     claves:claves.slice(), last:board.lastMove, errores:errores.slice()});
 }
+var yaHablo=false;                                  // ¿comentó tu última jugada?
 function trasJugar(mv,san){
   pista=null; consejo('');
   var previa=antes, fenPrevio=pila.length?pila[pila.length-1].fen:null; antes=null;
   anota(mv,san);
   checkEnd(function(){
     if(mode==='2p'){ turno(); return; }
+    yaHablo=comentaTuya(mv);
     board.lock(true); thinking=true;
     di('La IA está pensando…','The AI is thinking…');
     if(ayudas && previa && fenPrevio) revisa(mv,san,previa,fenPrevio);
@@ -361,12 +514,12 @@ function juegaIA(){
     setTimeout(function(){                          // que no conteste de golpe
       if(r!==ronda || gameOver) return;
       if(!mv){ thinking=false; board.lock(false); return; }
-      var san=Chess.toSAN(board.state,mv);
+      var previo=board.state, san=Chess.toSAN(previo,mv);
       board.applyMove(mv,function(){
         if(r!==ronda || gameOver) return;
         thinking=false; board.lock(false);
         anota(mv,san);
-        checkEnd(turno);
+        checkEnd(function(){ comentaSuya(mv,san,previo,yaHablo); turno(); });
       });
     },Math.max(0,450-(Date.now()-t0)));
   });
@@ -431,7 +584,7 @@ function revisa(mv,san,previa,fenPrevio){
   });
 }
 $('tipGo').addEventListener('click',function(){ var f=pausa; pausa=null; consejo(''); if(f) f(); });
-$('tipBack').addEventListener('click',function(){ deshace(); });
+$('tipBack').addEventListener('click',function(){ deshace(); habla('cambia'); });
 
 /* por qué es buena una jugada, en palabras sencillas y comprobables */
 function motivo(s,m){
@@ -450,8 +603,9 @@ function motivo(s,m){
     var ya=alf(s).map(function(k){ return sq(k.from); });
     if(alf(tras).some(function(k){ return ya.indexOf(sq(k.from))<0; })) return L('abre el paso a un alfil','it opens the way for a bishop');
   }
-  return L('es la más fuerte según el motor','it is the strongest according to the engine');
+  return motivo.nada();
 }
+motivo.nada=function(){ return L('es la más fuerte según el motor','it is the strongest according to the engine'); };
 /* primera pulsación: qué pieza mirar · segunda: la jugada y su motivo */
 $('hint').addEventListener('click',function(){
   if(thinking || gameOver || board._animating || board.pendingPromo) return;
@@ -486,6 +640,7 @@ function renderSide(){
   var html='';
   for(var i=0;i<sanList.length;i+=2)
     html+='<div><b>'+(i/2+1)+'.</b> '+sanList[i]+(sanList[i+1]?' &nbsp; '+sanList[i+1]:'')+'</div>';
+  $('guardar').disabled=sanList.length<4;
   $('moves').innerHTML=html||'<span style="color:var(--texto2)">'+T('Aún no hay jugadas.')+'</span>';
   $('moves').scrollTop=$('moves').scrollHeight;
   var a=primero();
@@ -506,6 +661,19 @@ function marcaSeg(id,v){ Array.prototype.forEach.call($(id).children,function(x)
 seg('mode',function(v){ mode=v;
   Array.prototype.forEach.call(document.querySelectorAll('.solo-ia'),function(x){ x.style.display=v==='2p'?'none':''; });
   newGame(); });
+seg('voces',function(v){ voz=v; pon('aa_ia_voz',v); pintaVoz(); calladas=0; habla('inicio'); });
+$('verBal').addEventListener('change',function(){ verBal=this.checked; pon('aa_ia_balanza',verBal?'1':'0'); pintaBalanza(); });
+$('cero').addEventListener('click',function(){ cuentas[mode==='2p'?'dos':'ia']=[0,0,0]; pon('aa_cuentas',JSON.stringify(cuentas)); pintaCuenta(); });
+$('musica').hidden=$('musicaCampo').hidden=!Musica.hay;
+Musica.alCambiar(pintaMusica); ponLista();
+$('musTodas').addEventListener('click',function(){
+  var si=lista.length<Musica.obras.length; lista=si?Musica.obras.map(function(o){ return o.id; }):[]; ponLista();
+  Array.prototype.forEach.call($('discos').querySelectorAll('input'),function(c){ c.checked=si; }); });
+$('musSig').addEventListener('click',function(){ if(Musica.suena()) Musica.siguiente(); else { musica=true; pon('aa_musica','1'); Musica.toca(); } });
+$('musVol').value=parseInt(lee('aa_musica_vol'),10)||60; Musica.volumen($('musVol').value/100);
+$('musVol').addEventListener('input',function(){ pon('aa_musica_vol',this.value); Musica.volumen(this.value/100); });
+$('musica').addEventListener('click',function(){ musica=!musica; pon('aa_musica',musica?'1':'0'); pintaMusica();
+  if(!musica) Musica.para(); else if(!gameOver) Musica.toca(); });
 seg('side',function(v){ humanSide=v; newGame(); });
 seg('clockSel',function(v){ clockBase=+v*60; clockInc=v==='15'?5:0; newGame(); });
 seg('aids',function(v){ ayudas=v==='1'; pon('aa_ia_ayudas',v);
@@ -515,18 +683,19 @@ $('level').addEventListener('input',function(){ nivel=+this.value; derrotas=0; p
 $('auto').addEventListener('change',function(){ auto=this.checked; pon('aa_ia_auto',auto?'1':'0'); });
 $('flip').addEventListener('click',function(){ if(!board._animating) board.setFlip(!board.flip); });
 $('newgame').addEventListener('click',newGame);
+$('guardar').addEventListener('click',function(){ if(!gameOver) archiva('*'); });
 $('undo').addEventListener('click',deshace);
 
 function newGame(){
   if(board._animating){ setTimeout(newGame,120); return; }
-  ronda++; pila=[]; sanList=[]; captured={w:[],b:[]}; errores=[]; antes=null; pista=null; pausa=null;
+  ronda++; pila=[]; sanList=[]; jugadas=[]; pid=''; captured={w:[],b:[]}; errores=[]; antes=null; pista=null; pausa=null;
   gameOver=false; thinking=false; contada=false;
   board.setState(Chess.START_FEN); claves=[clave(board.state)];
   board.allowedSide = mode==='2p' ? null : humanSide;
   board.setFlip(mode==='ia' && humanSide==='b'); board.lock(false);
   $('lblHuman').textContent = mode==='2p' ? L('Blancas','White') : L('Tú','You');
   $('lblAI').textContent    = mode==='2p' ? L('Negras','Black') : L('IA','AI');
-  consejo(''); repaso(); startClocks(); renderSide();
+  consejo(''); repaso(); startClocks(); renderSide(); pintaBalanza(); pintaCuenta(); pintaVoz(); calladas=0; habla('inicio');
   if(mode==='2p'){ turno(); return; }
   if(humanSide==='b'){ di('Tú juegas con negras. La IA abre.','You play Black. The AI opens.'); juegaIA(); return; }
   di('Tú juegas con blancas. Te toca mover.','You play White. Your move.');
@@ -539,7 +708,7 @@ function deshace(){
   board.setState(p.fen); board.lastMove=p.last||null; board.render(); board.lock(false);
   sanList=p.san; captured={w:p.w,b:p.b}; claves=p.claves; errores=p.errores;
   if(sigueReloj){ ['w','b'].forEach(function(c){ if(clocks[c]<=0) clocks[c]=30; }); corre(); }
-  consejo(''); repaso(); renderSide(); turno();
+  consejo(''); repaso(); renderSide(); pintaBalanza(); turno();
 }
 
 /* ---------- arranque ---------- */
@@ -554,8 +723,24 @@ Vista({caja:$('board'), mesa:$('mesa'), boton:$('view3d'), completa:$('full'), n
     window.AA_board=b;
   }});
 ['mode','side','clockSel'].forEach(function(id){ marcaSeg(id,$(id).querySelector('.on').dataset.v); });
-marcaSeg('aids',ayudas?'1':'0'); $('auto').checked=auto; pintaNivel();
+marcaSeg('aids',ayudas?'1':'0'); $('auto').checked=auto; $('verBal').checked=verBal; pintaNivel(); pintaMusica();
 newGame();
+/* viene de «Mis partidas»: sigue desde la jugada elegida */
+(function(){
+  var x=null; try{ x=JSON.parse(sessionStorage.getItem('aa_seguir')); sessionStorage.removeItem('aa_seguir'); }catch(e){}
+  if(!x || !x.u) return;
+  if(x.m==='2p'){ marcaSeg('mode','2p'); mode='2p'; Array.prototype.forEach.call(document.querySelectorAll('.solo-ia'),function(c){ c.style.display='none'; }); }
+  humanSide=x.l==='b'?'b':'w'; marcaSeg('side',humanSide); ronda++; thinking=false;
+  board.setState(Chess.START_FEN); sanList=[]; jugadas=[]; claves=[clave(board.state)]; pila=[]; captured={w:[],b:[]};
+  x.u.every(function(u){
+    var mv=Motor.jugada(board.state,u); if(!mv) return false;
+    if(mode==='2p'||Chess.colorOf(mv.piece)===humanSide)
+      pila.push({fen:Motor.fen(board.state),san:sanList.slice(),w:captured.w.slice(),b:captured.b.slice(),claves:claves.slice(),last:board.lastMove,errores:[]});
+    var san=Chess.toSAN(board.state,mv); board.state=Chess.makeMove(board.state,mv); board.lastMove=mv; anota(mv,san); return true;
+  });
+  board.allowedSide=mode==='2p'?null:humanSide; board.setFlip(mode==='ia'&&humanSide==='b'); board.lock(false);
+  if(mode==='ia' && board.state.turn!==humanSide) juegaIA(); else turno();
+})();
 /* el motor se abre con la página ya dibujada para no frenarla */
 window.addEventListener('load',function(){ setTimeout(function(){ empezado=true; Motor.prepara();
   if(ayudas && mode==='ia' && !thinking && !sanList.length) valora(); },300); });

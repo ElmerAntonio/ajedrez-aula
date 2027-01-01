@@ -10,6 +10,9 @@
    Fondo transparente para dejar ver el foco de lámpara del CSS.
    Piezas de marfil y de ébano (negro pleno, sin contornos claros).
    Solo se dibuja cuando algo cambia: en reposo no gasta batería.
+   Todos los tableros de una página comparten un solo motor gráfico
+   (los navegadores permiten muy pocos): cada uno se dibuja en él y se
+   copia a su propio lienzo.
    ============================================================ */
 (function(global){
 'use strict';
@@ -23,6 +26,50 @@ var COL = {
   sel:0xff5b35, hint:0x6fa37c, last:0xe9c98f, check:0xc8503c
 };
 
+/* ---- motor gráfico y materiales, uno para toda la página ---- */
+var G=null, vivos=[];
+function motor(){
+  if(G) return G;
+  var r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(1); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+  if('outputColorSpace' in r) r.outputColorSpace=THREE.SRGBColorSpace;
+  r.domElement.addEventListener('webglcontextrestored',function(){ vivos.forEach(function(b){ b._draw(); }); });
+  // el reflejo del «cuarto» da volumen a las negras sin aclararlas
+  var env=studio(r).texture;
+  function std(color,rough,i){ var o={color:color,roughness:rough}; if(i){ o.envMap=env; o.envMapIntensity=i; } return new THREE.MeshStandardMaterial(o); }
+  G={r:r,lado:0, white:std(COL.white,0.38,0.35), black:std(COL.black,0.30,0.55),
+     frame:std(COL.frame,0.6), lip:std(COL.frameDark,0.55), light:std(COL.light,0.5), dark:std(COL.dark,0.5),
+     gTile:new THREE.BoxGeometry(0.98,0.12,0.98), gBase:new THREE.BoxGeometry(9.1,0.5,9.1), gLip:new THREE.BoxGeometry(8.16,0.18,8.16),
+     gDisc:new THREE.CylinderGeometry(0.16,0.16,0.04,24), gRing:new THREE.RingGeometry(0.37,0.47,40).rotateX(-Math.PI/2),
+     gCaja:new THREE.BoxGeometry(1,1,1), gCono:new THREE.ConeGeometry(0.28,0.5,3).rotateX(Math.PI/2).scale(1,0.15,1),
+     gPlano:new THREE.PlaneGeometry(9.1,9.1).rotateX(-Math.PI/2), letras:{}};
+  return G;
+}
+/* letras y números en el marco, derechos para quien mira */
+function letras(flip){
+  var k=flip?'n':'b'; if(G.letras[k]) return G.letras[k];
+  var N=1024, c=document.createElement('canvas'), x=c.getContext('2d'), u=N/9.1, i;
+  c.width=c.height=N; x.fillStyle='#f4ecdc'; x.textAlign='center'; x.textBaseline='middle';
+  x.font='600 '+Math.round(u*0.37)+'px "Atkinson Hyperlegible Next",system-ui,sans-serif';
+  for(i=0;i<8;i++){
+    x.fillText('abcdefgh'[flip?7-i:i],(1.05+i)*u,8.87*u);
+    x.fillText(flip?i+1:8-i,0.23*u,(1.05+i)*u);
+  }
+  var t=new THREE.CanvasTexture(c); if('colorSpace' in t) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
+  return G.letras[k]=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false});
+}
+
+/* texto corto escrito sobre una casilla */
+var gTexto=null;
+function rotulo(txt,pos,flip){
+  var c=document.createElement('canvas'), x=c.getContext('2d'); c.width=c.height=128;
+  x.fillStyle='#2A1606'; x.textAlign='center'; x.textBaseline='middle'; x.font='700 70px "Atkinson Hyperlegible Next",system-ui,sans-serif'; x.fillText(txt,64,66);
+  var t=new THREE.CanvasTexture(c); if('colorSpace' in t) t.colorSpace=THREE.SRGBColorSpace;
+  gTexto=gTexto||new THREE.PlaneGeometry(0.98,0.98).rotateX(-Math.PI/2);
+  var m=new THREE.Mesh(gTexto,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
+  m.position.set(pos.x,0.262,pos.z); m.rotation.y=flip?Math.PI:0; return m;
+}
+
 /* =================== el componente =================== */
 function Board3D(container, opts){
   opts=opts||{};
@@ -33,11 +80,13 @@ function Board3D(container, opts){
   this.allowedSide=opts.allowedSide||null;
   this.onMove=opts.onMove||function(){};
   this.onDrop=opts.onDrop||null;
+  this.marcas=null; this.foco=null; this.conLetras=opts.letras!==false;
   this.sel=null; this.legal=[]; this.lastMove=null;
   this.pendingPromo=null;
   this.pieceMeshes={}; this.marks=[];
   this._raf=0; this._animating=false; this._dead=false;
   this._buildScene();
+  vivos.push(this);
   this.render();
 }
 
@@ -46,9 +95,16 @@ Board3D.prototype._buildScene=function(){
   box.classList.add('cb','cb3d');
   box.innerHTML='';
   var cv=document.createElement('canvas'); cv.className='cb3d-canvas';
-  cv.setAttribute('role','img');
-  cv.setAttribute('aria-label',global.AA&&AA.t?AA.t('Tablero de ajedrez en 3D'):'Tablero de ajedrez en 3D');
-  box.appendChild(cv); this.canvas=cv;
+  cv.setAttribute('aria-hidden','true');
+  box.appendChild(cv); this.canvas=cv; this.ctx=cv.getContext('2d');
+  // las mismas 64 casillas del tablero plano, invisibles: para el teclado y el lector de pantalla
+  var g=document.createElement('div'), cells={}; g.className='lector3d';
+  for(var r=0;r<8;r++){
+    var fila=document.createElement('div'); fila.setAttribute('role',this.interactive?'row':'presentation');
+    for(var c=0;c<8;c++){ var q=document.createElement('div'); q.dataset.r=r; q.dataset.c=c; cells[r+'-'+c]=q; fila.appendChild(q); }
+    g.appendChild(fila);
+  }
+  box.appendChild(g);
   // capa de coronación, igual que en el tablero plano
   var promo=document.createElement('div'), opts=document.createElement('div');
   promo.className='promo'; opts.className='opts';
@@ -58,14 +114,11 @@ Board3D.prototype._buildScene=function(){
     opts.appendChild(b);
   });
   promo.appendChild(opts); box.appendChild(promo); this.promoEl=promo;
+  ChessBoard.etiquetaPromo(promo);
+  this.accesible=ChessBoard.Accesible(this,g,cells);
+  this.enFoco=function(){ self._renderMarks(); };
 
-  var W=box.clientWidth||480, H=W;
-  var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(global.devicePixelRatio||1,2));
-  renderer.setSize(W,H,false);
-  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  if('outputColorSpace' in renderer) renderer.outputColorSpace=THREE.SRGBColorSpace;
-  this.renderer=renderer;
+  this.renderer=motor().r;
 
   var scene=new THREE.Scene(); this.scene=scene;
   var cam=new THREE.PerspectiveCamera(26,1,1,60); this.cam=cam;
@@ -76,7 +129,7 @@ Board3D.prototype._buildScene=function(){
   var amb=new THREE.AmbientLight(0xffffff,0.25); scene.add(amb);
   var key=new THREE.DirectionalLight(0xfff1dc,1.5);
   this.key=key; key.castShadow=true;
-  key.shadow.mapSize.set(1024,1024);
+  var sm=box.clientWidth<340?512:1024; key.shadow.mapSize.set(sm,sm);
   key.shadow.camera.left=-7; key.shadow.camera.right=7;
   key.shadow.camera.top=7; key.shadow.camera.bottom=-7;
   key.shadow.camera.near=1; key.shadow.camera.far=30; key.shadow.bias=-0.0015;
@@ -85,11 +138,6 @@ Board3D.prototype._buildScene=function(){
 
   this._buildBoard();
 
-  // materiales de pieza (reutilizados)
-  // el reflejo del «cuarto» da volumen a las negras sin aclararlas
-  this._env=studio(renderer);
-  this.matWhite=new THREE.MeshStandardMaterial({color:COL.white,roughness:0.38,envMap:this._env.texture,envMapIntensity:0.35});
-  this.matBlack=new THREE.MeshStandardMaterial({color:COL.black,roughness:0.30,envMap:this._env.texture,envMapIntensity:0.55});
   this.pieceGroup=new THREE.Group(); scene.add(this.pieceGroup);
   this.markGroup=new THREE.Group(); scene.add(this.markGroup);
 
@@ -100,6 +148,7 @@ Board3D.prototype._buildScene=function(){
   // redimensionar
   this._ro=new ResizeObserver(function(){ self._resize(); });
   this._ro.observe(box);
+  this._mide();
 };
 
 /* la lámpara acompaña a quien mira: las piezas se ven igual al voltear */
@@ -110,7 +159,7 @@ Board3D.prototype._placeKey=function(){
    entero (marco y piezas del fondo) quepa justo en el cuadro */
 Board3D.prototype._placeCam=function(){
   var s=this.flip?-1:1, cam=this.cam, EL=0.94;             // EL: altura del ojo (~54°)
-  var pts=[[-4.42,-0.3,4.42],[4.42,-0.3,4.42],[-4.42,0,-4.42],[4.42,0,-4.42],
+  var pts=[[-4.57,-0.3,4.57],[4.57,-0.3,4.57],[-4.57,0,-4.57],[4.57,0,-4.57],
            [-3.9,1.2,-3.5],[3.9,1.2,-3.5],[0,1.65,-3.5]];
   var v=new THREE.Vector3(), d=17, tz=0, i, k;
   for(i=0;i<14;i++){
@@ -128,27 +177,26 @@ Board3D.prototype._placeCam=function(){
 
 Board3D.prototype._buildBoard=function(){
   var g=new THREE.Group();
-  // marco/base de nogal
-  var frameMat=new THREE.MeshStandardMaterial({color:COL.frame,roughness:0.6,metalness:0.05});
-  var base=new THREE.Mesh(new THREE.BoxGeometry(8.8,0.5,8.8),frameMat);
+  // marco/base de nogal, con las coordenadas
+  var base=new THREE.Mesh(G.gBase,G.frame);
   base.position.y=-0.25; base.receiveShadow=true; g.add(base);
-  var lip=new THREE.Mesh(new THREE.BoxGeometry(8.3,0.18,8.3),
-      new THREE.MeshStandardMaterial({color:COL.frameDark,roughness:0.55}));
+  var lip=new THREE.Mesh(G.gLip,G.lip);
   lip.position.y=0.02; lip.receiveShadow=true; g.add(lip);
+  this.coord=new THREE.Mesh(G.gPlano,letras(this.flip)); this.coord.position.y=0.012; this.coord.visible=this.conLetras; g.add(this.coord);
+  this._ponCoord();
   // 64 casillas
-  var lm=new THREE.MeshStandardMaterial({color:COL.light,roughness:0.5});
-  var dm=new THREE.MeshStandardMaterial({color:COL.dark,roughness:0.5});
-  this.tileGeo=new THREE.BoxGeometry(0.98,0.12,0.98);
   this.tiles={}; this.tileMeshes=[];
   for(var r=0;r<8;r++)for(var c=0;c<8;c++){
-    var mat=((r+c)%2===0)?lm:dm;
-    var t=new THREE.Mesh(this.tileGeo,mat);
+    var mat=((r+c)%2===0)?G.light:G.dark;
+    var t=new THREE.Mesh(G.gTile,mat);
     t.position.set(c-3.5,0.12,r-3.5); t.receiveShadow=true;
     t.userData={r:r,c:c};
     g.add(t); this.tiles[r+'-'+c]=t; this.tileMeshes.push(t);
   }
   this.scene.add(g); this.boardGroup=g;
 };
+
+Board3D.prototype._ponCoord=function(){ this.coord.material=letras(this.flip); this.coord.rotation.y=this.flip?Math.PI:0; };
 
 /* posición 3D del centro de una casilla (sobre la superficie) */
 Board3D.prototype._pos=function(r,c){ return new THREE.Vector3(c-3.5,0.18,r-3.5); };
@@ -161,7 +209,7 @@ Board3D.prototype.render=function(){
   for(var r=0;r<8;r++)for(var c=0;c<8;c++){
     var code=b[r][c]; if(!code) continue;
     var type=code.toLowerCase();
-    var m=new THREE.Mesh(Pieces3D.geometry(type), code===type?this.matBlack:this.matWhite);
+    var m=new THREE.Mesh(Pieces3D.geometry(type), code===type?G.black:G.white);
     var p=this._pos(r,c); m.position.set(p.x,0.18,p.z);
     m.scale.setScalar(1.12);
     m.castShadow=m.receiveShadow=true;
@@ -170,23 +218,21 @@ Board3D.prototype.render=function(){
     m.rotation.y=(this.flip?Math.PI:0)+(type==='n'?Math.PI+0.50:type==='b'?-0.75:0);
     pg.add(m); this.pieceMeshes[r+'-'+c]=m;
   }
+  this.accesible.lee();
   this._renderMarks();
 };
 
 Board3D.prototype._renderMarks=function(){
   var mg=this.markGroup;
-  while(mg.children.length){ var ch=mg.children.pop(); if(ch.geometry)ch.geometry.dispose(); }
+  mg.children.forEach(function(ch){ if(ch.material.map) ch.material.map.dispose(); ch.material.dispose(); }); mg.clear();
   var self=this;
-  function tint(r,c,color,a){
-    var m=new THREE.Mesh(self.tileGeo.clone(),
-      new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:a}));
-    var p=self._pos(r,c); m.position.set(p.x,0.19,p.z); mg.add(m);
+  function pon(geo,r,c,y,color,a){
+    var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:a,depthWrite:false}));
+    var p=self._pos(r,c); m.position.set(p.x,y,p.z); mg.add(m);
   }
-  function disc(r,c,color){
-    var m=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.04,24),
-      new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:0.85}));
-    var p=self._pos(r,c); m.position.set(p.x,0.22,p.z); mg.add(m);
-  }
+  function tint(r,c,color,a){ pon(G.gTile,r,c,0.19,color,a); }
+  function disc(r,c){ pon(G.gDisc,r,c,0.27,0x2f6b45,0.95); }
+  function aro(r,c){ pon(G.gRing,r,c,0.262,COL.check,0.95); }      // rodea a la pieza que se puede capturar
   if(this.lastMove){ tint(this.lastMove.from[0],this.lastMove.from[1],COL.last,0.42);
     tint(this.lastMove.to[0],this.lastMove.to[1],COL.last,0.42); }
   var st=Chess.status(this.state);
@@ -195,7 +241,19 @@ Board3D.prototype._renderMarks=function(){
     for(var r=0;r<8;r++)for(var c=0;c<8;c++) if(b[r][c]===K) tint(r,c,COL.check,0.55);
   }
   if(this.sel){ tint(this.sel[0],this.sel[1],COL.sel,0.55);
-    this.legal.forEach(function(m){ disc(m.to[0],m.to[1], (m.capture||m.ep)?COL.sel:COL.hint); }); }
+    this.legal.forEach(function(m){ (m.capture||m.ep?aro:disc)(m.to[0],m.to[1]); }); }
+  var M=this.marcas||{}, pinta={sel:function(r,c){ tint(r,c,COL.sel,0.55); },hint:disc,cap:aro,
+    amb:function(r,c){ tint(r,c,0xE9A73C,0.78); },mal:function(r,c){ tint(r,c,0xC8392B,0.72); },info:function(r,c){ tint(r,c,0x2f7fc4,0.66); }};
+  Object.keys(M).forEach(function(k){ if(pinta[k]) M[k].forEach(function(x){ x=ChessBoard.casilla(x); pinta[k](x[0],x[1]); }); });
+  Object.keys(M.texto||{}).forEach(function(q){ var x=ChessBoard.casilla(q); mg.add(rotulo(M.texto[q],this._pos(x[0],x[1]),this.flip)); },this);
+  (M.flecha||[]).forEach(function(a){
+    var f=ChessBoard.casilla(a[0]), t=ChessBoard.casilla(a[1]); f=this._pos(f[0],f[1]); t=this._pos(t[0],t[1]);
+    var L=f.distanceTo(t), mat=new THREE.MeshBasicMaterial({color:0xE9A73C}), g=new THREE.Group();
+    var p=new THREE.Mesh(G.gCaja,mat), c=new THREE.Mesh(G.gCono,mat);
+    p.scale.set(0.15,0.05,L-0.5); p.position.z=(L-0.5)/2; c.position.z=L-0.3; g.add(p,c);
+    g.position.set(f.x,0.34,f.z); g.rotation.y=Math.atan2(t.x-f.x,t.z-f.z); g.material=mat; mg.add(g);
+  },this);
+  if(this.foco) tint(this.foco[0],this.foco[1],0x2f7fc4,0.6);
   this._draw();
 };
 
@@ -216,7 +274,9 @@ Board3D.prototype._onPointer=function(e){
   if(ud) this._click(ud.r,ud.c);
 };
 Board3D.prototype._click=function(r,c){
-  var st=Chess.status(this.state); if(st.over) return;
+  if(!this.interactive || this.pendingPromo || this._animating) return;
+  this.marcas=null;
+  var st=Chess.status(this.state); if(st.over){ this.render(); return; }
   var b=this.state.board, p=b[r][c];
   if(this.allowedSide && this.state.turn!==this.allowedSide) return;
   if(this.sel){
@@ -247,7 +307,7 @@ Board3D.prototype._apply=function(mv){
   this._animate(mv,function(){
     self.state=Chess.makeMove(self.state,mv);
     self.lastMove=mv; self.sel=null; self.legal=[];
-    self.render(); self.onMove(mv,san,self.state);
+    self.render(); self.accesible.anuncia(san,self.state); self.onMove(mv,san,self.state);
   });
 };
 
@@ -277,17 +337,18 @@ Board3D.prototype._animate=function(mv,commit){
 
 /* ---------- API compatible con ChessBoard ---------- */
 Board3D.prototype.setState=function(fen){
-  this.state=Chess.parseFEN(fen); this.sel=null; this.legal=[]; this.lastMove=null;
+  this.state=Chess.parseFEN(fen); this.sel=null; this.legal=[]; this.lastMove=null; this.marcas=null;
   this.pendingPromo=null; this.promoEl.classList.remove('on'); this.render();
 };
 Board3D.prototype.applyMove=function(mv,cb){
-  var self=this;
+  var self=this, san=this.interactive?Chess.toSAN(this.state,mv):'';
   this._animate(mv,function(){
     self.state=Chess.makeMove(self.state,mv); self.lastMove=mv; self.sel=null; self.legal=[];
-    self.render(); if(cb) cb();
+    self.render(); if(san) self.accesible.anuncia(san,self.state); if(cb) cb();
   });
 };
-Board3D.prototype.setFlip=function(v){ this.flip=!!v; this._placeCam(); this._placeKey(); this.render(); };
+Board3D.prototype.setFlip=function(v){ this.flip=!!v; this._placeCam(); this._placeKey(); this._ponCoord(); this.render(); };
+Board3D.prototype.marca=function(m){ this.marcas=m||null; this.render(); };
 /* pistas: elige la pieza y muestra todas sus jugadas o solo la sugerida */
 Board3D.prototype.senala=function(mv,conDestino){
   this._select(mv.from[0],mv.from[1]);
@@ -295,25 +356,46 @@ Board3D.prototype.senala=function(mv,conDestino){
 };
 Board3D.prototype.lock=function(v){ this.interactive=!v; };
 
-Board3D.prototype._resize=function(){
-  var W=this.box.clientWidth||480; if(!W) return;
-  this.renderer.setSize(W,W,false);
-  this._draw();
+/* ajusta el lienzo al tamaño en pantalla; dice si cambió */
+Board3D.prototype._mide=function(){
+  var W=this.box.clientWidth; if(!W) return false;
+  var px=Math.round(W*Math.min(global.devicePixelRatio||1,2));
+  if(px===this.canvas.width) return false;
+  this.canvas.width=this.canvas.height=px; return true;
+};
+Board3D.prototype._resize=function(){ if(this._mide()) this._pinta(); };
+/* dibuja en el motor común y copia el resultado a este tablero */
+Board3D.prototype._pinta=function(){
+  var n=this.canvas.width, r=G.r;
+  if(n>G.lado){ G.lado=n; r.setSize(n,n,false); }
+  r.setViewport(0,0,n,n); r.setScissor(0,0,n,n); r.setScissorTest(true);
+  r.render(this.scene,this.cam);
+  this.ctx.clearRect(0,0,n,n);
+  this.ctx.drawImage(r.domElement,0,G.lado-n,n,n,0,0,n,n);
 };
 /* pide un dibujo para el próximo cuadro (uno solo, aunque se pida varias veces) */
 Board3D.prototype._draw=function(){
   var self=this;
   if(this._raf||this._dead) return;
-  this._raf=requestAnimationFrame(function(){
-    self._raf=0; if(!self._dead) self.renderer.render(self.scene,self.cam);
-  });
+  this._raf=requestAnimationFrame(function(){ self._raf=0; if(!self._dead) self._pinta(); });
 };
 Board3D.prototype.destroy=function(){
   this._dead=true; cancelAnimationFrame(this._raf);
   if(this._ro) this._ro.disconnect();
-  try{ Pieces3D.release(); this._env.dispose(); this.renderer.dispose(); }catch(e){}
+  var i=vivos.indexOf(this); if(i>=0) vivos.splice(i,1);
+  if(this.key.shadow.map) this.key.shadow.map.dispose();
+  if(!vivos.length) Pieces3D.release();
   this.box.classList.remove('cb3d');
   this.box.innerHTML='';
+};
+/* milisegundos que tarda un dibujo, medidos de verdad en este equipo */
+Board3D.prototype.tarda=function(){
+  var gl=G.r.getContext(), px=new Uint8Array(4), t=0, i;
+  for(i=0;i<4;i++){
+    if(i===1) t=performance.now();         // el primero prepara los materiales: no cuenta
+    this._pinta(); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  }
+  return (performance.now()-t)/3;
 };
 
 /* «cuarto» sencillo con una ventana y una lámpara, solo para los reflejos */

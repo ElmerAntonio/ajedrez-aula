@@ -125,6 +125,7 @@
     </div></details>
     <details class="nav-g"><summary>Practicar</summary><div class="nav-m">
       <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="partidas.html"><i class="i i-history" aria-hidden="true"></i><span><b>Mis partidas</b><small>Repasa jugada por jugada</small></span></a>
       <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
       <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
       <a class="lnk" href="nivel.html"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
@@ -182,7 +183,8 @@
     <p data-en="Solve, play and find out how far you have come.">Resuelve, juega y descubre cuánto has avanzado.</p></header>
     <div class="dos inv">
       <div class="lista">
-        <a data-sec href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><b data-en="Play">Jugar</b><span data-en="Against the computer at three levels, or two people on one device. With hints, undo and a clock.">Contra la computadora en tres niveles, o dos personas en un mismo equipo. Con pistas, deshacer y reloj.</span></a>
+        <a data-sec href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><b data-en="Play">Jugar</b><span data-en="Against the computer at ten levels, or two people on one device. With hints, undo and a clock.">Contra la computadora en diez niveles, o dos personas en un mismo equipo. Con pistas, deshacer y reloj.</span></a>
+        <a data-sec href="partidas.html"><i class="i i-history" aria-hidden="true"></i><b data-en="My games">Mis partidas</b><span data-en="Go over your games move by move and find where the advantage changed.">Repasa tus partidas jugada por jugada y busca dónde cambió la ventaja.</span></a>
         <a data-sec href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><b data-en="Exercises">Prácticas</b><span data-en="36 exercises from easy to hard, plus notation. You know at once if you got it right.">36 ejercicios de fácil a difícil y notación. Sabes al instante si acertaste.</span></a>
         <a data-sec href="ruta.html"><i class="i i-map" aria-hidden="true"></i><b data-en="My path">Mi ruta</b><span data-en="Move ahead step by step and open new stages as you earn badges.">Avanza paso a paso y abre etapas nuevas a medida que ganas medallas.</span></a>
         <a data-sec href="nivel.html"><i class="i i-target" aria-hidden="true"></i><b data-en="My level">Mi nivel</b><span data-en="A test by topic that tells you what to practice next.">Un test por áreas que te dice qué practicar después.</span></a>
@@ -249,6 +251,7 @@ window.PAGE_I18N={__title:'Chess in the Classroom · Educational chess platform'
 <script src="assets/chess.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/vista.js"></script>
 <script>
 (function(){
 'use strict';
@@ -262,7 +265,7 @@ m.innerHTML=h;
 var FEN='6rk/6pp/8/6N1/8/8/5PPP/6K1 w - - 0 1';
 var tx=document.getElementById('retoTx');
 function di(es,ing,cls){ tx.textContent=en?ing:es; tx.className='status '+(cls||''); }
-var tablero=new ChessBoard(document.getElementById('reto'),{fen:FEN,allowedSide:'w',onMove:function(){
+var tablero=Tablero(document.getElementById('reto'),{fen:FEN,allowedSide:'w',onMove:function(){
   if(Chess.status(tablero.state).result==='checkmate'){
     di('¡Jaque mate! El rey quedó encerrado por sus propias piezas. En Prácticas hay 36 retos más.',
        'Checkmate! The king was trapped by its own pieces. There are 36 more puzzles in Exercises.','win');

@@ -38,7 +38,7 @@ body:not(.foco) .foco-exit{display:none}
 .opt.correct{background:var(--verde-suave);border-color:var(--verde)}
 .opt.wrong{background:var(--rojo-suave);border-color:var(--rojo)}
 .opt:disabled{cursor:default}
-.qboard{max-width:330px;margin:6px auto 0}
+.qboard{max-width:520px;margin:6px auto 0}
 .chipmini{display:inline-block;font-family:var(--mono);font-size:14.5px;
   background:var(--hoja2);color:var(--texto);padding:3px 9px;border-radius:999px}
 .result{display:none} .result.on{display:block}
@@ -64,6 +64,7 @@ body:not(.foco) .foco-exit{display:none}
     </div></details>
     <details class="nav-g on"><summary>Practicar</summary><div class="nav-m">
       <a class="lnk" href="jugar.html"><i class="i i-bot" aria-hidden="true"></i><span><b>Jugar</b><small>Contra la computadora o en pareja</small></span></a>
+      <a class="lnk" href="partidas.html"><i class="i i-history" aria-hidden="true"></i><span><b>Mis partidas</b><small>Repasa jugada por jugada</small></span></a>
       <a class="lnk" href="practicas.html"><i class="i i-puzzle" aria-hidden="true"></i><span><b>Prácticas</b><small>Ejercicios de fácil a difícil</small></span></a>
       <a class="lnk" href="ruta.html"><i class="i i-map" aria-hidden="true"></i><span><b>Mi ruta</b><small>Avanza y gana medallas</small></span></a>
       <a class="lnk on" href="nivel.html" aria-current="page"><i class="i i-target" aria-hidden="true"></i><span><b>Mi nivel</b><small>Un test para saber qué sigue</small></span></a>
@@ -239,6 +240,7 @@ window.PAGE_I18N={
 };
 </script>
 <script src="assets/app.js"></script>
+<script src="assets/vista.js"></script>
 <script>
 (function(){
 'use strict';
@@ -361,15 +363,16 @@ var DIFF=['','Fácil','Media','Difícil'];
 
 function proceed(){ i++; if(i>=Q.length) finish(); else render(); }
 function render(){
-  answered=false; nextBtn.disabled=true; nextBtn.style.display=''; fb.textContent=''; fb.className='status'; optsEl.innerHTML=''; holder.innerHTML='';
+  answered=false; nextBtn.disabled=true; nextBtn.style.display=''; fb.textContent=''; fb.className='status'; optsEl.innerHTML='';
+  if(qboardObj){ qboardObj.quita(); qboardObj=null; } holder.innerHTML='';
   prog.style.width=(i/Q.length*100)+'%';
   var q=Q[i];
   qcount.textContent=T('Pregunta')+' '+(i+1)+' '+T('de')+' '+Q.length;
   qarea.textContent=T(q.area); qdiff.textContent=T(DIFF[q.d]);
   qtitle.textContent=T(q.t); qsub.textContent=T(q.sub||'');
   if(q.type==='board'){
-    var box=document.createElement('div'); box.className='cb qboard'; holder.appendChild(box);
-    qboardObj=new ChessBoard(box,{fen:q.fen, onDrop:function(mv){ return answerBoard(q,mv); }});
+    var es=document.createElement('div'), box=document.createElement('div'); es.className='escena qboard'; es.appendChild(box); holder.appendChild(es);
+    qboardObj=Tablero(box,{fen:q.fen, onDrop:function(mv){ return answerBoard(q,mv); }});
   } else {
     q.opts.forEach(function(text,idx){
       var b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=T(text);

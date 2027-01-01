@@ -16,9 +16,12 @@ teacher's guide, 36 exercises, an opening explorer, a chess engine to play
 against and printables. No account needed, works offline after the first visit.
 Use the language button on the site to switch to English.*
 
-En **Jugar** y en el explorador de aperturas, el tablero se puede ver en **3D**
-(WebGL) si el equipo lo aguanta. En los demás se usa el tablero plano, que
-funciona en todas partes.
+En todas las páginas con tablero, si el equipo lo aguanta, se ve en **3D real
+con WebGL** (piezas estilo Staunton creadas por código, luz y sombras; botón «Ver en 3D»). La detección
+es automática: en equipos viejos, celulares con poca memoria o sin WebGL se usa
+el tablero plano, que funciona en todas partes. Los dos se pueden poner a
+**pantalla completa**. La librería 3D (Three.js) se
+guarda local y solo se descarga en los equipos que de verdad la usan.
 
 En todas las páginas hay **lectura en voz alta** («Escuchar»), para quien todavía no lee bien: lee la página,
 el texto que se toca y los avisos del tablero, con las voces instaladas en el equipo. El **modo proyector** agranda letras, tableros
@@ -48,6 +51,7 @@ y piezas para verlos desde el fondo del aula. Los dos están en `assets/apoyos.j
 | **`estrategias.html`** | **Ocho tácticas** (con **clips animados** del movimiento), **nociones de final** (oposición, peón pasado), **escuelas históricas** (romántica, clásica, hipermoderna, moderna) y planes de medio juego, más una **prueba interactiva con selector de dificultad**, clips y **Modo Foco Socrático**. | Alumnos y maestros |
 | **`aperturas.html`** | **Explorador de aperturas:** mueve en un **tablero de sobremesa 3D** y el mapa nombra la apertura que juegas (con su **código ECO**), sugiere la continuación más trillada, muestra los **caminos con nombre** que salen de cada posición y deja **recorrer aperturas famosas con un toque**. Más de **50 aperturas** en español. | Alumnos y maestros |
 | **`jugar.html`** | **Juega contra Stockfish 10**, un motor de ajedrez real que trabaja sin internet, en diez niveles que suben cuando ganas, **o en modo 2 jugadores**. Con tablero 3D, pantalla completa, pistas en dos pasos, avisos de piezas en peligro, repaso de errores, deshacer, lista de jugadas, capturas, **reloj** y un **reconocedor de aperturas** que nombra la apertura que estás jugando mientras mueves (p. ej. «Defensa Siciliana»). | Todos |
+| **`partidas.html`** | **Mis partidas:** repasa tus partidas jugada por jugada, busca los momentos clave, sigue jugando desde cualquier posición y abre o descarga en PGN. Se guardan solo en ese equipo, sin nombres. | Todos |
 | **`ruta.html`** | **Mi ruta:** un **árbol de habilidades tipo videojuego** que avanza de la iniciación a la competencia; cada nodo se ilumina al ganar su medalla, con **rango** y barra de progreso. | Alumnos |
 | **`arbitraje.html`** | Prácticas de **árbitro**: banco de **17 casos** de torneo (8 al azar por sesión) con la regla FIDE que los respalda y la adaptación para primaria. | Estudiantes de 7.º–9.º |
 | **`torneos.html`** | **Organiza el torneo de la clase:** escribes los nombres y arma las rondas (todos contra todos o sistema suizo), lleva la tabla con desempates e imprime ambas. Los nombres se guardan solo en ese equipo. | Maestros |
@@ -105,6 +109,7 @@ ajedrez-aula/
 ├── estrategias.html    Estrategias + prueba interactiva
 ├── aperturas.html      Explorador de aperturas (tablero 3D + mapa)
 ├── jugar.html          Jugar contra la IA (con reloj)
+├── partidas.html       Mis partidas: repaso jugada por jugada, momentos clave y PGN
 ├── ruta.html           Mi ruta (árbol de habilidades tipo videojuego)
 ├── arbitraje.html      Prácticas de árbitro
 ├── imprimibles.html    Materiales para imprimir
@@ -114,6 +119,7 @@ ajedrez-aula/
 ├── assets/
 │   ├── base.css        Letras, colores, iconos y ayudante (cambia aquí los colores)
 │   ├── theme.css       Tema visual compartido: menú, tarjetas, botones, tableros
+│   ├── tablero.css     Aspecto del tablero plano y del 3D
 │   ├── fonts/          Letras del sitio y letra de las piezas (sin internet)
 │   ├── img/            Portada, piezas e imagen para compartir el enlace
 │   ├── chess.js        Motor de ajedrez + IA (sin dependencias)
@@ -124,6 +130,10 @@ ajedrez-aula/
 │   ├── vista.js        Elige tablero 3D o plano y pone la pantalla completa
 │   ├── torneo.js       Rondas, emparejamientos y tabla de los torneos
 │   ├── motor.js        Niveles de la IA y comunicación con Stockfish
+│   ├── personajes.js   Frases de la maestra y del rival bromista
+│   ├── musica.js       Diez piezas tocadas por el navegador (dominio público y propias)
+│   ├── partidas.js     Partidas guardadas en el equipo y lectura de PGN
+│   ├── repaso.js       Los ejercicios fallados vuelven otros días
 │   ├── vendor/stockfish/    Motor Stockfish 10 (GPL 3.0, licencia aparte)
 │   ├── vendor/three.min.js  Three.js local (solo se carga con el tablero 3D)
 │   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos
@@ -255,7 +265,7 @@ Aplicando las pautas **WCAG 2.2**:
   comunidad.
 - **Videos:** por ahora no se incluyen (requerirían alojamiento externo). Las
   explicaciones son con texto, diagramas y tableros animados.
-- Prácticas de mate en dos jugadas y guardado de partidas.
+- Prácticas de mate en dos jugadas.
 
 ## 🤝 Colaborar
 
