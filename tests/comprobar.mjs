@@ -10,7 +10,8 @@ const leer = (ruta) => readFileSync(join(raiz, ruta), 'utf8');
 const fallos = [];
 const comprobar = (bien, mensaje) => { if (!bien) fallos.push(mensaje); };
 
-const paginas = readdirSync(raiz).filter((f) => f.endsWith('.html'));
+// El archivo google….html solo demuestra a Google de quién es el sitio: no es una página.
+const paginas = readdirSync(raiz).filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f));
 const guiones = readdirSync(join(raiz, 'assets')).filter((f) => f.endsWith('.js')).map((f) => `assets/${f}`);
 
 // 1. Todos los guiones tienen sintaxis válida.
