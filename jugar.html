@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jugar contra la IA · Ajedrez en el Aula</title>
-<meta name="description" content="Juega una partida de ajedrez contra una inteligencia artificial en tres niveles: fácil, medio y normal. Gratis, sin cuenta y sin internet una vez cargado.">
+<meta name="description" content="Juega una partida de ajedrez contra una inteligencia artificial en diez niveles, con pistas, tablero 3D y pantalla completa, o con otra persona. Gratis, sin cuenta y sin internet una vez cargado.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
@@ -36,17 +36,36 @@
 <div class="wrap">
   <div class="eyebrow">Jugar · IA integrada</div>
   <h1>Juega contra la computadora</h1>
-  <p class="lead" style="margin:.6em 0 1.4em">Una IA vive dentro de esta página: piensa tus jugadas y responde. Elige tu color y la dificultad. Todo pasa en tu navegador — no se envía nada a ningún servidor.</p>
+  <p class="lead" style="margin:.6em 0 1.4em">Tu rival es un motor de ajedrez de verdad que trabaja dentro de tu equipo, sin internet. Empieza fácil y sube contigo: cada vez que ganas, la siguiente partida es un poco más difícil.</p>
 
   <div class="game">
-    <!-- Columna del tablero -->
-    <div class="board-wrap">
-      <div class="status" id="status">Tú juegas con blancas. Te toca mover.</div>
-      <div id="board" class="cb"></div>
-      <div class="controls" style="justify-content:center;margin-top:4px">
-        <button class="btn ghost sm" id="undo">↶ Deshacer</button>
-        <button class="btn ghost sm" id="hint">Pista</button>
-        <button class="btn sm" id="newgame">↻ Nueva partida</button>
+    <!-- La mesa: tablero, avisos y botones. Es lo que se agranda a pantalla completa -->
+    <div class="mesa" id="mesa">
+      <div class="mesa-info">
+        <div class="status" id="status" role="status">Tú juegas con blancas. Te toca mover.</div>
+        <div class="relojes" id="clocks" hidden>
+          <div id="boxHuman"><span id="lblHuman">Tú</span><b id="clkHuman">5:00</b></div>
+          <div id="boxAI"><span id="lblAI">IA</span><b id="clkAI">5:00</b></div>
+        </div>
+      </div>
+      <div class="mesa-tab"><div id="board" class="cb d3 walnut"></div></div>
+      <div class="mesa-pie">
+        <div class="consejo" id="tip" role="status" hidden>
+          <p id="tipText"></p>
+          <div class="controls" id="tipBtns" hidden>
+            <button class="btn sm" id="tipBack">Cambiar jugada</button>
+            <button class="btn ghost sm" id="tipGo">Seguir así</button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn sm" id="hint">Pista</button>
+          <button class="btn ghost sm" id="undo">↶ Deshacer</button>
+          <button class="btn ghost sm" id="newgame">↻ Nueva partida</button>
+          <button class="btn ghost sm" id="flip">Girar tablero</button>
+          <button class="btn ghost sm" id="view3d" hidden>Ver en 3D</button>
+          <button class="btn ghost sm" id="full">Pantalla completa</button>
+        </div>
+        <p class="mesa-nota" id="vistaNota"></p>
       </div>
     </div>
 
@@ -59,20 +78,26 @@
           <button data-v="2p">2 jugadores</button>
         </div>
       </div>
-      <div class="field" id="sideField">
+      <div class="field solo-ia">
         <label>Tu color</label>
         <div class="seg" id="side">
-          <button data-v="w" class="on">Blancas ♔</button>
-          <button data-v="b">Negras ♚</button>
+          <button data-v="w" class="on">Blancas</button>
+          <button data-v="b">Negras</button>
         </div>
       </div>
-      <div class="field" id="levelField">
-        <label>Nivel de la IA</label>
-        <div class="seg" id="level">
-          <button data-v="1">Fácil</button>
-          <button data-v="2" class="on">Medio</button>
-          <button data-v="3">Difícil</button>
+      <div class="field solo-ia">
+        <label for="level">Nivel de la IA</label>
+        <output class="nivel-txt" id="levelTxt" for="level"></output>
+        <input type="range" id="level" min="1" max="10" step="1">
+        <label class="marca"><input type="checkbox" id="auto" checked> <span>Subir el nivel cuando gano</span></label>
+      </div>
+      <div class="field solo-ia">
+        <label>Ayudas para aprender</label>
+        <div class="seg" id="aids">
+          <button data-v="1" class="on">Con ayudas</button>
+          <button data-v="0">Sin ayudas</button>
         </div>
+        <p class="note">Te avisa si una pieza corre peligro y te deja cambiar una jugada que sale cara. La pista funciona siempre.</p>
       </div>
       <div class="field">
         <label>Reloj (practica con el tiempo)</label>
@@ -82,37 +107,31 @@
           <button data-v="10">10 min</button>
           <button data-v="15">15+5</button>
         </div>
-        <div id="clocks" style="display:none;gap:10px;margin-top:8px">
-          <div class="card" style="flex:1;text-align:center;padding:10px">
-            <div class="note mono" id="lblHuman">TÚ</div>
-            <div id="clkHuman" class="mono" style="font-size:26px;font-weight:700;color:var(--texto)">5:00</div>
-          </div>
-          <div class="card" style="flex:1;text-align:center;padding:10px">
-            <div class="note mono" id="lblAI">IA</div>
-            <div id="clkAI" class="mono" style="font-size:26px;font-weight:700;color:var(--texto)">5:00</div>
-          </div>
-        </div>
       </div>
       <div class="field">
         <label>Piezas capturadas</label>
-        <div class="captured" id="capW" title="capturadas por ti"></div>
-        <div class="captured" id="capB" title="capturadas por la IA"></div>
+        <div class="captured" id="capW"></div>
+        <div class="captured" id="capB"></div>
       </div>
       <div class="field" id="openingField" style="display:none">
         <label>Apertura que estás jugando</label>
-        <div id="openingName" style="font-size:14.5px;color:var(--acento);line-height:1.4"></div>
+        <div id="openingName" style="font-size:16px;color:var(--acento);line-height:1.4"></div>
       </div>
       <div class="field">
         <label>Jugadas</label>
         <div class="moves" id="moves"><span style="color:var(--texto2)">Aún no hay jugadas.</span></div>
       </div>
-      <p class="note">Consejo docente: en <strong>Fácil</strong> la IA deja piezas a propósito, ideal para que un principiante gane sus primeras partidas y no se desanime.</p>
+      <div class="field" id="repaso" hidden>
+        <label>Para repasar</label>
+        <ul class="repaso" id="repasoList"></ul>
+      </div>
+      <p class="note">Consejo docente: en los niveles 1 y 2 la IA regala piezas a menudo, ideal para que un principiante gane sus primeras partidas y no se desanime.</p>
     </div>
   </div>
 
   <div class="card cool" style="margin-top:26px">
     <h3>¿Cómo funciona esta IA? (para curiosos y maestros)</h3>
-    <p style="margin-top:.3em">No usa internet ni un modelo gigante. Es un programa clásico de ajedrez que hace dos cosas: (1) genera <strong>todas las jugadas legales</strong> y (2) mira unas jugadas hacia adelante calculando quién quedaría mejor, contando el valor de las piezas y su posición. En <strong>Difícil</strong> profundiza con límite de tiempo y usa «búsqueda de reposo» para no regalar piezas. Es el mismo principio de los primeros programas que vencieron a campeones humanos, solo que mucho más pequeño.</p>
+    <p style="margin-top:.3em">Es Stockfish 10, uno de los motores de ajedrez más fuertes que existen, adaptado para trabajar dentro del navegador. Revisa miles de posiciones por segundo y calcula quién queda mejor en cada una. En los niveles bajos mira muy pocas jugadas y a veces mueve casi al azar; en el nivel 10 usa toda su fuerza, y ahí lo normal es perder. No conversa ni aprende de ti, y nada de lo que juegas sale de tu equipo.</p>
   </div>
 
   <div class="disclaimer" style="margin-top:22px">
@@ -130,18 +149,28 @@ window.PAGE_I18N={
   __title:'Play the AI · Chess in the Classroom',
   'Jugar · IA integrada':'Play · built-in AI',
   'Juega contra la computadora':'Play against the computer',
-  'Una IA vive dentro de esta página: piensa tus jugadas y responde. Elige tu color y la dificultad. Todo pasa en tu navegador — no se envía nada a ningún servidor.':
-    'An AI lives inside this page: it thinks about your moves and responds. Choose your color and difficulty. Everything happens in your browser — nothing is sent to any server.',
+  'Tu rival es un motor de ajedrez de verdad que trabaja dentro de tu equipo, sin internet. Empieza fácil y sube contigo: cada vez que ganas, la siguiente partida es un poco más difícil.':
+    'Your opponent is a real chess engine running inside your device, no internet needed. It starts easy and grows with you: every time you win, the next game gets a little harder.',
   'Modo de juego':'Game mode','Tu color':'Your color','Nivel de la IA':'AI level',
   'Reloj (practica con el tiempo)':'Clock (practice with time)','Piezas capturadas':'Captured pieces','Jugadas':'Moves',
   'Contra la IA':'Against the AI','2 jugadores':'2 players',
-  'Blancas ♔':'White ♔','Negras ♚':'Black ♚','Fácil':'Easy','Medio':'Medium','Difícil':'Hard',
+  'Blancas':'White','Negras':'Black','Tú':'You','IA':'AI',
+  'Subir el nivel cuando gano':'Raise the level when I win',
+  'Ayudas para aprender':'Learning aids','Con ayudas':'With aids','Sin ayudas':'No aids',
+  'Te avisa si una pieza corre peligro y te deja cambiar una jugada que sale cara. La pista funciona siempre.':
+    'It warns you when a piece is in danger and lets you change a costly move. The hint always works.',
+  'Para repasar':'To review','Cambiar jugada':'Change move','Seguir así':'Keep it','Girar tablero':'Flip board',
+  'Ver en 3D':'View in 3D','Ver plano':'View flat','Pantalla completa':'Full screen','Salir':'Exit',
+  'Tablero 3D: tu equipo puede con él.':'3D board: your device can handle it.',
+  'Tablero plano, como lo elegiste.':'Flat board, as you chose.',
+  'Tablero plano: el más rápido para este equipo.':'Flat board: the fastest for this device.',
+  'Preparando el tablero 3D…':'Getting the 3D board ready…','Tablero de ajedrez en 3D':'3D chess board',
   'Sin reloj':'No clock','5 min':'5 min','10 min':'10 min','15+5':'15+5',
-  'Consejo docente: en Fácil la IA deja piezas a propósito, ideal para que un principiante gane sus primeras partidas y no se desanime.':
-    'Teacher tip: on <strong>Easy</strong> the AI leaves pieces on purpose, ideal for a beginner to win their first games and not get discouraged.',
+  'Consejo docente: en los niveles 1 y 2 la IA regala piezas a menudo, ideal para que un principiante gane sus primeras partidas y no se desanime.':
+    'Teacher tip: on levels 1 and 2 the AI often gives pieces away, ideal for a beginner to win their first games and stay motivated.',
   '¿Cómo funciona esta IA? (para curiosos y maestros)':'How does this AI work? (for the curious and teachers)',
-  'No usa internet ni un modelo gigante. Es un programa clásico de ajedrez que hace dos cosas: (1) genera todas las jugadas legales y (2) mira unas jugadas hacia adelante calculando quién quedaría mejor, contando el valor de las piezas y su posición. En Difícil profundiza con límite de tiempo y usa «búsqueda de reposo» para no regalar piezas. Es el mismo principio de los primeros programas que vencieron a campeones humanos, solo que mucho más pequeño.':
-    'It uses no internet and no giant model. It\'s a classic chess program that does two things: (1) it generates <strong>all the legal moves</strong> and (2) it looks a few moves ahead, calculating who would be better off, counting the value of the pieces and their position. On <strong>Hard</strong> it goes deeper with a time limit and uses a «quiescence search» so it doesn\'t give away pieces. It\'s the same principle as the first programs that beat human champions, only much smaller.',
+  'Es Stockfish 10, uno de los motores de ajedrez más fuertes que existen, adaptado para trabajar dentro del navegador. Revisa miles de posiciones por segundo y calcula quién queda mejor en cada una. En los niveles bajos mira muy pocas jugadas y a veces mueve casi al azar; en el nivel 10 usa toda su fuerza, y ahí lo normal es perder. No conversa ni aprende de ti, y nada de lo que juegas sale de tu equipo.':
+    'It is Stockfish 10, one of the strongest chess engines there is, adapted to run inside the browser. It checks thousands of positions per second and works out who is better in each one. On low levels it looks very few moves ahead and sometimes moves almost at random; on level 10 it uses its full strength, and losing is normal. It does not chat or learn from you, and nothing you play leaves your device.',
   'Solo para enseñar y aprender. Esta herramienta es material educativo abierto. No otorga certificados, títulos ni acreditación de ningún tipo. Se publica gratuitamente con GitHub Pages.':
     '<strong>For teaching and learning only.</strong> This tool is open educational material. It grants no certificates, degrees or accreditation of any kind. It\'s published free with GitHub Pages.',
   'Tú juegas con blancas. Te toca mover.':'You play White. Your move.',
@@ -155,318 +184,368 @@ window.PAGE_I18N={
 <script src="assets/openings.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/motor.js"></script>
+<script src="assets/vista.js"></script>
 <script>
 (function(){
 'use strict';
 var T=(window.AA&&AA.t)?AA.t:function(s){return s;};
-var EN=function(){return !!(window.AA&&AA.lang&&AA.lang()==='en');};
-var history=[];         // pila de estados para deshacer
-var sanList=[];         // notación
-var captured={w:[],b:[]}; // piezas que capturó cada bando
-var humanSide='w';
-var level=2;
-var mode='ia';           // 'ia' o '2p'
-var thinking=false;
-var gameOver=false;
+function L(es,en){ return (window.AA&&AA.lang&&AA.lang()==='en') ? en : es; }
+function $(id){ return document.getElementById(id); }
+function lee(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function pon(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
 var GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟',K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
+var VALOR={p:1,n:3,b:3,r:5,q:9,k:100};
+var FICHA={p:['el peón','the pawn'],n:['el caballo','the knight'],b:['el alfil','the bishop'],
+           r:['la torre','the rook'],q:['la dama','the queen'],k:['el rey','the king']};
+function ficha(p){ var f=FICHA[p.toLowerCase()]; return L(f[0],f[1]); }
+function tuFicha(p){ return L('tu '+FICHA[p.toLowerCase()][0].slice(3),'your '+FICHA[p.toLowerCase()][1].slice(4)); }
+function sq(rc){ return Chess.rcToSq(rc[0],rc[1]); }
+
+/* ---------- estado de la partida ---------- */
+var board;                       // lo entrega Vista: plano o 3D
+var pila=[], sanList=[], captured={w:[],b:[]}, claves=[];
+var humanSide='w', mode='ia', gameOver=false, thinking=false, contada=false;
+var nivel=Math.max(1,Math.min(10,parseInt(lee('aa_ia_nivel'),10)||2));
+var auto=lee('aa_ia_auto')!=='0', ayudas=lee('aa_ia_ayudas')!=='0';
+var derrotas=parseInt(lee('aa_ia_derrotas'),10)||0;
+var ronda=0;                     // cambia al deshacer o empezar: descarta respuestas viejas
+var antes=null;                  // valoración de la posición antes de tu jugada
+var errores=[], pista=null, pausa=null;
+
+var statusEl=$('status');
+function di(es,en,cls){ statusEl.textContent=L(es,en); statusEl.className='status'+(cls?' '+cls:''); }
+function consejo(txt,conBotones){
+  $('tip').hidden=!txt; $('tipText').textContent=txt||''; $('tipBtns').hidden=!conBotones;
+}
+
+/* ---------- nivel ---------- */
+function nombreNivel(n){
+  return n<=2?L('para empezar','to get started'):n<=4?L('fácil','easy'):n<=6?L('medio','medium')
+    :n<=8?L('difícil','hard'):n===9?L('muy difícil','very hard'):L('toda su fuerza','full strength');
+}
+function pintaNivel(){
+  $('level').value=nivel;
+  $('levelTxt').textContent=L('Nivel ','Level ')+nivel+' '+L('de','of')+' 10: '+nombreNivel(nivel);
+  $('level').setAttribute('aria-valuetext',$('levelTxt').textContent);
+}
+/* Cada victoria sube un nivel; dos derrotas seguidas bajan uno. */
+function cuenta(gano){
+  if(contada || mode!=='ia') return '';
+  contada=true;
+  derrotas = gano ? 0 : derrotas+1;
+  var txt='';
+  if(auto && gano && nivel<10){
+    nivel++; txt=L('Subes al nivel '+nivel+'. La próxima partida será un poco más difícil.','You move up to level '+nivel+'. The next game will be a little harder.');
+  } else if(auto && !gano && derrotas>=2 && nivel>1){
+    nivel--; derrotas=0; txt=L('La próxima partida baja al nivel '+nivel+' para que practiques con más calma.','The next game drops to level '+nivel+' so you can practice more calmly.');
+  }
+  pon('aa_ia_nivel',nivel); pon('aa_ia_derrotas',derrotas); pintaNivel();
+  return txt;
+}
 
 /* ---------- reloj ---------- */
-var clockBase=0, clockInc=0, clocks={human:0,ai:0}, clockTimer=null, lastTick=0;
-var clkHuman=document.getElementById('clkHuman'), clkAI=document.getElementById('clkAI'),
-    clocksBox=document.getElementById('clocks');
-function fmt(s){ s=Math.max(0,Math.ceil(s)); var m=Math.floor(s/60); var ss=s%60; return m+':'+(ss<10?'0':'')+ss; }
+var clockBase=0, clockInc=0, clocks={w:0,b:0}, clockTimer=null, lastTick=0;
+function fmt(s){ s=Math.max(0,Math.ceil(s)); var ss=s%60; return Math.floor(s/60)+':'+(ss<10?'0':'')+ss; }
+function primero(){ return mode==='2p' ? 'w' : humanSide; }   // quién va en el reloj de la izquierda
 function drawClocks(){
-  clkHuman.textContent=fmt(clocks.human); clkAI.textContent=fmt(clocks.ai);
-  var active = board.state.turn===humanSide ? 'human':'ai';
-  clkHuman.style.color = (!gameOver && clockBase>0 && active==='human') ? 'var(--acento)' : 'var(--texto)';
-  clkAI.style.color = (!gameOver && clockBase>0 && active==='ai') ? 'var(--acento)' : 'var(--texto)';
+  var a=primero(), b=a==='w'?'b':'w', t=board.state.turn;
+  $('clkHuman').textContent=fmt(clocks[a]); $('clkAI').textContent=fmt(clocks[b]);
+  $('boxHuman').className=(!gameOver&&t===a)?'va':''; $('boxAI').className=(!gameOver&&t===b)?'va':'';
 }
-function stopClocks(){ if(clockTimer){ clearInterval(clockTimer); clockTimer=null; } }
+function stopClocks(){ clearInterval(clockTimer); clockTimer=null; }
 function startClocks(){
-  stopClocks();
-  if(clockBase<=0){ clocksBox.style.display='none'; return; }
-  clocksBox.style.display='flex';
-  clocks={human:clockBase, ai:clockBase}; drawClocks();
-  lastTick=Date.now();
+  stopClocks(); $('clocks').hidden=clockBase<=0;
+  if(clockBase<=0) return;
+  clocks={w:clockBase,b:clockBase}; corre();
+}
+function corre(){
+  stopClocks(); drawClocks(); lastTick=Date.now();
   clockTimer=setInterval(function(){
-    if(gameOver){ return; }
     var now=Date.now(), dt=(now-lastTick)/1000; lastTick=now;
-    var active = board.state.turn===humanSide ? 'human':'ai';
-    clocks[active]-=dt;
-    if(clocks[active]<=0){ clocks[active]=0; drawClocks(); flagFall(active); return; }
+    if(gameOver || pausa) return;                 // un consejo abierto no gasta tu tiempo
+    var t=board.state.turn; clocks[t]-=dt;
+    if(clocks[t]<=0){ clocks[t]=0; cae(t); }
     drawClocks();
   },250);
 }
-function addIncrement(who){ if(clockBase>0 && clockInc>0){ clocks[who]+=clockInc; drawClocks(); } }
-function flagFall(who){
-  stopClocks(); gameOver=true; board.lock(true);
-  if(mode==='2p'){
-    var winW = who!=='human'; // el del reloj caído pierde; human=blancas
-    statusEl.textContent = EN() ? ('Time\'s up. '+(winW?'White':'Black')+' wins.')
-                                : ('Se acabó el tiempo. Ganan '+(winW?'las blancas':'las negras')+'.');
-    statusEl.className='status win';
-    if(window.celebrate) celebrate(document.getElementById('board')); return;
+function addIncrement(quien){ if(clockBase>0 && clockInc>0){ clocks[quien]+=clockInc; drawClocks(); } }
+function cae(t){ termina(t==='w'?'b':'w','tiempo'); }
+
+/* ---------- final de la partida ---------- */
+function termina(gana,como){
+  gameOver=true; thinking=false; ronda++; stopClocks(); board.lock(true); pista=null; pausa=null;
+  if(clockBase>0) drawClocks();
+  var extra='';
+  if(!gana){
+    var t={stalemate:['Rey ahogado: tablas (empate).','Stalemate: a draw.'],
+      fifty:['Tablas por la regla de las 50 jugadas.','Draw by the 50-move rule.'],
+      repite:['Tablas: la posición se repitió tres veces.','Draw: the position was repeated three times.'],
+      material:['Tablas: nadie tiene piezas suficientes para dar mate.','Draw: nobody has enough pieces to checkmate.']}[como];
+    di(t[0],t[1],'check');
+  } else if(mode==='2p'){
+    var c=gana==='w';
+    di((como==='tiempo'?'Se acabó el tiempo.':'¡Jaque mate!')+' Ganan '+(c?'las blancas.':'las negras.'),
+       (como==='tiempo'?'Time\'s up.':'Checkmate!')+(c?' White wins.':' Black wins.'),'win');
+    if(window.celebrate) celebrate($('board'));
+  } else if(gana===humanSide){
+    extra=cuenta(true);
+    if(como==='tiempo') di('A la IA se le acabó el tiempo. ¡Ganaste!','The AI ran out of time. You won!','win');
+    else di('¡Jaque mate! Ganaste.','Checkmate! You won.','win');
+    if(window.AA) AA.award('gana');
+    if(window.celebrate) celebrate($('board'));
+  } else {
+    extra=cuenta(false);
+    if(como==='tiempo') di('Se te acabó el tiempo. Ganó la IA.','You ran out of time. The AI won.','lose');
+    else di('Jaque mate. Ganó la IA.','Checkmate. The AI won.','lose');
   }
-  if(who==='human'){ statusEl.textContent=EN()?'You ran out of time. The AI won.':'Se te acabó el tiempo. Ganó la IA.'; statusEl.className='status lose'; }
-  else { statusEl.textContent=EN()?'The AI ran out of time! You won':'¡A la IA se le acabó el tiempo! Ganaste'; statusEl.className='status win';
-    if(window.AA) AA.award('gana'); if(window.celebrate) celebrate(document.getElementById('board')); }
+  consejo(extra); repaso();
+}
+function faltaMaterial(){
+  var menores=0, otras=0;
+  board.state.board.forEach(function(f){ f.forEach(function(p){
+    if(!p||/k/i.test(p)) return; if(/[nb]/i.test(p)) menores++; else otras++; }); });
+  return !otras && menores<2;
+}
+function clave(s){ return Motor.fen(s).split(' ').slice(0,4).join(' '); }
+function checkEnd(sigue){
+  var st=Chess.status(board.state);
+  if(st.over) return termina(st.result==='checkmate'?st.winner:null, st.result);
+  var k=clave(board.state);
+  if(claves.filter(function(x){return x===k;}).length>=3) return termina(null,'repite');
+  if(faltaMaterial()) return termina(null,'material');
+  sigue();
 }
 
-var statusEl=document.getElementById('status');
-var movesEl=document.getElementById('moves');
-var capWEl=document.getElementById('capW');
-var capBEl=document.getElementById('capB');
-
-var board=new ChessBoard(document.getElementById('board'),{
-  allowedSide:'w',
-  onMove:function(mv,san,state){ afterHumanMove(mv,san); }
-});
-
-function pushHistory(){
-  history.push({fen:serialize(board.state), san:sanList.slice(),
-    capW:captured.w.slice(), capB:captured.b.slice(), last:board.lastMove});
+/* ---------- jugadas ---------- */
+function anota(mv,san){
+  if(mv.capture||mv.ep){ var who=Chess.colorOf(mv.piece); captured[who].push(mv.ep?(who==='w'?'p':'P'):mv.capture); }
+  sanList.push(san); claves.push(clave(board.state));
+  addIncrement(Chess.colorOf(mv.piece)); renderSide();
 }
-function serialize(s){ // FEN parcial suficiente para reconstruir
-  var rows=[];
-  for(var r=0;r<8;r++){var e=0,line='';for(var c=0;c<8;c++){var p=s.board[r][c];
-    if(!p){e++;}else{if(e){line+=e;e=0;}line+=p;}}if(e)line+=e;rows.push(line);}
-  var cs=(s.castling.K?'K':'')+(s.castling.Q?'Q':'')+(s.castling.k?'k':'')+(s.castling.q?'q':'')||'-';
-  var ep=s.ep?Chess.rcToSq(s.ep[0],s.ep[1]):'-';
-  return rows.join('/')+' '+s.turn+' '+cs+' '+ep+' '+s.half+' '+s.full;
+function guarda(){                                  // antes de cada jugada de una persona
+  pila.push({fen:Motor.fen(board.state), san:sanList.slice(), w:captured.w.slice(), b:captured.b.slice(),
+    claves:claves.slice(), last:board.lastMove, errores:errores.slice()});
 }
-
-function recordCapture(mv){
-  var victim = mv.ep ? (humanTurn()? 'p':'P') : mv.capture;
-  if(mv.capture||mv.ep){
-    var who = Chess.colorOf(mv.piece); // quien capturó
-    var v = mv.ep ? (who==='w'?'p':'P') : mv.capture;
-    captured[who].push(v);
-  }
+function trasJugar(mv,san){
+  pista=null; consejo('');
+  var previa=antes, fenPrevio=pila.length?pila[pila.length-1].fen:null; antes=null;
+  anota(mv,san);
+  checkEnd(function(){
+    if(mode==='2p'){ turno(); return; }
+    board.lock(true); thinking=true;
+    di('La IA está pensando…','The AI is thinking…');
+    if(ayudas && previa && fenPrevio) revisa(mv,san,previa,fenPrevio);
+    else juegaIA();
+  });
 }
-function humanTurn(){ return board.state.turn===humanSide; }
-
-function afterHumanMove(mv,san){
-  recordCapture(mv);
-  sanList.push(san);
+function juegaIA(){
+  var r=ronda, t0=Date.now();
+  thinking=true; board.lock(true);
+  di('La IA está pensando…','The AI is thinking…');
+  Motor.juega(board.state,nivel,function(mv){
+    setTimeout(function(){                          // que no conteste de golpe
+      if(r!==ronda || gameOver) return;
+      if(!mv){ thinking=false; board.lock(false); return; }
+      var san=Chess.toSAN(board.state,mv);
+      board.applyMove(mv,function(){
+        if(r!==ronda || gameOver) return;
+        thinking=false; board.lock(false);
+        anota(mv,san);
+        checkEnd(turno);
+      });
+    },Math.max(0,450-(Date.now()-t0)));
+  });
+}
+function turno(){
+  var st=Chess.status(board.state), w=board.state.turn==='w';
   if(mode==='2p'){
-    // en 2 jugadores el incremento va al bando que acaba de mover
-    var mover = board.state.turn==='w' ? 'ai' : 'human'; // el que movió es el contrario al turno actual
-    addIncrement(mover);
-    renderSide();
-    checkEnd(function(){ updateTurnStatus2p(); });
+    di((st.check?'¡Jaque! ':'')+'Turno de '+(w?'las blancas.':'las negras.'),(st.check?'Check! ':'')+(w?'White':'Black')+' to move.',st.check?'check':'');
     return;
   }
-  addIncrement('human');
-  renderSide();
-  checkEnd(function(){ setTimeout(aiMove, 260); });
+  if(st.check) di('¡Jaque! Debes proteger tu rey.','Check! Protect your king.','check');
+  else di('Te toca mover.','Your move.');
+  if(!ayudas) return;
+  var a=st.check?null:amenaza(board.state);
+  if(a) consejo(L('Ojo: '+ficha(a.por)+' de la IA ataca '+tuFicha(a.pieza)+' de '+sq(a.en)+'.',
+                  'Careful: the AI\'s '+FICHA[a.por.toLowerCase()][1].slice(4)+' attacks '+tuFicha(a.pieza)+' on '+sq(a.en)+'.'));
+  valora();
+}
+/* valora en segundo plano la posición en la que te toca jugar */
+function valora(){
+  var r=ronda, n=sanList.length;
+  Motor.analiza(board.state,350,function(x){ if(r===ronda && n===sanList.length) antes=x; });
 }
 
-function updateTurnStatus2p(){
-  var st=Chess.status(board.state);
-  if(st.over) return;
-  var w = board.state.turn==='w';
-  statusEl.textContent = EN() ? ((st.check?'Check! ':'')+(w?'White':'Black')+' to move.')
-                              : ((st.check?'¡Jaque! ':'')+'Turno de '+(w?'las blancas':'las negras')+'.');
-  statusEl.className = 'status'+(st.check?' check':'');
+/* ---------- ayudas ---------- */
+/* ¿qué pieza puede perder quien mueve? Mira cada captura del rival y si se puede recuperar */
+function amenaza(state){
+  var s=Chess.cloneState(state), peor=null;
+  s.turn=state.turn==='w'?'b':'w'; s.ep=null;
+  Chess.legalMoves(s).forEach(function(m){
+    if(!m.capture || /k/i.test(m.capture)) return;
+    var tras=Chess.makeMove(s,m);
+    var recupera=Chess.legalMoves(tras).some(function(x){ return x.to[0]===m.to[0]&&x.to[1]===m.to[1]; });
+    var pierde=VALOR[m.capture.toLowerCase()]-(recupera?VALOR[m.piece.toLowerCase()]:0);
+    if(pierde>=2 && (!peor||pierde>peor.pierde)) peor={pierde:pierde,pieza:m.capture,en:m.to,por:m.piece};
+  });
+  return peor;
 }
-
-function aiMove(){
-  if(gameOver) return;
-  var st=Chess.status(board.state);
-  if(st.over) return;
-  thinking=true;
-  statusEl.textContent=EN()?'The AI is thinking…':'La IA está pensando…';
-  statusEl.className='status';
-  board.lock(true);
-  setTimeout(function(){
-    var mv=Chess.bestMove(board.state, level);
-    if(!mv){ thinking=false; board.lock(false); return; }
-    var san=Chess.toSAN(board.state,mv);
-    recordCapture(mv);
-    // el post-procesamiento ocurre cuando la jugada animada ya se confirmó
-    board.applyMove(mv, function(){
-      sanList.push(san);
-      addIncrement('ai');
-      renderSide();
-      thinking=false;
-      board.lock(false);
-      checkEnd(function(){ updateTurnStatus(); });
-    });
-  },30);
+function tope(x){ return Math.max(-1000,Math.min(1000,x)); }
+/* compara tu jugada con la mejor; si sale cara, te deja cambiarla */
+function revisa(mv,san,previa,fenPrevio){
+  var r=ronda;
+  Motor.analiza(board.state,350,function(x){
+    if(r!==ronda || gameOver) return;
+    if(!x || previa.cp==null || x.cp==null){ juegaIA(); return; }
+    var pierde=tope(previa.cp)-tope(-x.cp), s0=Chess.parseFEN(fenPrevio);
+    var mejor=Motor.jugada(s0,previa.mejor);
+    var misma=mejor && sq(mejor.from)===sq(mv.from) && sq(mejor.to)===sq(mv.to);
+    if(pierde<180 || misma || -x.cp>=300){ juegaIA(); return; }   // si sigues ganando claro, no interrumpe
+    var resp=Motor.jugada(board.state,x.mejor), cola='', por='';
+    if(x.mate>0) por=x.mate===1 ? L('la IA te puede dar jaque mate en una jugada','the AI can checkmate you in one move')
+                                : L('la IA puede forzar el jaque mate','the AI can force checkmate');
+    else if(resp && resp.capture && VALOR[resp.capture.toLowerCase()]>=3)
+      por=L('la IA puede capturar ','the AI can capture ')+tuFicha(resp.capture)+L(' de ',' on ')+sq(resp.to);
+    else if(mejor && mejor.capture && VALOR[mejor.capture.toLowerCase()]>=3)
+      cola=L(': podías capturar ',': you could capture ')+ficha(mejor.capture)+L(' de ',' on ')+sq(mejor.to);
+    else if(pierde<300){ juegaIA(); return; }        // diferencia de estilo, no un error que se pueda explicar
+    errores.push({n:Math.ceil(sanList.length/2), negras:humanSide==='b', san:san, mejor:mejor?Chess.toSAN(s0,mejor):'', pierde:pierde});
+    pausa=juegaIA;
+    di('Piénsalo un momento.','Think about it for a moment.','check');
+    consejo((por ? L('Con ','After ')+san+', '+por : L('Había una jugada bastante mejor que ','There was a much better move than ')+san+cola)+L('. ¿Quieres cambiarla?','. Do you want to change it?'),true);
+  });
 }
+$('tipGo').addEventListener('click',function(){ var f=pausa; pausa=null; consejo(''); if(f) f(); });
+$('tipBack').addEventListener('click',function(){ deshace(); });
 
-function updateTurnStatus(){
-  var st=Chess.status(board.state);
-  if(st.over) return;
-  var yourTurn = board.state.turn===humanSide;
-  if(st.check){
-    statusEl.textContent = EN() ? (yourTurn?'Check! Protect your king.':'You give check to the AI.')
-                                : (yourTurn?'¡Jaque! Debes proteger tu rey.':'Le das jaque a la IA.');
-    statusEl.className='status check';
-  } else {
-    statusEl.textContent = EN() ? (yourTurn?'Your move.':'The AI\'s turn.')
-                                : (yourTurn?'Te toca mover.':'Turno de la IA.');
-    statusEl.className='status';
+/* por qué es buena una jugada, en palabras sencillas y comprobables */
+function motivo(s,m){
+  var tras=Chess.makeMove(s,m), st=Chess.status(tras), t=m.piece.toLowerCase(), a=amenaza(s);
+  if(st.result==='checkmate') return L('es jaque mate','it is checkmate');
+  if(m.capture||m.ep) return L('captura ','it captures ')+ficha(m.ep?'p':m.capture)+(st.check?L(' con jaque',' with check'):'');
+  if(m.castle) return L('pone a salvo al rey','it brings the king to safety');
+  if(m.promotion) return L('corona el peón','it promotes the pawn');
+  if(a && a.en[0]===m.from[0] && a.en[1]===m.from[1]) return L('saca del peligro a una pieza atacada','it moves an attacked piece out of danger');
+  if(st.check) return L('da jaque','it gives check');
+  if(/[nb]/.test(t) && m.from[0]===(Chess.isWhite(m.piece)?7:0)) return L('pone en juego una pieza nueva','it brings a new piece into play');
+  if(t==='p' && (m.to[0]===3||m.to[0]===4) && (m.to[1]===3||m.to[1]===4)) return L('ocupa el centro','it takes the center');
+  if(t==='p'){                                      // ¿deja salir a un alfil que no podía moverse?
+    var alf=function(x){ var z=Chess.cloneState(x); z.turn=s.turn; z.ep=null;
+      return Chess.legalMoves(z).filter(function(k){ return k.piece.toLowerCase()==='b'; }); };
+    var ya=alf(s).map(function(k){ return sq(k.from); });
+    if(alf(tras).some(function(k){ return ya.indexOf(sq(k.from))<0; })) return L('abre el paso a un alfil','it opens the way for a bishop');
   }
+  return L('es la más fuerte según el motor','it is the strongest according to the engine');
+}
+/* primera pulsación: qué pieza mirar · segunda: la jugada y su motivo */
+$('hint').addEventListener('click',function(){
+  if(thinking || gameOver || board._animating || board.pendingPromo) return;
+  if(pista && pista.fen===Motor.fen(board.state)){ muestra(true); return; }
+  var s=board.state, r=ronda, n=sanList.length;
+  consejo(L('Buscando una buena idea…','Looking for a good idea…'));
+  Motor.analiza(s,700,function(x){
+    if(r!==ronda || n!==sanList.length || gameOver) return;
+    var mv=(x && Motor.jugada(s,x.mejor)) || Chess.bestMove(s,3);
+    if(!mv) return;
+    pista={fen:Motor.fen(s),mv:mv}; muestra(false);
+  });
+});
+function muestra(toda){
+  var m=pista.mv, s=board.state;
+  board.senala(m,toda);
+  consejo(toda
+    ? L('Prueba '+Chess.toSAN(s,m)+': '+ficha(m.piece)+' de '+sq(m.from)+' a '+sq(m.to)+'. La idea: '+motivo(s,m)+'.',
+        'Try '+Chess.toSAN(s,m)+': '+ficha(m.piece)+' from '+sq(m.from)+' to '+sq(m.to)+'. The idea: '+motivo(s,m)+'.')
+    : L('Mira '+ficha(m.piece)+' de '+sq(m.from)+'. ¿A dónde te conviene llevar esa pieza? Toca «Pista» otra vez para ver la jugada.',
+        'Look at '+ficha(m.piece)+' on '+sq(m.from)+'. Where should it go? Tap “Hint” again to see the move.'));
+}
+function repaso(){
+  var l=errores.slice().sort(function(a,b){return b.pierde-a.pierde;}).slice(0,3);
+  $('repaso').hidden=!l.length || mode!=='ia';
+  $('repasoList').innerHTML=l.map(function(e){
+    return '<li>'+e.n+(e.negras?'…':'.')+' '+e.san+(e.mejor?L('. Era mejor ','. Better was ')+e.mejor:'')+'.</li>'; }).join('');
 }
 
-function checkEnd(cont){
-  var st=Chess.status(board.state);
-  if(!st.over){ if(cont) cont(); return; }
-  gameOver=true; stopClocks(); drawClocks();
-  board.lock(true);
-  if(st.result==='checkmate'){
-    if(mode==='2p'){
-      var gW = st.winner==='w';
-      statusEl.textContent=EN()?('Checkmate! '+(gW?'White':'Black')+' wins'):('¡Jaque mate! Ganan '+(gW?'las blancas':'las negras')+''); statusEl.className='status win';
-      if(window.celebrate) celebrate(document.getElementById('board'));
-    } else {
-      var humanWon = st.winner===humanSide;
-      statusEl.textContent = EN() ? (humanWon?'Checkmate! You won':'Checkmate. The AI won.')
-                                  : (humanWon?'¡Jaque mate! Ganaste':'Jaque mate. Ganó la IA.');
-      statusEl.className = 'status '+(humanWon?'win':'lose');
-      if(humanWon){ if(window.AA) AA.award('gana'); if(window.celebrate) celebrate(document.getElementById('board')); }
-    }
-  } else if(st.result==='stalemate'){
-    statusEl.textContent=EN()?'Stalemate: a draw.':'Rey ahogado: tablas (empate).';
-    statusEl.className='status check';
-  } else if(st.result==='fifty'){
-    statusEl.textContent=EN()?'Draw by the 50-move rule.':'Tablas por la regla de 50 jugadas.';
-    statusEl.className='status check';
-  }
-}
-
+/* ---------- panel ---------- */
 function renderSide(){
-  // lista de jugadas emparejadas
   var html='';
-  for(var i=0;i<sanList.length;i+=2){
-    var n=(i/2)+1;
-    html+='<div><b>'+n+'.</b> '+sanList[i]+(sanList[i+1]?' &nbsp; '+sanList[i+1]:'')+'</div>';
-  }
-  movesEl.innerHTML = html || '<span style="color:var(--texto2)">'+T('Aún no hay jugadas.')+'</span>';
-  movesEl.scrollTop=movesEl.scrollHeight;
-  // capturas (las que TÚ capturaste = piezas del rival)
-  capWEl.textContent = captured[humanSide].map(function(p){return GLYPH[p];}).join(' ');
-  capBEl.textContent = captured[humanSide==='w'?'b':'w'].map(function(p){return GLYPH[p];}).join(' ');
-  renderOpening();
-}
-
-/* Reconoce y nombra la apertura que se está jugando (inspirado en un
-   explorador de aperturas). Muestra la línea nombrada más específica. */
-function renderOpening(){
-  var fld=document.getElementById('openingField'), nm=document.getElementById('openingName');
-  if(!fld||!nm||!window.Openings) return;
-  if(!sanList.length){ fld.style.display='none'; return; }
-  var op=Openings.detect(sanList);
-  fld.style.display='flex';
-  if(op){
-    nm.innerHTML='<strong>'+(EN()?op.en:op.es)+'</strong> '+
-      '<span class="mono" style="color:var(--texto2);font-size:14.5px">'+op.eco+'</span>';
-  } else {
-    nm.innerHTML='<span style="color:var(--texto2)">'+
-      T('Apertura poco común — ¡tu propio camino!')+'</span>';
-  }
+  for(var i=0;i<sanList.length;i+=2)
+    html+='<div><b>'+(i/2+1)+'.</b> '+sanList[i]+(sanList[i+1]?' &nbsp; '+sanList[i+1]:'')+'</div>';
+  $('moves').innerHTML=html||'<span style="color:var(--texto2)">'+T('Aún no hay jugadas.')+'</span>';
+  $('moves').scrollTop=$('moves').scrollHeight;
+  var a=primero();
+  function g(c){ return captured[c].map(function(p){return GLYPH[p];}).join(' '); }
+  $('capW').textContent=g(a); $('capB').textContent=g(a==='w'?'b':'w');
+  var f=$('openingField'), op=sanList.length&&window.Openings&&Openings.detect(sanList);
+  f.style.display=sanList.length?'flex':'none';
+  $('openingName').innerHTML=op
+    ? '<strong>'+L(op.es,op.en)+'</strong> <span style="color:var(--texto2)">'+op.eco+'</span>'
+    : '<span style="color:var(--texto2)">'+T('Apertura poco común — ¡tu propio camino!')+'</span>';
 }
 
 /* ---------- controles ---------- */
-document.getElementById('mode').addEventListener('click',function(e){
-  var b=e.target.closest('button'); if(!b) return;
-  setSeg(this,b); mode=b.dataset.v;
-  var hide = mode==='2p';
-  document.getElementById('sideField').style.display = hide?'none':'flex';
-  document.getElementById('levelField').style.display = hide?'none':'flex';
-  newGame();
-});
-document.getElementById('side').addEventListener('click',function(e){
-  var b=e.target.closest('button'); if(!b) return;
-  setSeg(this,b); humanSide=b.dataset.v; newGame();
-});
-document.getElementById('level').addEventListener('click',function(e){
-  var b=e.target.closest('button'); if(!b) return;
-  setSeg(this,b); level=+b.dataset.v;
-});
-document.getElementById('clockSel').addEventListener('click',function(e){
-  var b=e.target.closest('button'); if(!b) return;
-  setSeg(this,b);
-  clockBase = (+b.dataset.v)*60;
-  clockInc = (+b.dataset.v===15) ? 5 : 0;
-  newGame();
-});
-function setSeg(group,btn){
-  Array.prototype.slice.call(group.children).forEach(function(x){x.classList.remove('on');});
-  btn.classList.add('on');
-}
+function seg(id,fn){ $(id).addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return; marcaSeg(id,b.dataset.v); fn(b.dataset.v); }); }
+function marcaSeg(id,v){ Array.prototype.forEach.call($(id).children,function(x){
+  var si=x.dataset.v===v; x.classList.toggle('on',si); x.setAttribute('aria-pressed',si?'true':'false'); }); }
+seg('mode',function(v){ mode=v;
+  Array.prototype.forEach.call(document.querySelectorAll('.solo-ia'),function(x){ x.style.display=v==='2p'?'none':''; });
+  newGame(); });
+seg('side',function(v){ humanSide=v; newGame(); });
+seg('clockSel',function(v){ clockBase=+v*60; clockInc=v==='15'?5:0; newGame(); });
+seg('aids',function(v){ ayudas=v==='1'; pon('aa_ia_ayudas',v);
+  if(!ayudas){ if(pausa) $('tipGo').click(); else if(!gameOver) consejo(''); }
+  else if(!gameOver && !thinking && mode==='ia' && board.state.turn===humanSide) valora(); });
+$('level').addEventListener('input',function(){ nivel=+this.value; derrotas=0; pon('aa_ia_nivel',nivel); pon('aa_ia_derrotas',0); pintaNivel(); });
+$('auto').addEventListener('change',function(){ auto=this.checked; pon('aa_ia_auto',auto?'1':'0'); });
+$('flip').addEventListener('click',function(){ if(!board._animating) board.setFlip(!board.flip); });
+$('newgame').addEventListener('click',newGame);
+$('undo').addEventListener('click',deshace);
 
-document.getElementById('newgame').addEventListener('click',newGame);
 function newGame(){
-  board.setState(Chess.START_FEN);
-  history=[]; sanList=[]; captured={w:[],b:[]};
-  gameOver=false;
-  // etiquetas de reloj según el modo
-  document.getElementById('lblHuman').textContent = mode==='2p' ? (EN()?'WHITE':'BLANCAS') : (EN()?'YOU':'TÚ');
-  document.getElementById('lblAI').textContent    = mode==='2p' ? (EN()?'BLACK':'NEGRAS') : (EN()?'AI':'IA');
-  if(mode==='2p'){
-    board.allowedSide=null;      // ambos bandos pueden mover
-    board.setFlip(false);
-    board.lock(false);
-    startClocks(); renderSide();
-    statusEl.className='status';
-    statusEl.textContent=EN()?'2 players · White to move.':'2 jugadores · turno de las blancas.';
-    return;
-  }
-  board.allowedSide=humanSide;
-  board.setFlip(humanSide==='b');
-  board.lock(false);
-  startClocks();
-  renderSide();
-  statusEl.className='status';
-  statusEl.textContent = EN() ? (humanSide==='w'?'You play White. Your move.':'You play Black. The AI opens.')
-                              : (humanSide==='w'?'Tú juegas con blancas. Te toca mover.':'Tú juegas con negras. La IA abre.');
-  if(humanSide==='b') setTimeout(aiMove, 400);
+  if(board._animating){ setTimeout(newGame,120); return; }
+  ronda++; pila=[]; sanList=[]; captured={w:[],b:[]}; errores=[]; antes=null; pista=null; pausa=null;
+  gameOver=false; thinking=false; contada=false;
+  board.setState(Chess.START_FEN); claves=[clave(board.state)];
+  board.allowedSide = mode==='2p' ? null : humanSide;
+  board.setFlip(mode==='ia' && humanSide==='b'); board.lock(false);
+  $('lblHuman').textContent = mode==='2p' ? L('Blancas','White') : L('Tú','You');
+  $('lblAI').textContent    = mode==='2p' ? L('Negras','Black') : L('IA','AI');
+  consejo(''); repaso(); startClocks(); renderSide();
+  if(mode==='2p'){ turno(); return; }
+  if(humanSide==='b'){ di('Tú juegas con negras. La IA abre.','You play Black. The AI opens.'); juegaIA(); return; }
+  di('Tú juegas con blancas. Te toca mover.','You play White. Your move.');
+  if(ayudas && empezado) valora();
+}
+function deshace(){
+  if(board._animating || !pila.length || (thinking && !pausa)) return;
+  var p=pila.pop(), sigueReloj=gameOver && clockBase>0;
+  ronda++; pausa=null; pista=null; antes=null; thinking=false; gameOver=false;
+  board.setState(p.fen); board.lastMove=p.last||null; board.render(); board.lock(false);
+  sanList=p.san; captured={w:p.w,b:p.b}; claves=p.claves; errores=p.errores;
+  if(sigueReloj){ ['w','b'].forEach(function(c){ if(clocks[c]<=0) clocks[c]=30; }); corre(); }
+  consejo(''); repaso(); renderSide(); turno();
 }
 
-document.getElementById('undo').addEventListener('click',function(){
-  if(thinking || history.length===0) return;
-  // deshacer una jugada tuya = retroceder hasta tu turno anterior
-  var target=history.pop();
-  if(!target) return;
-  board.setState(target.fen);
-  board.allowedSide = mode==='2p' ? null : humanSide;
-  gameOver=false; board.lock(false);
-  sanList=target.san; captured=target.capW!=null?{w:target.capW,b:target.capB}:{w:[],b:[]};
-  board.lastMove=target.last||null;
-  board.render();
-  renderSide(); if(mode==='2p') updateTurnStatus2p(); else updateTurnStatus();
-});
-
-document.getElementById('hint').addEventListener('click',function(){
-  if(thinking) return;
-  var st=Chess.status(board.state);
-  if(st.over || board.state.turn!==humanSide) return;
-  statusEl.textContent=EN()?'Thinking of a good move for you…':'Pensando una buena jugada para ti…';
-  setTimeout(function(){
-    var mv=Chess.bestMove(board.state, 3);
-    if(mv){
-      board.sel=mv.from;
-      board.legal=Chess.legalMoves(board.state).filter(function(m){
-        return m.from[0]===mv.from[0]&&m.from[1]===mv.from[1];});
-      board.render();
-      // resalta destino sugerido
-      var cell=board.cells[mv.to[0]+'-'+mv.to[1]];
-      if(cell) cell.classList.add('sel');
-      statusEl.textContent=EN()?'Hint: move the marked piece to the highlighted square.':'Pista: mueve la pieza marcada a la casilla resaltada.';
-      statusEl.className='status check';
-    }
-  },30);
-});
-
-/* Guardar estado antes de cada jugada humana para poder deshacer.
-   Interceptamos el onMove envolviendo: pushHistory ocurre al seleccionar. */
-var origApply=board._apply.bind(board);
-board._apply=function(mv){ pushHistory(); origApply(mv); };
-
-renderSide();
-statusEl.textContent = EN() ? 'You play White. Your move.' : 'Tú juegas con blancas. Te toca mover.';
+/* ---------- arranque ---------- */
+var empezado=false;
+Vista({caja:$('board'), mesa:$('mesa'), boton:$('view3d'), completa:$('full'), nota:$('vistaNota'),
+  opciones:{allowedSide:'w', onMove:function(mv,san){ trasJugar(mv,san); }},
+  alMontar:function(b){
+    board=b;
+    var aplica=b._apply.bind(b);                    // guarda la posición antes de cada jugada
+    b._apply=function(mv){ guarda(); aplica(mv); };
+    if(pista) b.senala(pista.mv,false);
+    window.AA_board=b;
+  }});
+['mode','side','clockSel'].forEach(function(id){ marcaSeg(id,$(id).querySelector('.on').dataset.v); });
+marcaSeg('aids',ayudas?'1':'0'); $('auto').checked=auto; pintaNivel();
+newGame();
+/* el motor se abre con la página ya dibujada para no frenarla */
+window.addEventListener('load',function(){ setTimeout(function(){ empezado=true; Motor.prepara();
+  if(ayudas && mode==='ia' && !thinking && !sanList.length) valora(); },300); });
 })();
 </script>
 </body>

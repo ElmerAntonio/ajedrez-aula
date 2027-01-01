@@ -35,7 +35,6 @@ function Board3D(container, opts){
   this.onDrop=opts.onDrop||null;
   this.sel=null; this.legal=[]; this.lastMove=null;
   this.pendingPromo=null;
-  this.promoEl={classList:{add:function(){},remove:function(){}}}; // compat con el explorador
   this.pieceMeshes={}; this.marks=[];
   this._raf=0; this._animating=false; this._dead=false;
   this._buildScene();
@@ -48,8 +47,17 @@ Board3D.prototype._buildScene=function(){
   box.innerHTML='';
   var cv=document.createElement('canvas'); cv.className='cb3d-canvas';
   cv.setAttribute('role','img');
-  cv.setAttribute('aria-label','Tablero de ajedrez en 3D');
+  cv.setAttribute('aria-label',global.AA&&AA.t?AA.t('Tablero de ajedrez en 3D'):'Tablero de ajedrez en 3D');
   box.appendChild(cv); this.canvas=cv;
+  // capa de coronación, igual que en el tablero plano
+  var promo=document.createElement('div'), opts=document.createElement('div');
+  promo.className='promo'; opts.className='opts';
+  [['q','\u265b'],['r','\u265c'],['b','\u265d'],['n','\u265e']].forEach(function(p){
+    var b=document.createElement('button'); b.type='button'; b.textContent=p[1];
+    b.addEventListener('click',function(){ self._doPromo(p[0]); });
+    opts.appendChild(b);
+  });
+  promo.appendChild(opts); box.appendChild(promo); this.promoEl=promo;
 
   var W=box.clientWidth||480, H=W;
   var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -214,13 +222,19 @@ Board3D.prototype._click=function(r,c){
   if(this.sel){
     var match=this.legal.filter(function(m){return m.to[0]===r&&m.to[1]===c;});
     if(match.length){
-      if(match.length>1 && match[0].promotion){ this._apply(match.filter(function(m){return m.promotion==='q';})[0]||match[0]); return; }
+      if(match.length>1 && match[0].promotion){ this.pendingPromo={options:match}; this.promoEl.classList.add('on'); return; }
       this._apply(match[0]); return;
     }
     if(p && Chess.colorOf(p)===this.state.turn){ this._select(r,c); return; }
     this.sel=null; this.legal=[]; this.render(); return;
   }
   if(p && Chess.colorOf(p)===this.state.turn) this._select(r,c);
+};
+Board3D.prototype._doPromo=function(piece){
+  if(!this.pendingPromo) return;
+  var mv=this.pendingPromo.options.filter(function(m){return m.promotion===piece;})[0];
+  this.pendingPromo=null; this.promoEl.classList.remove('on');
+  if(mv) this._apply(mv);
 };
 Board3D.prototype._select=function(r,c){
   this.sel=[r,c];
@@ -243,13 +257,18 @@ Board3D.prototype._animate=function(mv,commit){
   if(REDUCE || !mesh){ commit(); return; }
   this._animating=true; this.sel=null; this.legal=[]; this._renderMarks();
   var self=this, from=this._pos(mv.from[0],mv.from[1]), to=this._pos(mv.to[0],mv.to[1]);
-  var t0=performance.now(), dur=200;
+  // la pieza capturada sale y, en el enroque, la torre acompaña al rey
+  var fila=mv.to[0], K=mv.castle==='K', quita=(mv.capture||mv.ep) && this.pieceMeshes[(mv.ep?mv.from[0]:fila)+'-'+mv.to[1]],
+      torre=mv.castle && this.pieceMeshes[fila+'-'+(K?7:0)], x0=torre&&torre.position.x, x1=torre&&this._pos(fila,K?5:3).x;
+  var t0=performance.now(), dur=220;
   (function step(now){
     if(self._dead) return;
     var k=Math.min(1,(now-t0)/dur), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     mesh.position.x=from.x+(to.x-from.x)*e;
     mesh.position.z=from.z+(to.z-from.z)*e;
     mesh.position.y=0.18+Math.sin(k*Math.PI)*0.35;       // pequeño salto
+    if(quita) quita.scale.setScalar(1.12*Math.max(.01,1-k*1.3));
+    if(torre) torre.position.x=x0+(x1-x0)*e;
     self._draw();
     if(k<1){ requestAnimationFrame(step); }
     else { self._animating=false; commit(); }
@@ -259,7 +278,7 @@ Board3D.prototype._animate=function(mv,commit){
 /* ---------- API compatible con ChessBoard ---------- */
 Board3D.prototype.setState=function(fen){
   this.state=Chess.parseFEN(fen); this.sel=null; this.legal=[]; this.lastMove=null;
-  this.pendingPromo=null; this.render();
+  this.pendingPromo=null; this.promoEl.classList.remove('on'); this.render();
 };
 Board3D.prototype.applyMove=function(mv,cb){
   var self=this;
@@ -269,6 +288,11 @@ Board3D.prototype.applyMove=function(mv,cb){
   });
 };
 Board3D.prototype.setFlip=function(v){ this.flip=!!v; this._placeCam(); this._placeKey(); this.render(); };
+/* pistas: elige la pieza y muestra todas sus jugadas o solo la sugerida */
+Board3D.prototype.senala=function(mv,conDestino){
+  this._select(mv.from[0],mv.from[1]);
+  if(conDestino){ this.legal=[mv]; this.render(); }
+};
 Board3D.prototype.lock=function(v){ this.interactive=!v; };
 
 Board3D.prototype._resize=function(){

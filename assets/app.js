@@ -205,7 +205,7 @@ function toast(id){
   box.innerHTML='<span class="bt-ic">'+b.icon+'</span><div><b>'+t('¡Medalla nueva!')+'</b><br>'+t(b.label)+'</div>';
   document.body.appendChild(box);
   requestAnimationFrame(function(){ box.classList.add('on'); });
-  setTimeout(function(){ box.classLisbox.remove('on'); setTimeout(function(){box.remove();},400); }, 3200);
+  setTimeout(function(){ box.classList.remove('on'); setTimeout(function(){box.remove();},400); }, 3200);
   if(global.celebrate) global.celebrate(box);
 }
 function renderBadges(){
@@ -332,11 +332,13 @@ var HELP={
               'El enroque, la captura al paso y la coronación tienen su propia tarjeta.'],
           en:['Every rule comes with a board: tap the marked squares to see the move.',
               'Castling, en passant and promotion each have their own card.']},
-  jugar:{es:['Elige jugar contra la computadora o entre dos personas, y el nivel de la IA.',
-             'Usa «Atrás» para deshacer, «Pista» para una sugerencia y mira el nombre de tu apertura en el panel.',
+  jugar:{es:['Elige jugar contra la computadora o entre dos personas. Si marcas «Subir el nivel cuando gano», cada victoria trae un rival un poco más fuerte.',
+             'Toca «Pista» una vez para saber qué pieza mirar y otra vez para ver la jugada. «Deshacer» te devuelve a tu turno anterior.',
+             'El tablero 3D aparece solo si tu equipo puede con él; cámbialo con «Ver en 3D» o «Ver plano».',
              'Para estudiar aperturas con calma, visita la página «Aperturas».'],
-         en:['Choose to play the computer or two players, and the AI level.',
-             'Use “Back” to undo, “Hint” for a suggestion, and watch your opening name in the panel.',
+         en:['Choose to play the computer or two players. With “Raise the level when I win” on, every win brings a slightly stronger opponent.',
+             'Tap “Hint” once to learn which piece to look at, and again to see the move. “Undo” takes you back to your previous turn.',
+             'The 3D board appears only if your device can handle it; switch with “View in 3D” or “View flat”.',
              'To study openings calmly, visit the “Openings” page.']},
   aperturas:{es:['Mueve en el tablero y el mapa te dice qué apertura estás jugando.',
                  'Toca una «apertura famosa» para recorrerla entera, o un «camino» para avanzar una jugada con nombre.',

@@ -206,6 +206,56 @@ input,textarea{font-family:var(--body);font-size:16px}
 .seg button:focus-visible,select:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 .captured{font-family:var(--piezas);font-size:24px;line-height:1;min-height:1.2em;letter-spacing:1px;color:var(--texto)}
 
+/* ---------- LA MESA (tablero con sus botones; Jugar y Aperturas) ---------- */
+.mesa{display:grid;gap:14px;justify-items:center;background:radial-gradient(120% 95% at 50% 32%,#3a281b 0%,#1d140e 58%,#120c08 100%);
+  color:#F4ECDC;border-radius:16px;padding:18px 16px}
+.mesa>*{width:100%;min-width:0}
+.mesa [hidden],.field[hidden]{display:none}
+.mesa-pie{position:relative;z-index:1}
+.mesa:not(.completa) .cb3d{margin-block:-6%}   /* el lienzo 3D trae aire arriba y abajo */
+@media(min-width:861px){
+  .mesa:not(.completa) .mesa-tab .cb{width:100%;max-width:max(360px,min(100%,100vh - 200px));margin-inline:auto}
+  .mesa:not(.completa) .mesa-tab .cb3d{max-width:max(400px,min(100%,100vh - 120px))}
+}
+.mesa .status{color:#F4ECDC}
+.mesa .status.win{color:#9BDDB0}.mesa .status.lose{color:#FFB3A3}.mesa .status.check{color:#FFD27A}
+.mesa .controls{justify-content:center}
+.mesa .btn.ghost{background:transparent;color:#F4ECDC;border-color:#8B7357}
+.mesa .btn.ghost:hover{background:rgba(255,240,215,.12)}
+.mesa .btn:not(.ghost){background:var(--ambar);color:#241703}
+.mesa .btn:focus-visible{outline-color:#fff}
+.mesa-nota{font-size:14.5px;color:#CDBDA4;text-align:center;margin-top:10px}
+.relojes{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.relojes[hidden]{display:none}
+.relojes div{display:flex;align-items:baseline;gap:10px;padding:5px 14px;border:1px solid #6B563F;border-radius:var(--r-s);font-size:15px}
+.relojes b{font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums}
+.relojes .va{background:var(--ambar);border-color:var(--ambar);color:#241703}
+.mesa.completa{position:fixed;inset:0;z-index:100;border-radius:0;gap:10px;grid-template-rows:auto minmax(0,1fr) auto;
+  padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.completa .mesa-tab{container-type:size;display:grid;place-items:center}
+.completa .mesa-tab .cb{max-width:none;width:min(100cqw,100cqh);margin:0}
+.completa .mesa-nota{display:none}
+@media (orientation:landscape){
+  .mesa.completa{grid-template-columns:minmax(0,1fr) minmax(210px,320px);grid-template-rows:1fr 1fr;column-gap:18px}
+  .completa .mesa-tab{grid-column:1;grid-row:1/3}
+  .completa .mesa-info{grid-column:2;grid-row:1;align-self:end}
+  .completa .mesa-pie{grid-column:2;grid-row:2;align-self:start;max-height:100%;overflow:auto}
+}
+/* avisos y pistas dentro de la mesa */
+.consejo{max-width:60ch;margin:0 auto 12px;padding:10px 14px;background:#F4ECDC;color:#241A10;border-radius:var(--r-s);font-size:16.5px;line-height:1.45}
+.consejo[hidden]{display:none}
+.consejo p{margin:0}
+.consejo .controls{margin-top:10px;justify-content:flex-start}
+.mesa .consejo .btn.ghost{color:#241A10;border-color:#8B7357}
+.mesa .consejo .btn.ghost:hover{background:#E6DAC2}
+.nivel-txt{font-size:17px;font-weight:600;color:var(--verde-osc)}
+input[type=range]{width:100%;height:32px;accent-color:var(--verde);margin:0}
+.field .marca{display:flex;gap:9px;align-items:center;font-weight:400;min-height:32px}
+.marca input{width:20px;height:20px;accent-color:var(--verde);margin:0;flex:none}
+.repaso{margin:0;padding-left:1.1em;font-size:16px;line-height:1.5}
+body.sin-scroll{overflow:hidden}
+body.sin-scroll .offline-toast,body.sin-scroll .aa-help-btn,body.sin-scroll .aa-help-panel{display:none}
+
 /* ---------- PROMOCIÓN ---------- */
 .promo{position:absolute;inset:0;background:rgba(23,40,28,.72);display:none;place-items:center;z-index:20;border-radius:var(--r)}
 .promo.on{display:grid}
