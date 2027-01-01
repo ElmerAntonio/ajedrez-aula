@@ -6,9 +6,10 @@
    onMove...) para que el explorador lo use igual que el plano.
    Se carga SOLO en equipos capaces (ver detección en la página);
    si WebGL falla, la página vuelve al tablero plano.
-   Sin modelos externos: las piezas se tornean con LatheGeometry
-   y el caballo se extruye de una silueta. Fondo transparente para
-   dejar ver el foco de lámpara del CSS. Piezas marfil/nogal.
+   Los modelos de las piezas están en pieces3d.js (cárgalo antes).
+   Fondo transparente para dejar ver el foco de lámpara del CSS.
+   Piezas de marfil y de ébano (negro pleno, sin contornos claros).
+   Solo se dibuja cuando algo cambia: en reposo no gasta batería.
    ============================================================ */
 (function(global){
 'use strict';
@@ -18,77 +19,9 @@ var THREE = global.THREE;
 var COL = {
   light:0xefe3c9, dark:0xa9774a,
   frame:0x4a3120, frameDark:0x2a1c12,
-  white:0xf4ead2, black:0x3a2a1d,
+  white:0xf6ecd6, black:0x14110f,
   sel:0xff5b35, hint:0x6fa37c, last:0xe9c98f, check:0xc8503c
 };
-
-/* ---- perfiles de torneado (radio, altura) por tipo ---- */
-function V(x,y){ return new THREE.Vector2(x,y); }
-function baseProfile(top){            // base torneada común
-  return [V(0.001,0),V(0.40,0),V(0.40,0.05),V(0.33,0.08),V(0.30,0.11),
-          V(0.31,0.15),V(0.24,0.20),V(0.18,0.25)].concat(top);
-}
-var PROFILE = {
-  p:function(){ return baseProfile([V(0.15,0.30),V(0.12,0.34),V(0.17,0.40),
-        V(0.165,0.46),V(0.12,0.50),V(0.001,0.50)]); },               // peón (bola arriba via esfera)
-  r:function(){ return baseProfile([V(0.17,0.32),V(0.165,0.52),V(0.20,0.56),
-        V(0.225,0.58),V(0.225,0.66),V(0.001,0.66)]); },              // torre (almenas aparte)
-  b:function(){ return baseProfile([V(0.145,0.34),V(0.135,0.52),V(0.175,0.58),
-        V(0.155,0.64),V(0.10,0.72),V(0.055,0.78),V(0.001,0.80)]); }, // alfil (finial aparte)
-  q:function(){ return baseProfile([V(0.165,0.34),V(0.145,0.58),V(0.185,0.66),
-        V(0.225,0.74),V(0.20,0.82),V(0.14,0.88),V(0.001,0.90)]); },  // dama (corona aparte)
-  k:function(){ return baseProfile([V(0.175,0.34),V(0.15,0.60),V(0.195,0.70),
-        V(0.235,0.80),V(0.20,0.90),V(0.15,0.96),V(0.10,1.00),V(0.001,1.02)]); } // rey (cruz aparte)
-};
-
-/* ---- silueta del caballo, vista de perfil (x=frente, y=altura) ----
-   Traza la cabeza de caballo sobre un pedestal: pecho, mandíbula, hocico,
-   frente, orejas, nuca y crin bajando por detrás. */
-var KNIGHT_PTS = [
-  [-0.28,0.00],[0.32,0.00],[0.32,0.08],[0.12,0.12],   // pedestal + pecho
-  [0.18,0.26],[0.26,0.40],[0.40,0.48],[0.48,0.55],    // cuello, mandíbula, hocico
-  [0.45,0.62],[0.33,0.63],[0.30,0.74],                // nariz, cara, frente
-  [0.36,0.90],[0.22,0.80],[0.18,0.92],[0.08,0.82],    // orejas
-  [-0.04,0.78],[-0.16,0.66],[-0.24,0.48],             // nuca + crin (suave)
-  [-0.22,0.30],[-0.26,0.14]                           // cuello trasero al pedestal
-];
-
-function lathe(points, seg){
-  return new THREE.LatheGeometry(points, seg||40);
-}
-
-/* construye el grupo-pieza (geometría + accesorios) para un tipo */
-function buildPiece(type, material){
-  var g = new THREE.Group();
-  if(type==='n'){                                   // caballo extruido (mira a la cámara)
-    var shape=new THREE.Shape();
-    KNIGHT_PTS.forEach(function(p,i){ i?shape.lineTo(p[0],p[1]):shape.moveTo(p[0],p[1]); });
-    shape.closePath();
-    var geo=new THREE.ExtrudeGeometry(shape,{depth:0.30,bevelEnabled:true,
-      bevelThickness:0.04,bevelSize:0.04,bevelSegments:2,steps:1});
-    geo.center(); geo.computeBoundingBox();
-    var h=geo.boundingBox.max.y-geo.boundingBox.min.y;
-    var m=new THREE.Mesh(geo,material); m.position.y=h/2;  // base apoyada en el tablero
-    meshShadow(m); g.add(m);
-    return g;
-  }
-  var body=new THREE.Mesh(lathe(PROFILE[type]()),material); meshShadow(body); g.add(body);
-  if(type==='p'){ var ball=new THREE.Mesh(new THREE.SphereGeometry(0.135,20,16),material);
-    ball.position.y=0.60; meshShadow(ball); g.add(ball); }
-  if(type==='b'){ var fin=new THREE.Mesh(new THREE.SphereGeometry(0.06,16,12),material);
-    fin.position.y=0.83; meshShadow(fin); g.add(fin); }
-  if(type==='r'){ for(var i=0;i<6;i++){ var a=i/6*Math.PI*2;
-      var mer=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.09,0.07),material);
-      mer.position.set(Math.cos(a)*0.175,0.70,Math.sin(a)*0.175); meshShadow(mer); g.add(mer);} }
-  if(type==='q'){ for(var j=0;j<7;j++){ var aj=j/7*Math.PI*2;
-      var pt=new THREE.Mesh(new THREE.SphereGeometry(0.045,12,10),material);
-      pt.position.set(Math.cos(aj)*0.17,0.93,Math.sin(aj)*0.17); meshShadow(pt); g.add(pt);}
-      var orb=new THREE.Mesh(new THREE.SphereGeometry(0.055,14,12),material); orb.position.y=0.95; meshShadow(orb); g.add(orb); }
-  if(type==='k'){ var v=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.20,0.06),material); v.position.y=1.12; meshShadow(v); g.add(v);
-      var h=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.06,0.06),material); h.position.y=1.14; meshShadow(h); g.add(h); }
-  return g;
-}
-function meshShadow(m){ m.castShadow=true; m.receiveShadow=false; }
 
 /* =================== el componente =================== */
 function Board3D(container, opts){
@@ -104,10 +37,9 @@ function Board3D(container, opts){
   this.pendingPromo=null;
   this.promoEl={classList:{add:function(){},remove:function(){}}}; // compat con el explorador
   this.pieceMeshes={}; this.marks=[];
-  this._raf=0; this._animating=false;
+  this._raf=0; this._animating=false; this._dead=false;
   this._buildScene();
   this.render();
-  this._loop();
 }
 
 Board3D.prototype._buildScene=function(){
@@ -128,26 +60,28 @@ Board3D.prototype._buildScene=function(){
   this.renderer=renderer;
 
   var scene=new THREE.Scene(); this.scene=scene;
-  var cam=new THREE.PerspectiveCamera(40,1,0.1,100); this.cam=cam;
+  var cam=new THREE.PerspectiveCamera(26,1,1,60); this.cam=cam;
   this._placeCam();
 
   // luces cálidas (lámpara)
   scene.add(new THREE.HemisphereLight(0xfff0d8,0x2a1c12,0.55));
   var amb=new THREE.AmbientLight(0xffffff,0.25); scene.add(amb);
   var key=new THREE.DirectionalLight(0xfff1dc,1.5);
-  key.position.set(-4,8,5); key.castShadow=true;
+  this.key=key; key.castShadow=true;
   key.shadow.mapSize.set(1024,1024);
   key.shadow.camera.left=-7; key.shadow.camera.right=7;
   key.shadow.camera.top=7; key.shadow.camera.bottom=-7;
   key.shadow.camera.near=1; key.shadow.camera.far=30; key.shadow.bias=-0.0015;
-  scene.add(key);
+  scene.add(key); this._placeKey();
   var fill=new THREE.DirectionalLight(0xffd9a8,0.35); fill.position.set(5,4,-3); scene.add(fill);
 
   this._buildBoard();
 
   // materiales de pieza (reutilizados)
-  this.matWhite=new THREE.MeshStandardMaterial({color:COL.white,roughness:0.42,metalness:0.02});
-  this.matBlack=new THREE.MeshStandardMaterial({color:COL.black,roughness:0.40,metalness:0.04});
+  // el reflejo del «cuarto» da volumen a las negras sin aclararlas
+  this._env=studio(renderer);
+  this.matWhite=new THREE.MeshStandardMaterial({color:COL.white,roughness:0.38,envMap:this._env.texture,envMapIntensity:0.35});
+  this.matBlack=new THREE.MeshStandardMaterial({color:COL.black,roughness:0.30,envMap:this._env.texture,envMapIntensity:0.55});
   this.pieceGroup=new THREE.Group(); scene.add(this.pieceGroup);
   this.markGroup=new THREE.Group(); scene.add(this.markGroup);
 
@@ -160,21 +94,37 @@ Board3D.prototype._buildScene=function(){
   this._ro.observe(box);
 };
 
+/* la lámpara acompaña a quien mira: las piezas se ven igual al voltear */
+Board3D.prototype._placeKey=function(){
+  var s=this.flip?-1:1; this.key.position.set(-4*s,8,5*s);
+};
+/* coloca la cámara del lado que mira y la acerca hasta que el tablero
+   entero (marco y piezas del fondo) quepa justo en el cuadro */
 Board3D.prototype._placeCam=function(){
-  // cámara del lado que mira (blancas por defecto; al voltear, del otro lado)
-  var s=this.flip?-1:1;
-  this.cam.position.set(0,7.6,7.4*s);
-  this.cam.up.set(0,1,0);
-  this.cam.lookAt(0,0.2,0);
+  var s=this.flip?-1:1, cam=this.cam, EL=0.94;             // EL: altura del ojo (~54°)
+  var pts=[[-4.42,-0.3,4.42],[4.42,-0.3,4.42],[-4.42,0,-4.42],[4.42,0,-4.42],
+           [-3.9,1.2,-3.5],[3.9,1.2,-3.5],[0,1.65,-3.5]];
+  var v=new THREE.Vector3(), d=17, tz=0, i, k;
+  for(i=0;i<14;i++){
+    cam.position.set(0,Math.sin(EL)*d,(tz+Math.cos(EL)*d)*s);
+    cam.up.set(0,1,0); cam.lookAt(0,0,tz*s); cam.updateMatrixWorld();
+    var mx=0, hi=-9, lo=9;
+    for(k=0;k<pts.length;k++){
+      v.set(pts[k][0],pts[k][1],pts[k][2]*s).project(cam);
+      mx=Math.max(mx,Math.abs(v.x)); hi=Math.max(hi,v.y); lo=Math.min(lo,v.y);
+    }
+    tz-=(hi+lo)/2*d*0.25;                                   // centra en vertical
+    d*=1+(Math.max(mx,(hi-lo)/2)/0.985-1)*0.9;              // ajusta la distancia
+  }
 };
 
 Board3D.prototype._buildBoard=function(){
   var g=new THREE.Group();
   // marco/base de nogal
   var frameMat=new THREE.MeshStandardMaterial({color:COL.frame,roughness:0.6,metalness:0.05});
-  var base=new THREE.Mesh(new THREE.BoxGeometry(9.2,0.5,9.2),frameMat);
+  var base=new THREE.Mesh(new THREE.BoxGeometry(8.8,0.5,8.8),frameMat);
   base.position.y=-0.25; base.receiveShadow=true; g.add(base);
-  var lip=new THREE.Mesh(new THREE.BoxGeometry(8.5,0.18,8.5),
+  var lip=new THREE.Mesh(new THREE.BoxGeometry(8.3,0.18,8.3),
       new THREE.MeshStandardMaterial({color:COL.frameDark,roughness:0.55}));
   lip.position.y=0.02; lip.receiveShadow=true; g.add(lip);
   // 64 casillas
@@ -196,21 +146,21 @@ Board3D.prototype._buildBoard=function(){
 Board3D.prototype._pos=function(r,c){ return new THREE.Vector3(c-3.5,0.18,r-3.5); };
 
 Board3D.prototype.render=function(){
-  // piezas: reconstruir
-  var pg=this.pieceGroup;
-  while(pg.children.length){ var ch=pg.children.pop(); disposeGroup(ch); }
+  // piezas: se recolocan; las mallas son compartidas (ver pieces3d.js)
+  var pg=this.pieceGroup; pg.clear();
   this.pieceMeshes={};
   var b=this.state.board;
   for(var r=0;r<8;r++)for(var c=0;c<8;c++){
     var code=b[r][c]; if(!code) continue;
-    var white=(code===code.toUpperCase());
-    var grp=buildPiece(code.toLowerCase(), white?this.matWhite:this.matBlack);
-    var p=this._pos(r,c); grp.position.set(p.x,0.18,p.z);
-    grp.scale.setScalar(0.86);              // deja aire entre piezas vecinas
-    // el caballo (silueta plana) se orienta de cara a la cámara fija (~45°)
-    // para que la silueta del perfil se vea nítida y no escorzada
-    if(code.toLowerCase()==='n') grp.rotation.x=(this.flip?1:-1)*(Math.PI/4);
-    pg.add(grp); this.pieceMeshes[r+'-'+c]=grp;
+    var type=code.toLowerCase();
+    var m=new THREE.Mesh(Pieces3D.geometry(type), code===type?this.matBlack:this.matWhite);
+    var p=this._pos(r,c); m.position.set(p.x,0.18,p.z);
+    m.scale.setScalar(1.12);
+    m.castShadow=m.receiveShadow=true;
+    m.userData={r:r,c:c};
+    // giro respecto a quien mira: caballo de tres cuartos, corte del alfil a la vista
+    m.rotation.y=(this.flip?Math.PI:0)+(type==='n'?Math.PI+0.50:type==='b'?-0.75:0);
+    pg.add(m); this.pieceMeshes[r+'-'+c]=m;
   }
   this._renderMarks();
 };
@@ -238,6 +188,7 @@ Board3D.prototype._renderMarks=function(){
   }
   if(this.sel){ tint(this.sel[0],this.sel[1],COL.sel,0.55);
     this.legal.forEach(function(m){ disc(m.to[0],m.to[1], (m.capture||m.ep)?COL.sel:COL.hint); }); }
+  this._draw();
 };
 
 /* ---------- interacción (misma lógica que board.js) ---------- */
@@ -247,10 +198,14 @@ Board3D.prototype._onPointer=function(e){
   this.ptr.x=((e.clientX-rect.left)/rect.width)*2-1;
   this.ptr.y=-((e.clientY-rect.top)/rect.height)*2+1;
   this.ray.setFromCamera(this.ptr,this.cam);
-  var hit=this.ray.intersectObjects(this.tileMeshes,false);
-  if(!hit.length) return;
-  var ud=hit[0].object.userData;
-  this._click(ud.r,ud.c);
+  // Se puede tocar la casilla o la pieza misma (que tapa casillas de atrás).
+  // Si la casilla tocada es un destino válido, esa manda.
+  var tile=this.ray.intersectObjects(this.tileMeshes,false)[0];
+  var piece=this.ray.intersectObjects(this.pieceGroup.children,false)[0];
+  var t=tile&&tile.object.userData, ok=t && this.sel &&
+    this.legal.some(function(m){ return m.to[0]===t.r&&m.to[1]===t.c; });
+  var ud=ok ? t : (piece ? piece.object.userData : t);
+  if(ud) this._click(ud.r,ud.c);
 };
 Board3D.prototype._click=function(r,c){
   var st=Chess.status(this.state); if(st.over) return;
@@ -290,10 +245,12 @@ Board3D.prototype._animate=function(mv,commit){
   var self=this, from=this._pos(mv.from[0],mv.from[1]), to=this._pos(mv.to[0],mv.to[1]);
   var t0=performance.now(), dur=200;
   (function step(now){
+    if(self._dead) return;
     var k=Math.min(1,(now-t0)/dur), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     mesh.position.x=from.x+(to.x-from.x)*e;
     mesh.position.z=from.z+(to.z-from.z)*e;
     mesh.position.y=0.18+Math.sin(k*Math.PI)*0.35;       // pequeño salto
+    self._draw();
     if(k<1){ requestAnimationFrame(step); }
     else { self._animating=false; commit(); }
   })(t0);
@@ -311,27 +268,44 @@ Board3D.prototype.applyMove=function(mv,cb){
     self.render(); if(cb) cb();
   });
 };
-Board3D.prototype.setFlip=function(v){ this.flip=!!v; this._placeCam(); this.render(); };
+Board3D.prototype.setFlip=function(v){ this.flip=!!v; this._placeCam(); this._placeKey(); this.render(); };
 Board3D.prototype.lock=function(v){ this.interactive=!v; };
 
 Board3D.prototype._resize=function(){
   var W=this.box.clientWidth||480; if(!W) return;
   this.renderer.setSize(W,W,false);
-  this.cam.aspect=1; this.cam.updateProjectionMatrix();
+  this._draw();
 };
-Board3D.prototype._loop=function(){
+/* pide un dibujo para el próximo cuadro (uno solo, aunque se pida varias veces) */
+Board3D.prototype._draw=function(){
   var self=this;
-  (function frame(){ self._raf=requestAnimationFrame(frame); self.renderer.render(self.scene,self.cam); })();
+  if(this._raf||this._dead) return;
+  this._raf=requestAnimationFrame(function(){
+    self._raf=0; if(!self._dead) self.renderer.render(self.scene,self.cam);
+  });
 };
 Board3D.prototype.destroy=function(){
-  cancelAnimationFrame(this._raf);
+  this._dead=true; cancelAnimationFrame(this._raf);
   if(this._ro) this._ro.disconnect();
-  try{ this.renderer.dispose(); }catch(e){}
+  try{ Pieces3D.release(); this._env.dispose(); this.renderer.dispose(); }catch(e){}
   this.box.classList.remove('cb3d');
   this.box.innerHTML='';
 };
 
-function disposeGroup(g){ g.traverse(function(o){ if(o.geometry)o.geometry.dispose(); }); }
+/* «cuarto» sencillo con una ventana y una lámpara, solo para los reflejos */
+function studio(renderer){
+  var sc=new THREE.Scene(), box=new THREE.BoxGeometry(1,1,1);
+  function add(color,x,y,z,w,h,d,side){
+    var m=new THREE.Mesh(box,new THREE.MeshBasicMaterial({color:color,side:side||THREE.FrontSide}));
+    m.position.set(x,y,z); m.scale.set(w,h,d); sc.add(m);
+  }
+  add(0x3a2f26,0,0,0,20,20,20,THREE.BackSide);
+  add(new THREE.Color(9,8,6.6),-7,7,3,0.4,5,6);
+  add(new THREE.Color(5,4.2,3.2),5,8,-5,5,0.4,3);
+  var pm=new THREE.PMREMGenerator(renderer), rt=pm.fromScene(sc,0.03);
+  pm.dispose(); box.dispose();
+  return rt;
+}
 
 /* ¿puede este equipo con WebGL? (prueba real de contexto) */
 Board3D.canRun=function(){

@@ -323,14 +323,11 @@ window.PAGE_I18N={
 <script>
 'use strict';
 var T=(window.AA&&AA.t)?AA.t:function(s){return s;};
-var KP=(window.AA&&AA.knightPath)||'';
-/* caballo vectorial reutilizable: membrete (sólido) y sello del diploma (con aro) */
+/* logo reutilizable: membrete (sólido) y sello del diploma (con aro) */
 function knightSVG(ring){
-  var pedestal='<path d="M19 53.5h26c.8 0 1.2-.9 .7-1.5-.8-1-2-1.6-3.4-1.6H21.7c-1.4 0-2.6 .6-3.4 1.6-.5 .6-.1 1.5 .7 1.5z" fill="#1c1512"/>';
-  var aro = ring ? '<circle cx="32" cy="32" r="30.5" fill="#fffdf6" stroke="#1c1512" stroke-width="1.6"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="#c9bfa9" stroke-width="1"/>' : '';
-  return '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">'+aro+
-    '<path d="'+KP+'" fill="#1c1512" stroke="#1c1512" stroke-width="1" stroke-linejoin="round"/>'+
-    '<circle cx="34.2" cy="24.4" r="1.5" fill="#fffdf6"/>'+pedestal+'</svg>';
+  var mk=(window.AA&&AA.logoMark)?AA.logoMark('#1c1512','#fffdf6'):'';
+  return '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">'+
+    (ring ? '<circle cx="32" cy="32" r="30.5" fill="#fffdf6" stroke="#1c1512" stroke-width="1.6"/><circle cx="32" cy="32" r="27.5" fill="none" stroke="#c9bfa9" stroke-width="1"/><g transform="translate(10.2 9.4) scale(.68)">'+mk+'</g>' : mk)+'</svg>';
 }
 function printOnly(name){
   document.body.className='only only-'+name;

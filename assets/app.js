@@ -274,31 +274,33 @@ function injectSkipLink(){
 }
 
 /* ---------- LOGO Y FAVICON ----------
-   Caballo de ajedrez dibujado como vector propio (no depende de la fuente,
-   se ve nítido en cualquier tamaño y dispositivo). Silueta en marfil sobre
-   un azulejo verde con relieve suave, a juego con el tablero de sobremesa. */
-var KNIGHT_PATH='M22.5 51.5c-.3-5 1.3-7.6 4.6-10.4 2.6-2.2 3.1-3.4 2.4-5.2-.4-1-1.2-1.2-2.2-.5-1.3 .9-2.3 2.2-3.9 2.8-2.2 .8-4.2-.6-4.4-2.9-.4-4.6 2-8.7 5.9-11.2 1.6-1 3.4-1.6 5.2-1.9l1.7-3.5c.3-.7 .2-1.7-.3-2.3l-1-1.2c-.5-.6-.3-1.3 .5-1.4 2.6-.2 5.2 .5 7.4 1.9 4.6 2.9 7.4 8 7.6 13.5 .1 3.2-.4 5.6-1.2 8.2-.7 2.2-.5 3.4 .9 4.6 1.6 1.4 2.4 2.9 2.5 5.1l.1 2.1z';
+   Un caballo de ajedrez que sale de un libro abierto: ajedrez + aula.
+   Dibujo vectorial propio, en dos tintas planas (también sirve en blanco
+   y negro para imprimir). Las versiones para instalar la app están en
+   icon.svg, icon-maskable.svg e icon-180/192/512.png. */
+var MARK={
+  knight:'M46.6 46.4C50.2 36.6 49.8 23.6 42.2 15C39.2 11.6 35.6 9.8 32.2 9.3L30.2 3.2C27.4 5.2 25.8 7.9 25.5 11C22 12.8 19.6 15.9 18.1 19.5C16.4 23.4 12 26.2 10.7 30C9.5 33.6 11.5 36.9 14.9 37C17.2 37.1 18.2 35.4 20.4 34.9C23.8 34.2 27.4 34 30 31.4C29.6 37.4 19.4 38.8 18 46.4C23.2 46 28 47 32 49.4C36.2 47 41.2 46 46.6 46.4Z',
+  cuts:'M50 24.6C45.2 23.8 41.4 21.2 38.6 17.4C39.8 22.6 43.8 26.9 50 28.2ZM50 33.6C44.6 32.6 40.4 29.6 37.6 25C38.6 31 43 35.8 50 37.2ZM21.8 20.8C22.7 18.6 25 17.7 27.3 18.5C26.6 20.9 24.1 22 21.8 20.8ZM14.2 30.6A1.1 1.1 0 1 1 14.2 32.8A1.1 1.1 0 1 1 14.2 30.6Z',
+  book:'M32 53.2C26.2 49.4 17.8 48.8 9.6 50.6V57.4C17.8 55.7 26.2 56.4 32 60C37.8 56.4 46.2 55.7 54.4 57.4V50.6C46.2 48.8 37.8 49.4 32 53.2Z'
+};
+/* dibujo del logo: fg = tinta, bg = color del fondo (para los calados);
+   sin libro queda el caballo solo, más legible en tamaños muy pequeños */
+function logoMark(fg,bg,noBook){
+  return '<path fill="'+fg+'" d="'+MARK.knight+'"/><path fill="'+bg+'" d="'+MARK.cuts+'"/>'+
+    (noBook?'':'<path fill="'+fg+'" d="'+MARK.book+'"/><path d="M32 52.6V60.4" stroke="'+bg+'" stroke-width="1.6"/>');
+}
 var LOGO_SVG='<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">'+
-  '<defs><linearGradient id="aaTile" x1="0" y1="0" x2="0" y2="1">'+
-  '<stop offset="0" stop-color="#5E926C"/><stop offset="1" stop-color="#3F6B4C"/></linearGradient>'+
-  '<linearGradient id="aaKn" x1="0" y1="0" x2="0" y2="1">'+
-  '<stop offset="0" stop-color="#FCF6E7"/><stop offset="1" stop-color="#E4D4AE"/></linearGradient></defs>'+
-  '<rect width="64" height="64" rx="15" fill="url(#aaTile)"/>'+
-  '<rect x="5.5" y="5.5" width="53" height="53" rx="11.5" fill="none" stroke="#85C093" stroke-width="1.6" opacity=".55"/>'+
-  '<path d="'+KNIGHT_PATH+'" fill="url(#aaKn)" stroke="#2F4A37" stroke-width="1" stroke-linejoin="round"/>'+
-  '<circle cx="34.2" cy="24.4" r="1.5" fill="#2F4A37"/>'+
-  '<path d="M19 53.5h26c.8 0 1.2-.9 .7-1.5-.8-1-2-1.6-3.4-1.6H21.7c-1.4 0-2.6 .6-3.4 1.6-.5 .6-.1 1.5 .7 1.5z" fill="#EDE0BF" stroke="#2F4A37" stroke-width="1" stroke-linejoin="round"/>'+
-  '</svg>';
-/* el trazado del caballo, disponible para otras páginas (p. ej. membrete de imprimibles) */
-if(global.AA) global.AA.knightPath=KNIGHT_PATH;
+  '<rect width="64" height="64" rx="14" fill="#3F6B4C"/>'+
+  '<g transform="translate(2.6 2.9) scale(.92)">'+logoMark('#F6ECD6','#3F6B4C')+'</g></svg>';
+/* disponible para otras páginas (p. ej. membrete de imprimibles) */
+if(global.AA) global.AA.logoMark=logoMark;
 function injectBranding(){
   // favicon
   if(!document.querySelector('link[rel="icon"]')){
+    // en la pestaña del navegador se ve a 16 px: solo el caballo, más grande
     var uri='data:image/svg+xml,'+encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#4C7A58"/>'+
-      '<path d="'+KNIGHT_PATH+'" fill="#F3ECD8" stroke="#2F4A37" stroke-width="1" stroke-linejoin="round"/>'+
-      '<circle cx="34.2" cy="24.4" r="1.5" fill="#2F4A37"/>'+
-      '<path d="M19 53.5h26c.8 0 1.2-.9 .7-1.5-.8-1-2-1.6-3.4-1.6H21.7c-1.4 0-2.6 .6-3.4 1.6-.5 .6-.1 1.5 .7 1.5z" fill="#EDE0BF" stroke="#2F4A37" stroke-width="1"/></svg>');
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3F6B4C"/>'+
+      '<g transform="translate(-3.6 1.4) scale(1.16)">'+logoMark('#F6ECD6','#3F6B4C',true)+'</g></svg>');
     var link=document.createElement('link'); link.rel='icon'; link.type='image/svg+xml'; link.href=uri;
     document.head.appendChild(link);
   }
@@ -319,7 +321,7 @@ function injectBranding(){
     var tc=document.createElement('meta'); tc.name='theme-color'; tc.content='#131C18'; document.head.appendChild(tc);
   }
   if(!document.querySelector('link[rel="apple-touch-icon"]')){
-    var at=document.createElement('link'); at.rel='apple-touch-icon'; at.href='icon.svg'; document.head.appendChild(at);
+    var at=document.createElement('link'); at.rel='apple-touch-icon'; at.href='icon-180.png'; document.head.appendChild(at);
   }
 }
 

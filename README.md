@@ -11,7 +11,7 @@ librerías), cada página trae un **ayudante** con consejos rápidos, y hay un
 **explorador de aperturas** que nombra la apertura que juegas.
 
 En el explorador, si el equipo lo aguanta, el tablero se puede ver en **3D real
-con WebGL** (piezas torneadas, luz y sombras; botón «Ver en 3D»). La detección
+con WebGL** (piezas estilo Staunton creadas por código, luz y sombras; botón «Ver en 3D»). La detección
 es automática: en equipos viejos, celulares con poca memoria o sin WebGL se usa
 el tablero plano, que funciona en todas partes. La librería 3D (Three.js) se
 guarda local y solo se descarga en los equipos que de verdad la usan.
@@ -116,6 +116,7 @@ ajedrez-aula/
 │   ├── puzzles.js      Banco de 36 ejercicios verificados con el motor
 │   ├── board.js        Tablero interactivo 3D de sobremesa (CSS) + confeti
 │   ├── board3d.js      Tablero 3D real (WebGL/Three.js), opcional y detectado
+│   ├── pieces3d.js     Modelos 3D propios de las seis piezas (sin archivos externos)
 │   ├── vendor/three.min.js  Three.js local (solo lo carga el explorador en 3D)
 │   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos
 │   ├── socratic.js     Tutor Socrático reutilizable (Prácticas y Estrategias)
@@ -124,7 +125,8 @@ ajedrez-aula/
 │   └── app.js          Rol, medallas, navegación, idioma y accesibilidad
 ├── sw.js               Service Worker (funcionamiento sin conexión)
 ├── manifest.webmanifest  App instalable (PWA)
-├── icon.svg            Icono de la app
+├── icon.svg            Logo e icono de la app (caballo sobre un libro abierto)
+├── icon-maskable.svg, icon-180/192/512.png  Variantes del icono para instalar en celular
 ├── LICENSE             Licencia CC BY-NC-SA 4.0 + avisos legales
 └── README.md
 ```

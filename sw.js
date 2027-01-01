@@ -17,7 +17,7 @@
    Al cambiar el sitio, sube el número de VERSION para renovar el caché.
    ============================================================ */
 'use strict';
-var VERSION = 'aa-cache-v7';
+var VERSION = 'aa-cache-v8';
 var FONTS   = 'aa-fonts-v1';
 
 // rutas relativas (funciona tanto en la raíz como en un subdirectorio de GitHub Pages)
@@ -28,7 +28,7 @@ var PRECACHE = [
   'imprimibles.html','nivel.html','aviso-legal.html',
   'assets/theme.css','assets/app.js','assets/chess.js','assets/board.js',
   'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/openings.js',
-  'manifest.webmanifest','icon.svg'
+  'manifest.webmanifest','icon.svg','icon-maskable.svg','icon-180.png','icon-192.png','icon-512.png'
 ];
 
 self.addEventListener('install', function(e){
