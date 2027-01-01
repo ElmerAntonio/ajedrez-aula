@@ -20,6 +20,7 @@ function ChessBoard(container, opts){
   this.allowedSide=opts.allowedSide||null;   // 'w','b' o null (ambos)
   this.onMove=opts.onMove||function(){};      // callback(move, san, state)
   this.onDrop=opts.onDrop||null;              // valida drop en modo práctica
+  this.flat=!!opts.flat;                      // desactiva el tablero 3D de sobremesa
   this.sel=null;                              // casilla seleccionada [r,c]
   this.legal=[];                              // jugadas legales de la selección
   this.lastMove=null;
@@ -31,6 +32,9 @@ function ChessBoard(container, opts){
 ChessBoard.prototype._build=function(){
   var self=this;
   this.box.classList.add('cb');
+  // tablero de sobremesa 3D por defecto (salvo que se pida plano con opts.flat
+  // o la clase 'flat' en el contenedor)
+  if(!this.flat && !this.box.classList.contains('flat')) this.box.classList.add('d3');
   if(this.flip) this.box.classList.add('flip');
   this.box.innerHTML='';
   var g=el('div','grid8'); this.grid=g;

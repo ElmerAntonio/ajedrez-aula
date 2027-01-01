@@ -84,6 +84,13 @@ var LINES=[
 
 function norm(s){ return (s||'').replace(/[+#]/g,'').replace(/^O-O-O$/,'0-0-0').replace(/^O-O$/,'0-0'); }
 
+/* ¿la secuencia `pre` es prefijo (ya normalizado) de `seq`? */
+function isPrefix(pre, seq){
+  if(pre.length>seq.length) return false;
+  for(var j=0;j<pre.length;j++){ if(norm(seq[j])!==pre[j]) return false; }
+  return true;
+}
+
 function detect(sanArray){
   if(!sanArray || !sanArray.length) return null;
   var played=sanArray.map(norm);
@@ -91,12 +98,55 @@ function detect(sanArray){
   for(var i=0;i<LINES.length;i++){
     var seq=LINES[i].seq;
     if(seq.length>played.length) continue;
-    var ok=true;
-    for(var j=0;j<seq.length;j++){ if(norm(seq[j])!==played[j]){ ok=false; break; } }
-    if(ok && (!best || seq.length>best.seq.length)) best=LINES[i];
+    if(isPrefix(seq.map(norm), played.slice(0,seq.length)) && (!best || seq.length>best.seq.length)) best=LINES[i];
   }
   return best;
 }
 
-global.Openings={ LINES:LINES, detect:detect };
+/* Líneas nombradas que CONTINÚAN lo jugado: su siguiente jugada nombrada.
+   Devuelve [{san, eco, es, en}] sin repetir jugada (la más corta gana). */
+function continuations(sanArray){
+  var played=(sanArray||[]).map(norm);
+  var seen={}, out=[];
+  // ordena por longitud para que la línea más corta defina el nombre del paso
+  var sorted=LINES.slice().sort(function(a,b){return a.seq.length-b.seq.length;});
+  for(var i=0;i<sorted.length;i++){
+    var seq=sorted[i].seq;
+    if(seq.length!==played.length+1) continue;
+    if(!isPrefix(played, seq)) continue;
+    var san=seq[seq.length-1];
+    if(seen[san]) continue; seen[san]=1;
+    out.push({san:san, eco:sorted[i].eco, es:sorted[i].es, en:sorted[i].en});
+  }
+  return out;
+}
+
+/* Cuántas líneas nombradas tienen lo jugado como prefijo estricto. */
+function ahead(sanArray){
+  var played=(sanArray||[]).map(norm), n=0;
+  for(var i=0;i<LINES.length;i++){
+    if(LINES[i].seq.length>played.length && isPrefix(played, LINES[i].seq)) n++;
+  }
+  return n;
+}
+
+/* Aperturas famosas para explorar con un toque (secuencia completa). */
+var FAMOUS=[
+  {es:'Italiana', en:'Italian', seq:['e4','e5','Cf3','Cc6','Ac4']},
+  {es:'Española', en:'Ruy López', seq:['e4','e5','Cf3','Cc6','Ab5']},
+  {es:'Siciliana', en:'Sicilian', seq:['e4','c5']},
+  {es:'Francesa', en:'French', seq:['e4','e6','d4','d5']},
+  {es:'Caro-Kann', en:'Caro-Kann', seq:['e4','c6']},
+  {es:'Escandinava', en:'Scandinavian', seq:['e4','d5']},
+  {es:'Gambito de Dama', en:'Queen\'s Gambit', seq:['d4','d5','c4']},
+  {es:'Eslava', en:'Slav', seq:['d4','d5','c4','c6']},
+  {es:'India de Rey', en:'King\'s Indian', seq:['d4','Cf6','c4','g6','Cc3','Ag7']},
+  {es:'Nimzo-India', en:'Nimzo-Indian', seq:['d4','Cf6','c4','e6','Cc3','Ab4']},
+  {es:'Londres', en:'London', seq:['d4','d5','Af4']},
+  {es:'Inglesa', en:'English', seq:['c4']},
+  {es:'Réti', en:'Réti', seq:['Cf3']},
+  {es:'Gambito de Rey', en:'King\'s Gambit', seq:['e4','e5','f4']}
+];
+
+global.Openings={ LINES:LINES, detect:detect, continuations:continuations, ahead:ahead, FAMOUS:FAMOUS };
 })(typeof window!=='undefined'?window:this);

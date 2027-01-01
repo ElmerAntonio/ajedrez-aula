@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador de aperturas · Ajedrez en el Aula</title>
+<meta name="description" content="Explora las aperturas de ajedrez: mueve en el tablero y descubre el nombre de la apertura, los caminos con nombre que salen de cada posición y las aperturas famosas, con un toque. Gratis, sin cuenta y sin internet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.atlas{background:var(--tinta2);border:1px solid #2E3F36;border-radius:16px;padding:18px 20px}
+.atlas .kick{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9DAFA2;margin:0}
+#opName{font-family:var(--disp);font-weight:900;font-size:clamp(22px,3vw,30px);line-height:1.05;margin:3px 0 2px;color:var(--marfil)}
+#opName .eco{font-family:var(--mono);font-weight:400;font-size:13px;color:#8FB49B;vertical-align:middle;margin-left:6px}
+#opLine{font-family:var(--mono);font-size:13px;color:#9DAFA2;min-height:1.3em}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;border-top:1px solid #2E3F36;border-bottom:1px solid #2E3F36;padding:10px 0}
+.astats span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#9DAFA2}
+.astats strong{font-family:var(--disp);font-size:24px;color:var(--ambar)}
+#suggest{background:var(--tinta);border:1px solid #33473C;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:none}
+#suggest .sgw{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sugMove{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--ambar)}
+#sugName{font-size:13px;color:#BFC7BD;margin:4px 0 0}
+h3.ah{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9DAFA2;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--body);font-size:13.5px;background:var(--tinta);color:var(--marfil);border:1px solid #33473C;
+  border-radius:999px;padding:7px 13px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ambar);color:var(--ambar)}
+#roads{list-style:none;margin:0;padding:0}
+#roads li button{display:grid;grid-template-columns:3.4em 1fr auto;gap:10px;align-items:center;width:100%;
+  background:none;border:0;border-bottom:1px solid #2A3A31;text-align:left;color:var(--marfil);
+  font-family:var(--body);font-size:14px;padding:9px 2px;cursor:pointer;transition:background .15s}
+#roads li button:hover{background:var(--tinta)}
+#roads .san{font-family:var(--mono);font-weight:700;color:var(--ambar)}
+#roads .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#roads .eco{font-family:var(--mono);font-size:11px;color:#7E9086}
+.empty{font-size:14px;color:#9DAFA2}
+#route{font-family:var(--mono);font-size:13px;background:var(--tinta);border:1px solid #2E3F36;border-radius:10px;
+  padding:10px 12px;max-height:110px;overflow:auto;line-height:1.7}
+#route b{color:#7B8E82;font-weight:400}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html">♞ Ajedrez <span>en el Aula</span></a>
+  <a class="lnk" href="aprende.html">Aprende</a>
+  <a class="lnk" href="guia.html">Guía</a>
+  <a class="lnk" href="pedagogia.html">Pedagogía</a>
+  <a class="lnk" href="reglas.html">Reglas</a>
+  <a class="lnk" href="practicas.html">Prácticas</a>
+  <a class="lnk" href="estrategias.html">Estrategias</a>
+  <a class="lnk on" href="aperturas.html">Aperturas</a>
+  <a class="lnk" href="jugar.html">Jugar</a>
+  <a class="lnk" href="ruta.html">Ruta</a>
+  <a class="lnk" href="arbitraje.html">Árbitro</a>
+  <a class="lnk" href="imprimibles.html">Imprimibles</a>
+  <a class="lnk" href="nivel.html">Nivel</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="eyebrow">Explorador de aperturas · mapa del ajedrez</div>
+  <h1>Explora las aperturas</h1>
+  <p class="lead" style="margin:.6em 0 1.4em">Cada partida empieza por un <strong>camino con nombre</strong>. Mueve las piezas en el tablero y el mapa te dice qué apertura estás jugando, qué caminos famosos salen de esta posición y cómo se llaman. Toca una apertura famosa para recorrerla. Todo pasa en tu navegador — sin internet, sin cuenta.</p>
+
+  <div class="game">
+    <div class="board-wrap">
+      <div class="status" id="status">Mueve una pieza para empezar a explorar.</div>
+      <div id="board" class="cb d3"></div>
+      <div class="controls" style="justify-content:center;margin-top:4px">
+        <button class="btn ghost sm" id="undo">↶ Atrás</button>
+        <button class="btn ghost sm" id="flip">⇅ Voltear</button>
+        <button class="btn sm" id="reset">↻ Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="atlas">
+      <p class="kick" id="kick">Estás en</p>
+      <div id="opName">La posición inicial</div>
+      <div id="opLine">Aún no hay jugadas. Juegan las blancas.</div>
+
+      <div class="astats">
+        <div><span>Jugadas</span><strong id="nMoves">0</strong></div>
+        <div><span>Líneas por delante</span><strong id="nAhead">0</strong></div>
+      </div>
+
+      <div id="suggest">
+        <div class="sgw">
+          <div><p class="kick">El mapa sugiere</p><div id="sugMove">e4</div></div>
+          <button class="btn sm" id="take">Tomar este camino</button>
+        </div>
+        <p id="sugName"></p>
+      </div>
+
+      <h3 class="ah">Aperturas famosas · un toque</h3>
+      <div class="chips" id="famous"></div>
+
+      <h3 class="ah" id="roadsH">Caminos con nombre desde aquí</h3>
+      <ul id="roads"></ul>
+
+      <h3 class="ah">Tu recorrido</h3>
+      <div id="route"><span class="empty">Empieza a mover para trazar tu camino.</span></div>
+    </div>
+  </div>
+
+  <div class="card cool" style="margin-top:26px">
+    <h3>¿Qué es una apertura? (para alumnos y maestros)</h3>
+    <p style="margin-top:.3em">La <strong>apertura</strong> es el comienzo de la partida: las primeras jugadas con las que cada bando saca sus piezas y ocupa el centro. A lo largo de la historia, miles de comienzos recibieron <strong>nombre</strong> (muchas veces de la ciudad o la persona que los hizo famosos): la Española, la Siciliana, el Gambito de Dama… Conocerlas te da un plan desde la primera jugada. No hay que memorizarlas todas: basta entender <strong>tres ideas</strong> — ocupar el centro, sacar las piezas (desarrollo) y poner el rey a salvo (enroque).</p>
+  </div>
+
+  <div class="disclaimer" style="margin-top:22px">
+    <strong>Solo para enseñar y aprender.</strong> Los nombres de aperturas provienen de la lista pública de lichess (dominio público). Material educativo abierto; no otorga certificados ni acreditación. Publicado con GitHub Pages.
+  </div>
+</div>
+
+<div class="foot">Ajedrez en el Aula · material educativo libre · alojado en <a href="https://github.com/elmerantonio/ajedrez-aula">GitHub</a></div>
+
+<script>
+window.PAGE_I18N={
+  __title:'Opening Explorer · Chess in the Classroom',
+  'Explorador de aperturas · mapa del ajedrez':'Opening Explorer · the map of chess',
+  'Explora las aperturas':'Explore the openings',
+  'Cada partida empieza por un camino con nombre. Mueve las piezas en el tablero y el mapa te dice qué apertura estás jugando, qué caminos famosos salen de esta posición y cómo se llaman. Toca una apertura famosa para recorrerla. Todo pasa en tu navegador — sin internet, sin cuenta.':
+    'Every game starts on a named road. Move the pieces on the board and the map tells you which opening you are playing, which famous roads lead out of this position and what they are called. Tap a famous opening to travel it. Everything happens in your browser — no internet, no account.',
+  'Mueve una pieza para empezar a explorar.':'Move a piece to start exploring.',
+  '↶ Atrás':'↶ Back','⇅ Voltear':'⇅ Flip','↻ Reiniciar':'↻ Restart',
+  'Estás en':'You are at','La posición inicial':'The starting position',
+  'Aún no hay jugadas. Juegan las blancas.':'No moves yet. White to play.',
+  'Jugadas':'Moves','Líneas por delante':'Named lines ahead',
+  'El mapa sugiere':'The map suggests','Tomar este camino':'Take this road',
+  'Aperturas famosas · un toque':'Famous openings · one tap',
+  'Caminos con nombre desde aquí':'Named roads from here',
+  'Tu recorrido':'Your route','Empieza a mover para trazar tu camino.':'Start moving to trace your route.',
+  'No hay más líneas con nombre desde aquí — ¡estás en tu propio camino!':'No more named lines from here — you\'re on your own path!',
+  '¿Qué es una apertura? (para alumnos y maestros)':'What is an opening? (for students and teachers)',
+  'La apertura es el comienzo de la partida: las primeras jugadas con las que cada bando saca sus piezas y ocupa el centro. A lo largo de la historia, miles de comienzos recibieron nombre (muchas veces de la ciudad o la persona que los hizo famosos): la Española, la Siciliana, el Gambito de Dama… Conocerlas te da un plan desde la primera jugada. No hay que memorizarlas todas: basta entender tres ideas — ocupar el centro, sacar las piezas (desarrollo) y poner el rey a salvo (enroque).':
+    'The opening is the start of the game: the first moves with which each side brings out its pieces and takes the center. Through history, thousands of starts were given names (often of the city or person who made them famous): the Ruy López, the Sicilian, the Queen\'s Gambit… Knowing them gives you a plan from the very first move. You don\'t have to memorize them all: just grasp three ideas — take the center, bring out the pieces (development) and get the king safe (castling).',
+  'Solo para enseñar y aprender. Los nombres de aperturas provienen de la lista pública de lichess (dominio público). Material educativo abierto; no otorga certificados ni acreditación. Publicado con GitHub Pages.':
+    '<strong>For teaching and learning only.</strong> Opening names come from the public lichess list (public domain). Open educational material; it grants no certificates or accreditation. Published with GitHub Pages.'
+};
+</script>
+<script src="assets/chess.js"></script>
+<script src="assets/openings.js"></script>
+<script src="assets/board.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+'use strict';
+var T=(window.AA&&AA.t)?AA.t:function(s){return s;};
+var EN=function(){return !!(window.AA&&AA.lang&&AA.lang()==='en');};
+var $=function(id){return document.getElementById(id);};
+var Op=window.Openings;
+
+var route=[]; // lista de SAN jugadas
+var board=new ChessBoard($('board'),{allowedSide:null, onMove:onUserMove});
+
+function sanList(){ return route.slice(); }
+
+/* reconstruye un estado aplicando una lista de SAN desde el inicio */
+function replay(sans){
+  var st=Chess.parseFEN(Chess.START_FEN);
+  for(var i=0;i<sans.length;i++){
+    var ms=Chess.legalMoves(st), mv=null;
+    for(var j=0;j<ms.length;j++){ if(Chess.toSAN(st,ms[j])===sans[i]){ mv=ms[j]; break; } }
+    if(!mv) break;
+    st=Chess.makeMove(st,mv);
+  }
+  return st;
+}
+function setRoute(sans){
+  route=sans.slice();
+  var st=replay(route);
+  board.state=st; board.sel=null; board.legal=[]; board.lastMove=null;
+  board.pendingPromo=null; if(board.promoEl) board.promoEl.classList.remove('on');
+  board.render();
+  update();
+}
+
+function onUserMove(mv,san,state){ route.push(san); update(); }
+
+/* texto "1.e4 e5 2.Cf3 …" */
+function lineText(){
+  if(!route.length) return T('Aún no hay jugadas. Juegan las blancas.');
+  var s='';
+  for(var i=0;i<route.length;i+=2){ s+='<b>'+((i/2)+1)+'.</b> '+route[i]+(route[i+1]?' '+route[i+1]+' ':' '); }
+  return s.trim();
+}
+
+function update(){
+  var sl=sanList();
+  var op=Op.detect(sl);
+  $('kick').textContent = route.length ? T('Estás en') : T('Estás en');
+  if(op){
+    $('opName').innerHTML=(EN()?op.en:op.es)+' <span class="eco">'+op.eco+'</span>';
+  } else if(!route.length){
+    $('opName').textContent=T('La posición inicial');
+  } else {
+    $('opName').textContent=EN()?'Your own path':'Tu propio camino';
+  }
+  $('opLine').innerHTML=lineText();
+  $('nMoves').textContent=route.length;
+  $('nAhead').textContent=Op.ahead(sl);
+
+  // sugerencia = primer camino con nombre
+  var conts=Op.continuations(sl);
+  var sg=$('suggest');
+  if(conts.length){
+    sg.style.display='block';
+    $('sugMove').textContent=conts[0].san;
+    $('sugName').textContent=EN()?conts[0].en:conts[0].es;
+    sg.__san=conts[0].san;
+  } else { sg.style.display='none'; }
+
+  // caminos desde aquí
+  var roads=$('roads'); roads.innerHTML='';
+  if(conts.length){
+    conts.forEach(function(c){
+      var li=document.createElement('li');
+      var b=document.createElement('button'); b.type='button';
+      b.innerHTML='<span class="san">'+c.san+'</span><span class="nm">'+(EN()?c.en:c.es)+'</span><span class="eco">'+c.eco+'</span>';
+      b.addEventListener('click',function(){ playSAN(c.san); });
+      li.appendChild(b); roads.appendChild(li);
+    });
+  } else {
+    var li=document.createElement('li');
+    li.innerHTML='<p class="empty" style="padding:8px 2px">'+T('No hay más líneas con nombre desde aquí — ¡estás en tu propio camino!')+'</p>';
+    roads.appendChild(li);
+  }
+
+  // recorrido
+  var rt=$('route');
+  rt.innerHTML = route.length ? lineText() : '<span class="empty">'+T('Empieza a mover para trazar tu camino.')+'</span>';
+
+  // estado
+  var st=$('status');
+  st.textContent = route.length ? (EN()?'Keep exploring — pick a road or move freely.':'Sigue explorando — elige un camino o mueve libremente.')
+                                : T('Mueve una pieza para empezar a explorar.');
+}
+
+/* aplica una jugada SAN desde la posición actual (animada si es posible) */
+function playSAN(san){
+  var ms=Chess.legalMoves(board.state), mv=null;
+  for(var i=0;i<ms.length;i++){ if(Chess.toSAN(board.state,ms[i])===san){ mv=ms[i]; break; } }
+  if(!mv){ setRoute(route.concat([san])); return; }
+  board.applyMove(mv, function(){ route.push(san); update(); });
+}
+
+/* aperturas famosas: recorre la línea completa desde el inicio */
+var fam=$('famous');
+Op.FAMOUS.forEach(function(f){
+  var b=document.createElement('button'); b.type='button'; b.className='chip';
+  b.textContent=EN()?f.en:f.es;
+  b.addEventListener('click',function(){ setRoute(f.seq); });
+  fam.appendChild(b);
+});
+
+$('take').addEventListener('click',function(){ var s=$('suggest').__san; if(s) playSAN(s); });
+$('undo').addEventListener('click',function(){ if(route.length) setRoute(route.slice(0,-1)); });
+$('reset').addEventListener('click',function(){ setRoute([]); });
+$('flip').addEventListener('click',function(){ board.setFlip(!board.flip); });
+
+update();
+})();
+</script>
+</body>
+</html>

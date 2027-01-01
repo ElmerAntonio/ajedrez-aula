@@ -17,14 +17,14 @@ function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 /* ---------- ROL ---------- */
 var ROLES={
   maestro:{icon:'👩‍🏫', label:'Maestro',
-    nav:['guia','pedagogia','reglas','imprimibles','arbitraje','practicas','estrategias','jugar','ruta','nivel','aprende'],
+    nav:['guia','pedagogia','reglas','imprimibles','arbitraje','practicas','estrategias','aperturas','jugar','ruta','nivel','aprende'],
     // el maestro ve todo
     allow:null,
     hero:'Bienvenido, maestro. Aquí tienes la guía, la pedagogía, el reglamento, los imprimibles y las prácticas para llevar el ajedrez a tu aula, aunque nunca hayas jugado.'},
   estudiante:{icon:'🧒', label:'Estudiante',
-    nav:['aprende','practicas','jugar','ruta','estrategias','nivel','reglas','arbitraje'],
+    nav:['aprende','practicas','jugar','ruta','estrategias','aperturas','nivel','reglas','arbitraje'],
     // el estudiante no ve material docente (guía, pedagogía, imprimibles)
-    allow:['aprende','practicas','jugar','ruta','estrategias','nivel','reglas','arbitraje'],
+    allow:['aprende','practicas','jugar','ruta','estrategias','aperturas','nivel','reglas','arbitraje'],
     hero:'¡Hola! Aprende, practica, juega contra la computadora y descubre tu nivel. Todo es como un juego: gana medallas y avanza en tu ruta.'},
   nino:{icon:'🧸', label:'Niño pequeño',
     nav:['aprende','jugar','practicas','ruta','reglas'],
@@ -44,6 +44,7 @@ function applyRole(){
   // ---- reordena y filtra la navegación ----
   var navIn=document.querySelector('.nav-in');
   if(navIn){
+    ensureExplorerLink(navIn);
     var order=(r?ROLES[r].nav:null);
     var links=Array.prototype.slice.call(navIn.querySelectorAll('a.lnk'));
     if(order){
@@ -86,6 +87,25 @@ function applyRole(){
   if(heroLead && r){ heroLead.textContent=ROLES[r].hero; }
   // ---- muestra el muro de medallas si existe ----
   renderBadges();
+}
+
+/* Inserta el enlace «Aperturas» en la barra si la página no lo trae todavía,
+   para que aparezca en todo el sitio sin editar cada página a mano. */
+function ensureExplorerLink(navIn){
+  if(navIn.querySelector('a.lnk[href="aperturas.html"]')) { markExplorerActive(navIn); return; }
+  var a=document.createElement('a'); a.className='lnk'; a.href='aperturas.html'; a.textContent='Aperturas';
+  var after=navIn.querySelector('a.lnk[href="estrategias.html"]');
+  if(after && after.nextSibling) navIn.insertBefore(a, after.nextSibling);
+  else if(after) navIn.appendChild(a);
+  else {
+    var burgerEtc=navIn.querySelector('.nav-burger,.role-chip');
+    if(burgerEtc) navIn.insertBefore(a, burgerEtc); else navIn.appendChild(a);
+  }
+  markExplorerActive(navIn);
+}
+function markExplorerActive(navIn){
+  if(base(location.pathname)!=='aperturas') return;
+  var a=navIn.querySelector('a.lnk[href="aperturas.html"]'); if(a) a.classList.add('on');
 }
 
 /* botón hamburguesa para móviles: colapsa los enlaces */
@@ -253,18 +273,30 @@ function injectSkipLink(){
   document.body.insertBefore(a, document.body.firstChild);
 }
 
-/* ---------- LOGO Y FAVICON ---------- */
+/* ---------- LOGO Y FAVICON ----------
+   Caballo de ajedrez dibujado como vector propio (no depende de la fuente,
+   se ve nítido en cualquier tamaño y dispositivo). Silueta en marfil sobre
+   un azulejo verde con relieve suave, a juego con el tablero de sobremesa. */
+var KNIGHT_PATH='M22.5 51.5c-.3-5 1.3-7.6 4.6-10.4 2.6-2.2 3.1-3.4 2.4-5.2-.4-1-1.2-1.2-2.2-.5-1.3 .9-2.3 2.2-3.9 2.8-2.2 .8-4.2-.6-4.4-2.9-.4-4.6 2-8.7 5.9-11.2 1.6-1 3.4-1.6 5.2-1.9l1.7-3.5c.3-.7 .2-1.7-.3-2.3l-1-1.2c-.5-.6-.3-1.3 .5-1.4 2.6-.2 5.2 .5 7.4 1.9 4.6 2.9 7.4 8 7.6 13.5 .1 3.2-.4 5.6-1.2 8.2-.7 2.2-.5 3.4 .9 4.6 1.6 1.4 2.4 2.9 2.5 5.1l.1 2.1z';
 var LOGO_SVG='<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">'+
-  '<rect width="64" height="64" rx="15" fill="#4C7A58"/>'+
-  '<rect x="6" y="6" width="52" height="52" rx="11" fill="none" stroke="#6FA37C" stroke-width="2" opacity=".6"/>'+
-  '<text x="32" y="48" font-size="42" text-anchor="middle" fill="#F0E7D2" '+
-  'font-family="DejaVu Sans,\'Segoe UI Symbol\',sans-serif">♞</text></svg>';
+  '<defs><linearGradient id="aaTile" x1="0" y1="0" x2="0" y2="1">'+
+  '<stop offset="0" stop-color="#5E926C"/><stop offset="1" stop-color="#3F6B4C"/></linearGradient>'+
+  '<linearGradient id="aaKn" x1="0" y1="0" x2="0" y2="1">'+
+  '<stop offset="0" stop-color="#FCF6E7"/><stop offset="1" stop-color="#E4D4AE"/></linearGradient></defs>'+
+  '<rect width="64" height="64" rx="15" fill="url(#aaTile)"/>'+
+  '<rect x="5.5" y="5.5" width="53" height="53" rx="11.5" fill="none" stroke="#85C093" stroke-width="1.6" opacity=".55"/>'+
+  '<path d="'+KNIGHT_PATH+'" fill="url(#aaKn)" stroke="#2F4A37" stroke-width="1" stroke-linejoin="round"/>'+
+  '<circle cx="34.2" cy="24.4" r="1.5" fill="#2F4A37"/>'+
+  '<path d="M19 53.5h26c.8 0 1.2-.9 .7-1.5-.8-1-2-1.6-3.4-1.6H21.7c-1.4 0-2.6 .6-3.4 1.6-.5 .6-.1 1.5 .7 1.5z" fill="#EDE0BF" stroke="#2F4A37" stroke-width="1" stroke-linejoin="round"/>'+
+  '</svg>';
 function injectBranding(){
   // favicon
   if(!document.querySelector('link[rel="icon"]')){
     var uri='data:image/svg+xml,'+encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#4C7A58"/>'+
-      '<text x="32" y="48" font-size="42" text-anchor="middle" fill="#F0E7D2" font-family="sans-serif">♞</text></svg>');
+      '<path d="'+KNIGHT_PATH+'" fill="#F3ECD8" stroke="#2F4A37" stroke-width="1" stroke-linejoin="round"/>'+
+      '<circle cx="34.2" cy="24.4" r="1.5" fill="#2F4A37"/>'+
+      '<path d="M19 53.5h26c.8 0 1.2-.9 .7-1.5-.8-1-2-1.6-3.4-1.6H21.7c-1.4 0-2.6 .6-3.4 1.6-.5 .6-.1 1.5 .7 1.5z" fill="#EDE0BF" stroke="#2F4A37" stroke-width="1"/></svg>');
     var link=document.createElement('link'); link.rel='icon'; link.type='image/svg+xml'; link.href=uri;
     document.head.appendChild(link);
   }
@@ -287,6 +319,87 @@ function injectBranding(){
   if(!document.querySelector('link[rel="apple-touch-icon"]')){
     var at=document.createElement('link'); at.rel='apple-touch-icon'; at.href='icon.svg'; document.head.appendChild(at);
   }
+}
+
+/* ---------- AYUDANTE FLOTANTE (ayuda contextual por página) ----------
+   Un botón fijo abre un panel con consejos de la página actual. Todo local,
+   sin internet y sin IA: son explicaciones escritas, bilingües (ES/EN). */
+var HELP={
+  _def:{es:['Toca cualquier tablero o tarjeta para empezar. Nada se guarda en servidores: todo ocurre en tu navegador.',
+            'Cambia el idioma (🌐) o tu rol (👤) desde la barra de arriba.',
+            'Puedes usar el sitio sin internet una vez que lo abras con conexión la primera vez.'],
+        en:['Tap any board or card to begin. Nothing is stored on servers: everything happens in your browser.',
+            'Switch language (🌐) or your role (👤) from the top bar.',
+            'You can use the site offline once you open it online the first time.']},
+  index:{es:['Elige tu rol (maestro, estudiante o niño) para acomodar la página a lo que necesitas.',
+             'Gana medallas al aprender, practicar y jugar. Se guardan en este dispositivo.'],
+         en:['Choose your role (teacher, student or child) to tailor the page to your needs.',
+             'Earn badges as you learn, practice and play. They are saved on this device.']},
+  aprende:{es:['Mueve las piezas para ver cómo anda cada una. No hay forma de equivocarse: es para explorar.',
+               'Cuando te sientas listo, ve a «Reglas» o «Prácticas».'],
+           en:['Move the pieces to see how each one travels. There is no wrong move here: it is for exploring.',
+               'When you feel ready, go to “Rules” or “Practice”.']},
+  reglas:{es:['Cada regla trae un tablero: toca las casillas marcadas para ver el movimiento.',
+              'El enroque, la captura al paso y la coronación tienen su propia tarjeta.'],
+          en:['Every rule comes with a board: tap the marked squares to see the move.',
+              'Castling, en passant and promotion each have their own card.']},
+  jugar:{es:['Elige jugar contra la computadora o entre dos personas, y el nivel de la IA.',
+             'Usa «Atrás» para deshacer, «Pista» para una sugerencia y mira el nombre de tu apertura en el panel.',
+             'Para estudiar aperturas con calma, visita la página «Aperturas».'],
+         en:['Choose to play the computer or two players, and the AI level.',
+             'Use “Back” to undo, “Hint” for a suggestion, and watch your opening name in the panel.',
+             'To study openings calmly, visit the “Openings” page.']},
+  aperturas:{es:['Mueve en el tablero y el mapa te dice qué apertura estás jugando.',
+                 'Toca una «apertura famosa» para recorrerla entera, o un «camino» para avanzar una jugada con nombre.',
+                 '«Atrás» deshace; «Reiniciar» vuelve al principio.'],
+             en:['Move on the board and the map tells you which opening you are playing.',
+                 'Tap a “famous opening” to travel the whole line, or a “road” to advance one named move.',
+                 '“Back” undoes; “Restart” returns to the start.']},
+  practicas:{es:['Resuelve el ejercicio moviendo la pieza correcta. Si te equivocas, puedes reintentar.',
+                 'Cada acierto suma a tus medallas.'],
+             en:['Solve the exercise by moving the right piece. If you miss, you can retry.',
+                 'Each correct answer adds to your badges.']},
+  estrategias:{es:['Sigue los clips paso a paso. El tutor te hace preguntas para que pienses la idea.',
+                   'No corras: entender una idea vale más que memorizar diez.'],
+               en:['Follow the clips step by step. The tutor asks questions so you think the idea through.',
+                   'Don’t rush: understanding one idea is worth more than memorizing ten.']},
+  nivel:{es:['Responde con calma. No es un examen escolar; solo se guarda tu mejor marca en este dispositivo.',
+             'Al terminar verás tu nivel y una ruta sugerida.'],
+         en:['Answer calmly. It is not a school exam; only your best score is saved on this device.',
+             'When you finish you’ll see your level and a suggested path.']},
+  ruta:{es:['Esta es tu ruta tipo juego: avanza completando secciones y ganando medallas.'],
+        en:['This is your game-like path: advance by completing sections and earning badges.']},
+  arbitraje:{es:['Practica decisiones de árbitro con casos reales. Cada caso explica la regla.'],
+             en:['Practice referee decisions with real cases. Each case explains the rule.']},
+  guia:{es:['Guía para el maestro que nunca jugó: léela en orden, de arriba a abajo.'],
+        en:['Guide for the teacher who never played: read it in order, top to bottom.']},
+  pedagogia:{es:['Ideas para enseñar ajedrez en el aula, paso a paso y por edades.'],
+             en:['Ideas to teach chess in the classroom, step by step and by age.']},
+  imprimibles:{es:['Descarga e imprime tableros, fichas y diplomas. Todo en blanco y negro para ahorrar tinta.'],
+               en:['Download and print boards, pieces and diplomas. All in black and white to save ink.']}
+};
+function injectHelper(){
+  if(document.querySelector('.aa-help-btn')) return;
+  var pg=base(location.pathname)||'index';
+  var data=HELP[pg]||HELP._def;
+  var btn=document.createElement('button');
+  btn.className='aa-help-btn'; btn.type='button';
+  btn.setAttribute('aria-label', t('Ayuda de esta página')); btn.setAttribute('aria-expanded','false');
+  btn.innerHTML='<span aria-hidden="true">💡</span>';
+  var panel=document.createElement('div');
+  panel.className='aa-help-panel'; panel.setAttribute('role','dialog'); panel.setAttribute('aria-label', t('Ayudante'));
+  var en=getLang()==='en';
+  var tips=(en?data.en:data.es).map(function(x){return '<li>'+x+'</li>';}).join('');
+  panel.innerHTML='<button class="hint-close" type="button" aria-label="'+t('Cerrar')+'">✕</button>'+
+    '<h4><span aria-hidden="true">🐴</span> '+t('Tu ayudante')+'</h4>'+
+    '<p>'+t('Consejos rápidos para esta página:')+'</p><ul>'+tips+'</ul>'+
+    '<div class="hint-foot">'+t('Gratis · sin cuenta · sin internet')+'</div>';
+  var open=false;
+  function setOpen(v){ open=v; panel.classList.toggle('on',v); btn.setAttribute('aria-expanded',v?'true':'false'); btn.innerHTML=v?'<span aria-hidden="true">✕</span>':'<span aria-hidden="true">💡</span>'; }
+  btn.addEventListener('click',function(){ setOpen(!open); });
+  panel.querySelector('.hint-close').addEventListener('click',function(){ setOpen(false); btn.focus(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open){ setOpen(false); btn.focus(); } });
+  document.body.appendChild(btn); document.body.appendChild(panel);
 }
 
 /* ---------- MODO SIN CONEXIÓN (Service Worker) ----------
@@ -369,13 +482,16 @@ function setupReveal(){
 var LS_LANG='aa_lang';
 var DICT={
   'Aprende':'Learn','Guía':'Guide','Pedagogía':'Pedagogy','Reglas':'Rules','Prácticas':'Practice',
-  'Estrategias':'Strategies','Jugar':'Play','Ruta':'Path','Árbitro':'Referee','Imprimibles':'Printables','Nivel':'Level',
+  'Estrategias':'Strategies','Aperturas':'Openings','Jugar':'Play','Ruta':'Path','Árbitro':'Referee','Imprimibles':'Printables','Nivel':'Level',
   'Saltar al contenido':'Skip to content','Elegir rol':'Choose role','Ahora no':'Not now',
   'Aviso legal':'Legal notice',
   'Listo para usar sin internet':'Ready to use offline',
   'Ya puedes desconectarte: la página seguirá funcionando.':'You can disconnect now: the page will keep working.',
   'Nueva versión disponible':'New version available',
   'Toca aquí para actualizar la página.':'Tap here to update the page.',
+  'Ayuda de esta página':'Help for this page','Ayudante':'Helper','Cerrar':'Close',
+  'Tu ayudante':'Your helper','Consejos rápidos para esta página:':'Quick tips for this page:',
+  'Gratis · sin cuenta · sin internet':'Free · no account · offline',
   '¿Quién eres?':'Who are you?','Maestro':'Teacher','Estudiante':'Student','Niño pequeño':'Young child',
   'Guía, reglamento e imprimibles':'Guide, rules and printables','Practica, juega y sube de nivel':'Practice, play and level up',
   'Aprende jugando desde cero':'Learn by playing from scratch',
@@ -483,6 +599,7 @@ function init(){
   applyRole();
   applyLang();
   injectFooterLegal();
+  injectHelper();
   setupReveal();
   registerSW();
   // primera visita al inicio: pregunta el rol

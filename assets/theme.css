@@ -327,3 +327,56 @@ select{background:var(--tinta);color:var(--marfil);border:1px solid #33473C;bord
   .nav a.lnk::after{transition:none}
   .confetti-pc{display:none}
 }
+
+/* ============================================================
+   TABLERO ESTILO SOBREMESA 3D  (.cb.d3)
+   Inspirado en un tablero de madera visto con un poco de relieve:
+   marco tallado, sombra de apoyo y piezas que "descansan" en la
+   casilla. Sin motor 3D: solo CSS, funciona sin conexión y no rompe
+   el tablero plano. Es aditivo — si falla, se ve el tablero normal.
+   ============================================================ */
+.cb.d3{
+  background:linear-gradient(160deg,#7A5533,#5E3F24);
+  padding:4.4%;
+  border-radius:14px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,236,200,.18),
+    inset 0 2px 1px rgba(255,240,210,.25),
+    0 1px 0 2px #3F2A18,
+    0 26px 46px -14px rgba(0,0,0,.66),
+    0 8px 16px rgba(0,0,0,.4);
+}
+.cb.d3 .grid8{border-radius:4px;box-shadow:inset 0 2px 10px rgba(0,0,0,.45)}
+.cb.d3 .sq.lt{background:#ECDCB6}
+.cb.d3 .sq.dk{background:#4C7A58}
+/* sombra bajo cada pieza para darle volumen sobre la casilla */
+.cb.d3 .pc .f,.cb.d3 .pc .o{filter:drop-shadow(0 .06em .04em rgba(0,0,0,.5))}
+.cb.d3 .pc{transition:transform .14s ease, left .19s cubic-bezier(.4,0,.2,1), top .19s cubic-bezier(.4,0,.2,1), opacity .18s}
+@media(hover:hover){ .cb.d3 .sq:hover{filter:brightness(1.07)} }
+.cb.d3 .coord{color:#FBF1DA;opacity:.8}
+/* control para activar/desactivar el tablero 3D */
+.d3toggle{margin-left:auto}
+@media(prefers-reduced-motion:reduce){ .cb.d3 .pc{transition:none} }
+
+/* ============================================================
+   AYUDANTE FLOTANTE  (botón de ayuda contextual en cada página)
+   ============================================================ */
+.aa-help-btn{position:fixed;right:16px;bottom:16px;z-index:80;
+  width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--ambar);color:var(--tinta);font-size:26px;line-height:1;
+  box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .15s, box-shadow .15s}
+.aa-help-btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.aa-help-btn:focus-visible{outline:3px solid var(--cielo);outline-offset:3px}
+@media(max-width:640px){.aa-help-btn{width:48px;height:48px;font-size:22px;right:12px;bottom:12px}}
+.aa-help-panel{position:fixed;right:16px;bottom:80px;z-index:81;width:min(340px,calc(100vw - 32px));
+  background:var(--tinta2);border:1px solid #33473C;border-radius:16px;padding:16px 18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(12px) scale(.97);
+  transform-origin:bottom right;pointer-events:none;transition:opacity .2s, transform .2s;max-height:72vh;overflow:auto}
+.aa-help-panel.on{opacity:1;transform:none;pointer-events:auto}
+.aa-help-panel h4{font-family:var(--disp);font-size:18px;margin:0 0 4px;color:var(--marfil);display:flex;align-items:center;gap:8px}
+.aa-help-panel p{font-size:13.5px;color:#C4CCC1;margin:.4em 0}
+.aa-help-panel ul{margin:.4em 0 .2em;padding-left:18px}
+.aa-help-panel li{font-size:13.5px;color:#C4CCC1;margin:.3em 0}
+.aa-help-panel .hint-close{position:absolute;top:10px;right:12px;background:none;border:0;color:#9DAFA2;font-size:20px;cursor:pointer;line-height:1}
+.aa-help-panel .hint-foot{margin-top:10px;border-top:1px solid #2E3F36;padding-top:8px;font-size:12px;color:#9DAFA2}
+@media(max-width:640px){.aa-help-panel{right:12px;bottom:70px}}
