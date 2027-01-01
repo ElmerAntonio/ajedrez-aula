@@ -92,6 +92,21 @@ for (const { t, fen, sol, want } of CHESS_PUZZLES.all) {
 vm.runInContext(leer('assets/torneo.js'), contexto, { filename: 'assets/torneo.js' });
 fallos.push(...probarTorneos(contexto.Torneo));
 
+// 7. La lectura en voz alta dice las jugadas con palabras.
+vm.runInContext(leer('assets/apoyos.js'), contexto, { filename: 'assets/apoyos.js' });
+const { paraVoz } = contexto.Apoyos._prueba;
+for (const [idioma, texto, esperado] of [
+  ['es', 'Juega Cf3 y Txe5+', 'Juega caballo f 3 y torre por e 5, jaque'],
+  ['es', '1. e4 e5 2. ♘f3', '1. e 4 e 5 2. caballo f 3'],
+  ['es', 'Termina con e8=D# o con O-O-O.', 'Termina con e 8 corona dama, jaque mate o con enroque largo.'],
+  ['es', 'De 2.° a 4.° grado · 20 minutos', 'De segundo a cuarto grado, 20 minutos'],
+  ['es', 'El caballo ♞ salta.', 'El caballo salta.'],
+  ['en', 'Play Nf3 or exd5', 'Play knight f 3 or e takes d 5'],
+]) {
+  const dicho = paraVoz(texto, idioma);
+  comprobar(dicho === esperado, `Voz: «${texto}» se dice «${dicho}», se esperaba «${esperado}»`);
+}
+
 if (fallos.length) {
   console.error(fallos.map((f) => `✗ ${f}`).join('\n'));
   process.exit(1);

@@ -16,7 +16,7 @@
    Al cambiar el sitio, sube el número de VERSION para renovar el caché.
    ============================================================ */
 'use strict';
-var VERSION = 'aa-cache-v12';
+var VERSION = 'aa-cache-v13';
 
 // rutas relativas (funciona tanto en la raíz como en un subdirectorio de GitHub Pages)
 var PRECACHE = [
@@ -29,6 +29,8 @@ var PRECACHE = [
   'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/openings.js',
   // tablero 3D (ligeros). three.min.js pesa más: se guarda solo en los equipos que abren el 3D
   'assets/pieces3d.js','assets/board3d.js','assets/vista.js',
+  // lectura en voz alta y modo proyector
+  'assets/apoyos.js','assets/apoyos.css',
   // motor de ajedrez (Stockfish, unos 430 KB)
   'assets/motor.js','assets/vendor/stockfish/stockfish.js','assets/vendor/stockfish/stockfish.wasm',
   'assets/fonts/bitter.woff2','assets/fonts/atkinson.woff2','assets/fonts/aula-piezas.woff2',

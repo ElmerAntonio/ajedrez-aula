@@ -20,6 +20,10 @@ En **Jugar** y en el explorador de aperturas, el tablero se puede ver en **3D**
 (WebGL) si el equipo lo aguanta. En los demás se usa el tablero plano, que
 funciona en todas partes.
 
+En todas las páginas hay **lectura en voz alta** («Escuchar»), para quien todavía no lee bien: lee la página,
+el texto que se toca y los avisos del tablero, con las voces instaladas en el equipo. El **modo proyector** agranda letras, tableros
+y piezas para verlos desde el fondo del aula. Los dos están en `assets/apoyos.js` y `assets/apoyos.css`.
+
 > [!IMPORTANT]
 > ### 📌 Este material es solo para enseñar y educar
 > - **No acredita nada.** No otorga certificados, títulos, notas oficiales ni

@@ -317,7 +317,7 @@ function answerQuiz(o,btn){
   var buttons=qAnswers.querySelectorAll('button'); buttons.forEach(function(b){b.disabled=true;});
   if(o===qCur){ btn.classList.add('ok'); qStreak++; qFb.textContent=T('¡Muy bien!')+''; qFb.style.color='var(--verde)';
     if(window.celebrate) celebrate(btn); if(window.AA) AA.award('aprende'); }
-  else{ btn.classList.add('no'); qStreak=0; qFb.textContent=T('Es el')+' '+T(qCur.nm).toLowerCase(); qFb.style.color='var(--rojo)';
+  else{ btn.classList.add('no'); qStreak=0; qFb.textContent=(!EN()&&/^[qr]$/.test(qCur.k)?'Es la':T('Es el'))+' '+T(qCur.nm).toLowerCase(); qFb.style.color='var(--rojo)';
     buttons.forEach(function(b){if(b.dataset.nm===qCur.nm)b.classList.add('ok');});}
   qStreakEl.textContent=qStreak;
   qStars.textContent='★'.repeat(Math.min(qStreak,10));

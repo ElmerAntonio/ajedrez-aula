@@ -607,6 +607,9 @@ function injectFooterLegal(){
   });
 }
 
+/* ---------- LECTURA EN VOZ ALTA Y MODO PROYECTOR (apoyos.js) ---------- */
+function loadApoyos(){ var s=document.createElement('script'); s.src='assets/apoyos.js'; document.body.appendChild(s); }
+
 /* ---------- arranque ---------- */
 function init(){
   injectBranding();
@@ -622,6 +625,7 @@ function init(){
   injectFooterLegal();
   injectHelper();
   setupReveal();
+  loadApoyos();
   registerSW();
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
