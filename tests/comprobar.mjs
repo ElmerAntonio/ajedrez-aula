@@ -133,6 +133,14 @@ for (const s of juegos.find((j) => j.id === 'caballo').r[0].split(', ')) {
 }
 comprobar(!Object.values(glotón).includes('p'), 'Caballo glotón: quedan peones sin capturar');
 
+// 7. Los guiones escritos dentro de las páginas no tienen errores de sintaxis.
+for (const pagina of readdirSync(raiz).filter((f) => f.endsWith('.html'))) {
+  for (const [, atributos, codigo] of leer(pagina).matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/src=|type="(?!text\/javascript)/.test(atributos)) continue;
+    try { new vm.Script(codigo); } catch (e) { comprobar(false, `${pagina}: ${e.message}`); }
+  }
+}
+
 if (fallos.length) {
   console.error(fallos.map((f) => `✗ ${f}`).join('\n'));
   process.exit(1);
