@@ -1,0 +1,39 @@
+name: Algo no funciona
+description: Informar de un fallo
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "**No incluyas nombres de estudiantes ni otros datos personales.**"
+  - type: dropdown
+    id: donde
+    attributes:
+      label: "Dónde ocurre"
+      options:
+        - "Jugar"
+        - "Prácticas o estrategias"
+        - "Guías para docentes"
+        - "Imprimibles"
+        - "Uso sin internet"
+        - "Otra parte"
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: "Cómo repetirlo"
+      description: "Paso a paso, desde que abres la aplicación"
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "Qué esperabas y qué ocurrió"
+      description: "Copia el mensaje de error si lo hay"
+    validations:
+      required: true
+  - type: input
+    id: equipo
+    attributes:
+      label: "Equipo"
+      description: "Por ejemplo: teléfono Android 14, o Windows 11 con Chrome"

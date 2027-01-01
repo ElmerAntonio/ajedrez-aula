@@ -1,0 +1,28 @@
+name: Tarea o mejora
+description: Algo por hacer, con un final claro
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "**No incluyas nombres de estudiantes ni otros datos personales.**"
+  - type: textarea
+    id: para-que
+    attributes:
+      label: "Para qué"
+      description: "Qué problema resuelve y a quién ayuda"
+    validations:
+      required: true
+  - type: textarea
+    id: listo
+    attributes:
+      label: "Está listo cuando"
+      description: "Una lista corta que otra persona o un agente pueda comprobar"
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: "Contexto"
+      description: "Archivos, documentos, capturas o decisiones ya tomadas"
