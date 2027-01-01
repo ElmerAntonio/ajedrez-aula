@@ -28,12 +28,13 @@ body{background:var(--fondo);color:var(--texto);font-family:var(--body);
 #deck{position:fixed;inset:0}
 .slide{position:absolute;inset:0;display:none;flex-direction:column;
   padding:clamp(20px,4.4vh,48px) clamp(20px,4vw,72px) 82px;
-  opacity:0;transform:translateY(14px);overflow:hidden}
+  opacity:0;transform:translateY(14px);overflow-x:hidden;overflow-y:auto}
+.slide>*{flex-shrink:0}
 .slide.on{display:flex;animation:in .45s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes in{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.slide.on{animation:none;opacity:1;transform:none}}
 
-.eyebrow{font-family:var(--mono);font-size:clamp(14px,1.15vw,13px);
+.eyebrow{font-family:var(--mono);font-size:clamp(14px,1.1vw,18px);
   color:var(--verde);display:flex;gap:14px;align-items:center;
   flex-wrap:wrap;margin-bottom:.5em}
 .eyebrow .chip{background:var(--hoja2);color:var(--texto);padding:3px 10px;border-radius:999px;
@@ -49,12 +50,12 @@ h2{font-family:var(--disp);font-weight:900;font-size:clamp(26px,3.9vw,52px);
   line-height:1.02;letter-spacing:-.015em;margin-bottom:.28em}
 h3{font-family:var(--disp);font-weight:600;font-size:clamp(16px,1.65vw,23px);
   line-height:1.15;margin-bottom:.3em}
-p,li{font-size:clamp(15px,1.35vw,19px);line-height:1.5;color:var(--texto)}
-.lead{font-size:clamp(15px,1.6vw,23px);color:var(--texto);max-width:60ch}
+p,li{font-size:clamp(16px,1.4vw,24px);line-height:1.5;color:var(--texto)}
+.lead{font-size:clamp(17px,1.65vw,28px);color:var(--texto);max-width:78ch}
 strong{color:var(--texto);font-weight:800}
 em.k{font-style:normal;color:var(--acento);font-weight:800}
 .mono{font-family:var(--mono)}
-.body{flex:1;min-height:0;display:flex;gap:clamp(16px,2.6vw,40px);margin-top:.7em}
+.body{flex:1 0 auto;display:flex;gap:clamp(16px,2.6vw,40px);margin-top:.7em}
 .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(9px,1.3vh,18px);
   justify-content:center}
 .col.top{justify-content:flex-start}
@@ -77,7 +78,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 .card.hot{background:var(--rojo-suave);border-color:var(--rojo-borde)}
 .card.cool{background:var(--azul-suave);border-color:var(--azul-borde)}
 .card h3{color:var(--texto)}
-.card p,.card li{font-size:clamp(14px,1.18vw,16px)}
+.card p,.card li{font-size:clamp(16px,1.24vw,22px)}
 .grid{display:grid;gap:clamp(9px,1.2vw,16px)}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
@@ -91,8 +92,8 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 .tag.g{background:var(--verde);color:#fff} .tag.r{background:var(--rojo);color:#fff}
 .tag.b{background:var(--azul);color:#fff}
 .say{border-left:3px solid var(--ambar);padding:.15em 0 .15em .8em;
-  font-family:var(--disp);font-style:italic;font-size:clamp(15px,1.3vw,18px);color:var(--texto)}
-.note{font-size:clamp(14px,1.05vw,14px);color:var(--texto2)}
+  font-family:var(--disp);font-style:italic;font-size:clamp(16px,1.35vw,23px);color:var(--texto)}
+.note,.card .note{font-size:clamp(15px,1.1vw,19px);color:var(--texto2)}
 
 /* ---------- TABLERO ---------- */
 .board{position:relative;aspect-ratio:1;width:100%;max-width:min(58vh,100%);container-type:inline-size;
@@ -128,7 +129,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 .play:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .play:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .bw{display:flex;flex-direction:column;align-items:center;min-width:0}
-.bw .cap{font-family:var(--mono);font-size:clamp(14px,1vw,13px);color:var(--texto2);
+.bw .cap{font-family:var(--mono);font-size:clamp(14px,1.05vw,18px);color:var(--texto2);
   margin-top:8px;text-align:center;}
 
 /* ---------- PORTADA ---------- */
@@ -154,17 +155,76 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
   display:grid;place-items:center;transition:background .15s}
 #hud button:hover{background:var(--verde);color:#fff}
 #hud button:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
-#num{font-family:var(--mono);font-size:14px;color:var(--texto2);
-  background:var(--hoja);padding:8px 12px;border-radius:9px;border:1px solid var(--linea)}
+#hud #num{width:auto;display:flex;gap:8px;align-items:center;padding:0 13px;font-family:var(--mono);font-size:14px;white-space:nowrap}
 #tt{position:fixed;left:calc(clamp(14px,2.4vw,30px) + 92px);bottom:31px;font-family:var(--mono);
   font-size:14px;color:var(--texto2);z-index:21}
-@media(max-width:820px){#tt{display:none}.body{flex-direction:column;overflow-y:auto}
-  .g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}
-  .board{max-width:min(52vh,86%)}}
+@media(max-width:820px){#tt{display:none}}
 #home{position:fixed;left:clamp(14px,2.4vw,30px);bottom:20px;z-index:30;font-family:var(--mono);
   font-size:14px;color:var(--texto2);background:var(--hoja);border:1px solid var(--linea);
   padding:0 15px;height:44px;display:flex;align-items:center;font-weight:600;border-radius:9px;text-decoration:none;transition:background .15s}
 #home:hover{background:var(--verde);color:#fff}
+/* mini-juegos y plan de 12 clases */
+.juegos .card{display:grid;grid-template-columns:clamp(96px,9.4vw,170px) minmax(0,1fr);gap:0 14px;align-items:start}
+.juegos .card p{font-size:clamp(15px,1.08vw,20px);line-height:1.4}
+.juegos .card .note{margin-top:.35em}
+.dia{display:block;width:100%;height:auto;font-family:var(--piezas)}
+.plan12{gap:10px}
+.plan12 a{display:block;text-decoration:none;color:inherit;transition:background .15s,border-color .15s}
+.plan12 a:hover,.plan12 a:focus-visible{background:var(--verde-suave);border-color:var(--verde)}
+.plan12 h3{margin:.4em 0 .15em}
+/* índice de láminas */
+#indice{position:fixed;inset:0;z-index:9990;background:rgba(12,32,22,.55);display:flex;justify-content:flex-end}
+#indice[hidden]{display:none}
+#indice .hoja{background:var(--fondo);width:min(560px,100%);height:100%;overflow-y:auto;padding:0 clamp(18px,3vw,30px) 40px;overscroll-behavior:contain}
+#indice .arriba{position:sticky;top:0;background:var(--fondo);padding:18px 0 10px;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+#indice .hoja{scroll-padding:190px 0 20px}
+#indice h2{font-size:30px;margin:0}
+#indice button{font-family:var(--body);cursor:pointer;color:var(--texto)}
+#ind-x{width:44px;height:44px;border:1px solid var(--linea);background:var(--hoja);border-radius:9px;display:grid;place-items:center;font-size:18px}
+.niveles{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0;width:100%}
+.niveles button{border:1px solid var(--linea);background:var(--hoja);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600}
+#indice .niveles button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.lista h3{font-size:18px;margin:22px 0 4px}
+.lista button{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 8px;border:0;border-bottom:1px solid var(--linea);background:none;text-align:left;font-size:17px}
+.lista button span:first-child{font-family:var(--mono);font-size:14px;color:var(--texto2)}
+.lista button em{font-style:normal;font-size:14px;color:var(--texto2)}
+.lista button:hover,.lista button[aria-current]{background:var(--verde-suave)}
+#indice button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+/* proyector o portátil de poca altura: menos aire arriba para que quepa completa */
+@media(min-width:821px) and (max-height:800px){
+  .slide:not(.cover){padding-top:16px;padding-bottom:70px}
+  .slide:not(.cover)>h2{font-size:clamp(26px,3.3vw,46px)}
+  .slide .body{margin-top:.5em}
+  .juegos .card{padding:13px 16px}
+}
+/* modo proyector: la letra ya crece con el zoom; se conservan las columnas para que quepa más */
+@media(min-width:861px){
+  html.proyector #deck .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.proyector #deck .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html.proyector #deck :is(p,li,.note){font-size:16px;line-height:1.4}
+  html.proyector #deck .lead{font-size:19px}
+  html.proyector #deck .body{margin-top:.3em}
+  html.proyector #deck .card{padding:12px 15px}
+}
+/* teléfono: la lámina entera se desliza y los controles quedan debajo, sin tapar el texto */
+@media(max-width:820px){
+  #deck{bottom:72px}
+  .slide{padding:18px 18px 28px;display:none}
+  .slide.on{display:block}
+  .cover.on{display:flex}
+  .body{flex-direction:column;gap:16px;margin-top:14px}
+  .col,.col.top{flex:none!important;gap:14px}
+  .bw{width:100%}
+  .board{max-width:min(62vh,100%)}
+  .card[style*="margin-top:auto"]{margin-top:0!important}
+  .g2,.g3,.g4,.g5,.body .grid.g2{grid-template-columns:1fr!important}
+  .plan12{grid-template-columns:1fr 1fr!important}
+  #hud{bottom:18px;right:74px;gap:7px}
+  #hud #fs{display:none}
+  #hud #num{padding:0 10px;gap:6px}
+  #home{left:12px;bottom:18px;padding:0 10px}
+}
+@media(max-width:345px){#home{display:none}}
 .offline-toast{top:14px;bottom:auto;left:auto;right:16px}
 </style>
 </head>
@@ -243,7 +303,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
     </div>
     <div class="col" style="flex:.9">
       <div class="card cool">
-        <h3>Lo que el ajedrez entrena de verdad</h3>
+        <h3>Lo que se practica en cada partida</h3>
         <ul style="margin-top:.5em">
           <li><strong>Pensar antes de actuar.</strong> El movimiento no se deshace: es la lección más honesta del juego.</li>
           <li><strong>Consecuencias.</strong> Cada error tiene un costo visible e inmediato.</li>
@@ -251,7 +311,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
           <li><strong>Atención sostenida.</strong> Veinte minutos de concentración voluntaria.</li>
         </ul>
       </div>
-      <p class="note">Sé honesto con tus colegas: el ajedrez no sube automáticamente las notas de matemática. Lo que sí hace, y muy bien, es enseñar a un niño a detenerse a pensar.</p>
+      <p class="note">No prometas mejores notas: un estudio con 100 escuelas inglesas no encontró mejora en matemática un año después de las clases (Jerrim y otros, 2016). Enséñalo porque vale por sí mismo. En Panamá, el Decreto Ejecutivo 1 de 2023 lo reconoce como actividad extracurricular.</p>
     </div>
   </div>
 </section>
@@ -266,7 +326,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
         <div class="card" style="border-top:none">
           <span class="chip a mono" style="font-size:14px;padding:3px 9px;border-radius:999px">4 – 6 años</span>
           <h3 style="margin-top:.6em">El tablero es un mapa</h3>
-          <ul style="margin-top:.3em"><li>Claro y oscuro</li><li>Nombres de las piezas</li><li>Torre y rey solamente</li><li>Juegos de carrera con peones</li></ul>
+          <ul style="margin-top:.3em"><li>Claro y oscuro</li><li>Nombres de las piezas</li><li>Una sola pieza por sesión</li><li>Juegos de carrera con peones</li></ul>
           <p class="note" style="margin-top:.7em">Sesiones de 10 minutos. Sin partidas completas.</p>
         </div>
         <div class="card">
@@ -492,7 +552,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
         <li>Es la primera pieza que se enseña: su movimiento es el más limpio.</li>
       </ul>
       <div class="card warm"><h3>Primer juego con torres</h3>
-        <p>Una torre blanca en a1 y una negra en h8, sin más piezas. Gana quien capture primero. Enseña movimiento, captura y cuidado en dos minutos.</p></div>
+        <p>Una torre y tres peones quietos por bando. Gana quien capture los tres peones del rival o su torre. La posición está en la lámina 35.</p></div>
       <div class="say">«La torre dibuja una cruz. Solo va derecho, como un carro por la carretera.»</div>
     </div>
     <div class="col" style="flex:.85"><div class="bw">
@@ -540,7 +600,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
         <li>Por poderosa que sea, <strong>no se saca temprano</strong>: las piezas menores la persiguen y pierdes tiempo.</li>
       </ul>
       <div class="card warm"><h3>Cómo enseñarla</h3>
-        <p>Nunca la presentes primero. Enséñala después de la torre y el alfil, y deja que los niños digan solos que «hace las dos cosas juntas». El descubrimiento se recuerda; la explicación se olvida.</p></div>
+        <p>Nunca la presentes primero. Enséñala después de la torre y el alfil, y deja que los niños digan solos que «hace las dos cosas juntas». Después, confírmalo tú con una frase corta.</p></div>
       <div class="say">«La dama es torre y alfil en la misma pieza. Por eso es la más fuerte del ejército.»</div>
     </div>
     <div class="col" style="flex:.85"><div class="bw">
@@ -719,7 +779,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
         <p>El rey enrocado queda encerrado por sus propios peones. Una torre o una dama entra por la última fila y no hay escape. Es el primer mate que todo estudiante debe reconocer, y también el que más partidas escolares decide.</p>
       </div>
       <div class="card"><h3>Cómo se anuncia</h3>
-        <p>En la planilla se escribe con el símbolo <span class="mono" style="color:var(--acento)">#</span> o con doble signo: <span class="mono">Te8#</span>. El jaque simple lleva <span class="mono" style="color:var(--acento)">+</span>.</p></div>
+        <p>En la planilla se escribe con el símbolo <span class="mono" style="color:var(--acento)">#</span>: <span class="mono">Te8#</span>. También se acepta <span class="mono">++</span>. El jaque simple lleva <span class="mono" style="color:var(--acento)">+</span>.</p></div>
       <div class="say">«El rey está atrapado. No puede correr, no puede pelear y nadie puede taparlo. Perdió.»</div>
     </div>
     <div class="col" style="flex:.85"><div class="bw">
@@ -799,7 +859,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
       <div class="card warm"><h3>Lo que debes decidir antes del torneo</h3>
         <ul class="amb" style="margin-top:.4em">
           <li>El ritmo de juego y si hay incremento por jugada</li>
-          <li>Si es obligatorio anotar la partida (con menos de 10 minutos no lo es)</li>
+          <li>Si habrá que anotar: la FIDE no lo exige en partidas rápidas, de menos de 60 minutos por jugador</li>
           <li>Qué pasa si un jugador llega tarde: la FIDE permite fijar cualquier tolerancia, incluida cero</li>
           <li>Quién arbitra y quién resuelve las apelaciones</li>
         </ul>
@@ -891,7 +951,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
         </ol>
       </div>
       <div class="card hot"><h3>Cuando cae la bandera</h3>
-        <p>Quien se queda sin tiempo <strong>pierde</strong>… salvo que el rival <strong>no tenga material suficiente para dar mate</strong>. En ese caso son tablas. Y el tiempo caído <strong>debe ser reclamado</strong>: si nadie lo nota, la partida sigue.</p></div>
+        <p>Quien se queda sin tiempo <strong>pierde</strong>… salvo que el rival <strong>no tenga material suficiente para dar mate</strong>. En ese caso son tablas. La bandera cuenta cuando <strong>el árbitro la ve o un jugador la reclama</strong>.</p></div>
     </div>
     <div class="col" style="flex:.8">
       <div class="card cool">
@@ -957,7 +1017,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
       <ul class="amb" style="font-size:.94em">
         <li>Se anota <strong>después</strong> de hacer la jugada en el tablero, nunca antes.</li>
         <li>Al terminar, <strong>ambos firman</strong> las dos planillas con el resultado.</li>
-        <li>Es obligatoria salvo que queden <strong>menos de 5 minutos</strong> sin incremento.</li>
+        <li>En partidas largas es obligatoria, salvo que queden <strong>menos de 5 minutos</strong> y el incremento sea menor de 30 segundos.</li>
         <li>Es la única prueba válida para reclamar triple repetición o las 50 jugadas.</li>
       </ul>
     </div>
@@ -978,7 +1038,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
           <li>Usar apuntes, libros o dispositivos electrónicos</li>
           <li>Distraer o molestar al rival de cualquier forma</li>
         </ul>
-        <p class="note" style="margin-top:.6em">La FIDE es especialmente estricta con los teléfonos celulares: si suena uno en la sala, el jugador puede perder la partida.</p>
+        <p class="note" style="margin-top:.6em">En un torneo FIDE no se puede llevar el celular encima: quien lo tenga pierde la partida, salvo que las bases fijen otra sanción.</p>
       </div>
       <div class="say">«Mientras juegas, el tablero es tu único amigo. Nadie te ayuda y tú no ayudas a nadie.»</div>
     </div>
@@ -1124,29 +1184,10 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 <section class="slide" data-t="Mini-juegos">
   <div class="eyebrow">Bloque 6 · Didáctica <span class="chip b">2.° – 4.°</span></div>
   <h2>Mini-juegos:<br>aprender jugando de verdad</h2>
-  <p class="lead">Nunca empieces con una partida completa. Estos juegos se juegan en 3 minutos y enseñan una sola cosa cada uno.</p>
+  <p class="lead">Nunca empieces con una partida completa. Cada juego dura unos minutos y enseña una sola cosa.</p>
   <div class="body">
     <div class="col top">
-      <div class="grid g3" style="margin-top:.3em;align-items:stretch">
-        <div class="card"><span class="tag g">1</span><h3 style="margin-top:.5em">La carrera de peones</h3>
-          <p>Solo los ocho peones de cada bando. Gana quien primero cruce al otro lado, o quien deje al rival sin jugadas.</p>
-          <p class="note" style="margin-top:.5em">Enseña: avance, captura diagonal, bloqueo.</p></div>
-        <div class="card"><span class="tag g">2</span><h3 style="margin-top:.5em">Duelo de torres</h3>
-          <p>Una torre por bando, en esquinas opuestas. Gana quien capture primero.</p>
-          <p class="note" style="margin-top:.5em">Enseña: movimiento recto y anticipar el peligro.</p></div>
-        <div class="card"><span class="tag g">3</span><h3 style="margin-top:.5em">El caballo tragón</h3>
-          <p>Un caballo blanco contra ocho peones negros que no se mueven. ¿Cuántos captura sin pisar casilla defendida?</p>
-          <p class="note" style="margin-top:.5em">Enseña: la L y la planificación.</p></div>
-        <div class="card"><span class="tag g">4</span><h3 style="margin-top:.5em">Alfiles contra peones</h3>
-          <p>Dos alfiles contra cuatro peones. Los peones ganan si uno corona.</p>
-          <p class="note" style="margin-top:.5em">Enseña: diagonales largas y control de casillas.</p></div>
-        <div class="card"><span class="tag g">5</span><h3 style="margin-top:.5em">Mate de la escalera</h3>
-          <p>Dos torres contra un rey solo. Empujarlo al borde escalón por escalón hasta el mate.</p>
-          <p class="note" style="margin-top:.5em">Enseña: el primer mate que se domina de verdad.</p></div>
-        <div class="card"><span class="tag g">6</span><h3 style="margin-top:.5em">Rey y dama contra rey</h3>
-          <p>Dar mate sin ahogar. Regla del juego: si ahogas, pierdes.</p>
-          <p class="note" style="margin-top:.5em">Enseña: mate básico y cuidado con el ahogado.</p></div>
-      </div>
+      <div class="grid g3 juegos" id="juegos"></div>
     </div>
   </div>
 </section>
@@ -1188,23 +1229,10 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 <section class="slide" data-t="Plan de 12 clases">
   <div class="eyebrow">Bloque 6 · Didáctica <span class="chip">Docente</span></div>
   <h2>Plan de doce clases</h2>
-  <p class="lead">Una sesión semanal de 30 minutos. Al final del trimestre, todo el grupo juega una partida completa.</p>
+  <p class="lead">Una sesión semanal de 30 minutos. Toca una clase para ver su plan completo e imprimirlo.</p>
   <div class="body">
     <div class="col top">
-      <div class="grid g4" style="margin-top:.3em;align-items:stretch;gap:10px">
-        <div class="card"><span class="tag">01</span><h3 style="margin-top:.4em;font-size:1.05em">El tablero</h3><p class="note">64 casillas · clara a la derecha · armar y desarmar</p></div>
-        <div class="card"><span class="tag">02</span><h3 style="margin-top:.4em;font-size:1.05em">La torre</h3><p class="note">Movimiento y captura · duelo de torres</p></div>
-        <div class="card"><span class="tag">03</span><h3 style="margin-top:.4em;font-size:1.05em">El alfil</h3><p class="note">Diagonales · alfiles contra peones</p></div>
-        <div class="card"><span class="tag">04</span><h3 style="margin-top:.4em;font-size:1.05em">La dama</h3><p class="note">Torre + alfil · dominio del centro</p></div>
-        <div class="card"><span class="tag">05</span><h3 style="margin-top:.4em;font-size:1.05em">El caballo</h3><p class="note">La L · el caballo tragón</p></div>
-        <div class="card"><span class="tag">06</span><h3 style="margin-top:.4em;font-size:1.05em">El peón</h3><p class="note">Avance, captura, doble paso · carrera de peones</p></div>
-        <div class="card"><span class="tag">07</span><h3 style="margin-top:.4em;font-size:1.05em">El rey y el jaque</h3><p class="note">Las tres salidas</p></div>
-        <div class="card"><span class="tag">08</span><h3 style="margin-top:.4em;font-size:1.05em">Jaque mate</h3><p class="note">Mate del pasillo · mate de la escalera</p></div>
-        <div class="card"><span class="tag">09</span><h3 style="margin-top:.4em;font-size:1.05em">Enroque y coronación</h3><p class="note">Las cinco condiciones</p></div>
-        <div class="card"><span class="tag">10</span><h3 style="margin-top:.4em;font-size:1.05em">Tablas y ahogado</h3><p class="note">Rey y dama contra rey sin ahogar</p></div>
-        <div class="card"><span class="tag">11</span><h3 style="margin-top:.4em;font-size:1.05em">Coordenadas y notación</h3><p class="note">Anotar una partida corta entre todos</p></div>
-        <div class="card"><span class="tag">12</span><h3 style="margin-top:.4em;font-size:1.05em">Torneo interno</h3><p class="note">Suizo de 3 rondas · premiación</p></div>
-      </div>
+      <div class="grid g4 plan12" id="plan12"></div>
     </div>
   </div>
 </section>
@@ -1224,7 +1252,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
           <li>Nombra tres casillas por su coordenada</li>
         </ol>
       </div>
-      <p class="note">Se evalúa uno por uno mientras el resto juega. Nadie se da cuenta de que está siendo evaluado, que es exactamente el punto.</p>
+      <p class="note">Se evalúa uno por uno mientras el resto juega. Di antes qué vas a mirar. La rúbrica y la tabla para doce estudiantes están en Imprimibles.</p>
     </div>
     <div class="col" style="flex:.9">
       <div class="card warm"><h3>Rúbrica de tres niveles</h3>
@@ -1289,10 +1317,17 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 <div id="rail"></div>
 <div id="tt">Ajedrez en el Aula</div>
 <div id="hud">
-  <span id="num" class="mono">01 / 40</span>
-  <button id="prev" aria-label="Diapositiva anterior">←</button>
-  <button id="next" aria-label="Diapositiva siguiente">→</button>
-  <button id="fs" aria-label="Pantalla completa">⛶</button>
+  <button id="num" type="button" aria-haspopup="dialog" aria-expanded="false"><i class="i i-list-ordered" aria-hidden="true"></i><span>1 / 40</span></button>
+  <button id="prev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="next" type="button" aria-label="Diapositiva siguiente">→</button>
+  <button id="fs" type="button" aria-label="Pantalla completa"><i class="i i-maximize" aria-hidden="true"></i></button>
+</div>
+<div id="indice" role="dialog" aria-modal="true" aria-labelledby="ind-t" hidden>
+  <div class="hoja">
+    <div class="arriba"><h2 id="ind-t"></h2><button id="ind-x" type="button"><i class="i i-x" aria-hidden="true"></i></button>
+      <div class="niveles" id="niveles" role="group"></div></div>
+    <div class="lista" id="lista"></div>
+  </div>
 </div>
 
 <style>
@@ -1309,6 +1344,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;
 </style>
 
 <script src="assets/guia-i18n.js"></script>
+<script src="assets/ensenar.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (function(){
@@ -1506,6 +1542,15 @@ function play(box,btn){
   setTimeout(step,320);
 }
 
+/* ---------- MINI-JUEGOS Y PLAN (assets/ensenar.js) ---------- */
+var L=ENSENAR.L;
+document.getElementById('juegos').innerHTML=ENSENAR.juegos.map(function(j,i){
+  return '<div class="card"><div>'+ENSENAR.diagrama(j.fen,{coord:false})+'</div><div><h3>'+(i+1)+'. '+L(j.n)+'</h3><p>'+L(j.g)+'</p><p class="note">'+L(j.e)+'</p></div></div>';
+}).join('');
+document.getElementById('plan12').innerHTML=ENSENAR.clases.map(function(c,i){
+  return '<a class="card" href="pedagogia.html#clase-'+(i+1)+'"><span class="tag">'+(i+1)+'</span><h3>'+L(c.t)+'</h3><p class="note">'+L(c.prac)+'</p></a>';
+}).join('');
+
 /* ---------- NAVEGACIÓN ---------- */
 var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
 var rail=document.getElementById('rail');
@@ -1513,6 +1558,7 @@ slides.forEach(function(){rail.appendChild(document.createElement('i'));});
 var bars=Array.prototype.slice.call(rail.children);
 var num=document.getElementById('num'), tt=document.getElementById('tt');
 var cur=0, built=[];
+var numT=num.querySelector('span');
 
 function show(n){
   n=Math.max(0,Math.min(slides.length-1,n));
@@ -1527,8 +1573,10 @@ function show(n){
   bars.forEach(function(b,i){
     b.className=i<cur?'done':(i===cur?'cur':'');
   });
-  var p=String(cur+1); while(p.length<2)p='0'+p;
-  num.textContent=p+' / '+slides.length;
+  s.scrollTop=0;
+  numT.textContent=(cur+1)+' / '+slides.length;
+  num.setAttribute('aria-label',L(['Índice. Lámina ','Index. Slide '])+(cur+1)+L([' de ',' of '])+slides.length);
+  try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
   tt.textContent=T(s.dataset.t||'');
 }
 document.getElementById('next').onclick=function(){show(cur+1);};
@@ -1538,19 +1586,62 @@ document.getElementById('fs').onclick=function(){
   else document.documentElement.requestFullscreen();
 };
 document.addEventListener('keydown',function(e){
-  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  if(!ind.hidden){
+    if(e.key==='Escape') cerrar();
+    if(e.key==='Tab'){ var f=ind.querySelectorAll('button'), u=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();u.focus();}
+      else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();f[0].focus();} }
+    return;
+  }
+  // la barra espaciadora no avanza si hay un botón o enlace enfocado: ahí lo activa
+  var en=e.target.closest&&e.target.closest('button,a,input,select,textarea');
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!en)){e.preventDefault();show(cur+1);}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
   if(e.key==='Home')show(0);
   if(e.key==='End')show(slides.length-1);
 });
-var tx=0;
-document.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX;},{passive:true});
+var tx=0,ty=0,varios=false;
+document.addEventListener('touchstart',function(e){varios=e.touches.length>1;tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
 document.addEventListener('touchend',function(e){
-  var d=e.changedTouches[0].clientX-tx;
-  if(Math.abs(d)>60)show(cur+(d<0?1:-1));
+  var d=e.changedTouches[0].clientX-tx, v=e.changedTouches[0].clientY-ty;
+  if(ind.hidden&&!varios&&Math.abs(d)>60&&Math.abs(d)>2*Math.abs(v))show(cur+(d<0?1:-1));
 },{passive:true});
 
-show(0);
+/* ---------- ÍNDICE DE LÁMINAS ---------- */
+var ind=document.getElementById('indice'), lista=document.getElementById('lista'), niveles=document.getElementById('niveles');
+var NIV=[['',['Todas','All']],['a',['CEFACEI · 1.°','Pre-K · 1st']],['b',['2.° – 4.°','2nd – 4th']],['c',['5.° – 6.°','5th – 6th']],['d',['7.° – 9.°','7th – 9th']]], nivel='';
+document.getElementById('ind-t').textContent=L(['Índice','Index']);
+document.getElementById('ind-x').setAttribute('aria-label',L(['Cerrar','Close']));
+niveles.setAttribute('aria-label',L(['Filtrar por grado','Filter by grade']));
+niveles.innerHTML=NIV.map(function(n){return '<button type="button" data-n="'+n[0]+'">'+L(n[1])+'</button>';}).join('');
+var BLOQ={2:['Antes de empezar','Before you begin'],5:['El tablero','The board'],11:['Las piezas','The pieces'],18:['Reglas especiales','Special rules'],21:['Fin de la partida','End of the game'],25:['Reglamento','Rules of play'],33:['Didáctica','Teaching']};
+function pintar(){
+  var h='', tit='';
+  slides.forEach(function(s,i){
+    if(BLOQ[i+1]) tit='<h3>'+L(BLOQ[i+1])+'</h3>';
+    var c=s.querySelector('.eyebrow .chip'), n=c?(c.className.match(/\b[abcd]\b/)||[''])[0]:'';
+    if(s.classList.contains('cover')) n='';
+    if(nivel&&n!==nivel) return;
+    h+=tit+'<button type="button" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span>'+(i+1)+'</span><span>'+T(s.dataset.t)+'</span><em>'+(n?L(NIV['abcd'.indexOf(n)+1][1]):'')+'</em></button>'; tit='';
+  });
+  lista.innerHTML=h;
+  [].forEach.call(niveles.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.n===nivel));});
+}
+function cerrar(){ ind.hidden=true; num.setAttribute('aria-expanded','false'); num.focus(); }
+num.onclick=function(){ pintar(); ind.hidden=false; num.setAttribute('aria-expanded','true');
+  var a=lista.querySelector('[aria-current]')||lista.querySelector('button'); if(a){a.focus();} };
+document.getElementById('ind-x').onclick=cerrar;
+ind.addEventListener('click',function(e){
+  var n=e.target.closest('[data-n]'), i=e.target.closest('[data-i]');
+  if(n){ nivel=n.dataset.n; pintar(); }
+  else if(i){ cerrar(); show(+i.dataset.i); }
+  else if(e.target===ind) cerrar();
+});
+
+/* enlace directo a una lámina: guia.html#13 */
+function deLaDireccion(){ return (parseInt(location.hash.slice(1),10)||1)-1; }
+window.addEventListener('hashchange',function(){ show(deLaDireccion()); });
+show(deLaDireccion());
 })();
 </script>
 </body>

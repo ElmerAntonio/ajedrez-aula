@@ -251,7 +251,7 @@ global.AA={ getRole:getRole, setRole:setRole, openRoleModal:openRoleModal, award
 /* enlace "saltar al contenido" para usuarios de teclado (WCAG 2.4.1) */
 function injectSkipLink(){
   if(document.querySelector('.skip-link')) return;
-  var main=document.querySelector('main, .wrap'); if(!main) return;
+  var main=document.querySelector('main')||document.querySelector('.wrap'); if(!main) return;
   if(!main.id) main.id='main';
   var a=document.createElement('a'); a.className='skip-link'; a.href='#'+main.id;
   a.textContent=t('Saltar al contenido');

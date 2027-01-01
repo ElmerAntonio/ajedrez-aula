@@ -41,8 +41,8 @@ y piezas para verlos desde el fondo del aula. Los dos están en `assets/apoyos.j
 |---|---|---|
 | **`index.html`** | Portal de inicio que reúne todo. | Todos |
 | **`aprende.html`** | Para los más pequeños que aún no saben jugar: conocer las piezas, ver cómo se mueven, juegos de adivinar la ficha, de memoria (cartas) y **El caballo glotón** (capturar todos los peones). Colorido y con celebraciones. | Niños pequeños |
-| **`guia.html`** | Guía docente: presentación de 40 láminas con el tablero, las piezas, las reglas, las Leyes FIDE y cómo explicarlo. Incluye tableros animados, plan de 12 clases y evaluación sin exámenes. | Maestros |
-| **`pedagogia.html`** | **Once** maneras de enseñar (pasos, cuento, mini-juegos, ajedrez humano, descubrimiento, entre pares, gamificación, inteligencias múltiples, dificultad deseable, análisis de la partida, metacognición) con guion paso a paso, estilos de aprendizaje, **adaptaciones por contexto**, formación del maestro y un **planificador de clase** con plan imprimible. | Maestros |
+| **`guia.html`** | Guía docente: 40 láminas para proyectar o leer en el teléfono, con el tablero, las piezas, las reglas, las Leyes FIDE y cómo explicarlo. Tiene **índice con filtro por grado**, enlaces directos (`guia.html#13`), tableros animados y el plan de 12 clases. | Maestros |
+| **`pedagogia.html`** | **Planificador**: se elige la clase (12) y el grupo (CEFACEI a 1.°, 2.° a 4.°, 5.° a 9.° o multigrado) y sale un plan de una hoja para imprimir. Además, 12 métodos con guion, organización de 30 minutos en **multigrado**, inclusión, formación del maestro y qué dice la evidencia, con fuentes. | Maestros |
 | **`reglas.html`** | Referencia **completa y explicada** de todas las reglas, con diagramas: el objetivo del juego, el tablero, cómo se mueve cada pieza, **el valor de las piezas**, enroque, al paso, coronación, jaque, mate, tablas, **cómo termina una partida**, reglas de competencia, notación y una sección de **dudas frecuentes**. | Todos |
 | **`practicas.html`** | **36 ejercicios** en 3 niveles reales (fácil, medio, difícil) tomados de un banco verificado y **barajados** para que no se repitan, **más un modo de notación**. Con pistas, solución y verificación automática, y un **Modo Foco Socrático**. | Alumnos |
 | **`estrategias.html`** | **Ocho tácticas** (con **clips animados** del movimiento), **nociones de final** (oposición, peón pasado), **escuelas históricas** (romántica, clásica, hipermoderna, moderna) y planes de medio juego, más una **prueba interactiva con selector de dificultad**, clips y **Modo Foco Socrático**. | Alumnos y maestros |
@@ -51,7 +51,7 @@ y piezas para verlos desde el fondo del aula. Los dos están en `assets/apoyos.j
 | **`ruta.html`** | **Mi ruta:** un **árbol de habilidades tipo videojuego** que avanza de la iniciación a la competencia; cada nodo se ilumina al ganar su medalla, con **rango** y barra de progreso. | Alumnos |
 | **`arbitraje.html`** | Prácticas de **árbitro**: banco de **17 casos** de torneo (8 al azar por sesión) con la regla FIDE que los respalda y la adaptación para primaria. | Estudiantes de 7.º–9.º |
 | **`torneos.html`** | **Organiza el torneo de la clase:** escribes los nombres y arma las rondas (todos contra todos o sistema suizo), lleva la tabla con desempates e imprime ambas. Los nombres se guardan solo en ese equipo. | Maestros |
-| **`imprimibles.html`** | Materiales para **imprimir gratis**: tablero, fichas/cartas, planilla, hoja de actividad, **ficha del docente** (rúbrica + cotejo), **registro de clase** (asistencia y avances del plan de 12 clases), **hoja de mini-juegos** y **diploma de participación**. | Maestros |
+| **`imprimibles.html`** | 15 materiales tamaño carta y con poca tinta. **Para jugar**: tableros, piezas, cartas y mini-juegos. **Para practicar**: seis hojas por grado. **Para el docente**: respuestas, rúbrica, registro de clase (asistencia y avances) y diploma. | Maestros |
 | **`nivel.html`** | Test **riguroso por áreas** (reglas, piezas, especiales, táctica, estrategia, finales, notación, competencia) con preguntas de dificultad creciente y retos en el tablero. Puntuación **ponderada** que ubica en **cinco niveles** (Principiante → Experto) con **desglose por área** y recomendaciones. | Alumnos |
 
 ---
@@ -99,7 +99,7 @@ ajedrez-aula/
 ├── index.html          Portal de inicio
 ├── aprende.html        Aprende jugando (niños pequeños)
 ├── guia.html           Guía docente (presentación de 40 láminas)
-├── pedagogia.html      Métodos de enseñanza, contexto y planificador
+├── pedagogia.html      Planificador de clases, métodos y contexto
 ├── reglas.html         Reglamento completo (referencia)
 ├── practicas.html      Ejercicios interactivos + notación
 ├── estrategias.html    Estrategias + prueba interactiva
@@ -129,6 +129,7 @@ ajedrez-aula/
 │   ├── openings.js     Libro de aperturas: nombra la apertura y sus caminos
 │   ├── socratic.js     Tutor Socrático reutilizable (Prácticas y Estrategias)
 │   ├── i18n-puzzles.js Traducción EN del banco de ejercicios (compartida)
+│   ├── ensenar.js      Las 12 clases, los mini-juegos y los ejercicios de papel (ES y EN)
 │   ├── guia-i18n.js    Traducción EN de las 40 láminas de la guía
 │   └── app.js          Rol, medallas, navegación, idioma y accesibilidad
 ├── sw.js               Service Worker (funcionamiento sin conexión)

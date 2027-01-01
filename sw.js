@@ -16,7 +16,7 @@
    Al cambiar el sitio, sube el número de VERSION para renovar el caché.
    ============================================================ */
 'use strict';
-var VERSION = 'aa-cache-v13';
+var VERSION = 'aa-cache-v14';
 
 // rutas relativas (funciona tanto en la raíz como en un subdirectorio de GitHub Pages)
 var PRECACHE = [
@@ -26,7 +26,7 @@ var PRECACHE = [
   'imprimibles.html','nivel.html','aviso-legal.html',
   'torneos.html','assets/torneo.js',
   'assets/base.css','assets/theme.css','assets/app.js','assets/chess.js','assets/board.js',
-  'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/openings.js',
+  'assets/puzzles.js','assets/i18n-puzzles.js','assets/guia-i18n.js','assets/socratic.js','assets/ensenar.js','assets/openings.js',
   // tablero 3D (ligeros). three.min.js pesa más: se guarda solo en los equipos que abren el 3D
   'assets/pieces3d.js','assets/board3d.js','assets/vista.js',
   // lectura en voz alta y modo proyector
